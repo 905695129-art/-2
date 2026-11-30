@@ -659,7 +659,7 @@ function deleteCreatorItem(platform,id){
 }
 function previewCreatorItem(platform,id){
  const p=(createdContent[platform]||[]).find(x=>x.id===id);if(!p)return;
- closeDeliveryView();const previous=active;active=platform;openProductDetail(id,p.kind);active=previous;
+ closeDeliveryView();active=platform;render();openProductDetail(id,p.kind);
 }
 function openCreatorManager(){
  const labels=[['私密会话','付费消息草稿','发送记录','解锁记录'],['分享链接','媒体组合','预览与定价','链接有效期'],['动态时间线','访问权限','粉丝分组','PPV数据'],['会员等级','订阅周期','单条PPV','会员内容库'],['视频商品','照片合集','定制请求','商品分类'],['视频商店','音频商店','付费消息','媒体库'],['会员通行证','活动票券','席位管理','购买凭证'],['数字文件','内容合集','下载交付','限时链接'],['数字商品','创作目标','委托请求','支持记录'],['主页模块','商品入口','预约服务','会员项目']];
