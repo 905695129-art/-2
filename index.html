@@ -228,7 +228,50 @@ body[data-platform="1"] #app input[type=file]{margin-top:5px}body[data-platform=
 .delivery-manager h3{font-size:15px;margin:0 0 8px}
 .delivery-manager p{font-size:12px;line-height:1.55;color:#777e87;margin:0}
 .delivery-asset{overflow:hidden;border-radius:15px;background:#f2f3f4}.delivery-asset img,.delivery-asset video{display:block;width:100%;max-height:310px;object-fit:cover}.delivery-asset small{display:block;padding:7px 9px;color:#7f8790;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* 十个平台商品陈列扩充 */
-.catalog-showcase{margin:26px 0 22px}.catalog-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 13px}.catalog-head h3{font-size:19px;letter-spacing:-.04em;margin:0}.catalog-head small{font-size:11px;color:#888}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.catalog-card{min-width:0;background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 6px 22px #0000000b;border:1px solid #00000008}.catalog-image-wrap{height:174px;overflow:hidden;position:relative;background:#ddd}.catalog-photo{width:100%;height:174px;object-fit:cover;display:block;filter:blur(12px);transform:scale(1.08)}.catalog-image-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0005)}.catalog-kind{position:absolute;z-index:1;left:9px;top:9px;padding:5px 8px;border-radius:20px;background:#ffffffdf;color:#282828;font-size:10px;font-weight:700}.catalog-info{padding:11px 11px 12px}.catalog-info b{display:block;font-size:13px;line-height:1.45;min-height:37px}.catalog-info small{display:block;color:#888;font-size:10px;margin:5px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.catalog-buy{display:flex;align-items:center;justify-content:space-between;gap:5px}.catalog-buy strong{font-size:17px;letter-spacing:-.04em}.catalog-buy button{border:0;border-radius:9px;background:var(--accent,#171717);color:white;padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap}.catalog-foot{font-size:10px;color:#999;margin:12px 3px 0}body[data-platform="2"] .catalog-card,body[data-platform="3"] .catalog-card,body[data-platform="4"] .catalog-card{background:#211f24;border-color:#38343d;color:#fff}body[data-platform="2"] .catalog-info small,body[data-platform="3"] .catalog-info small,body[data-platform="4"] .catalog-info small{color:#aaa}body[data-platform="2"] .catalog-kind,body[data-platform="3"] .catalog-kind,body[data-platform="4"] .catalog-kind{background:#17151bdc;color:#fff}body[data-platform="4"] .catalog-card{border-radius:7px}body[data-platform="4"] .catalog-buy button{border-radius:4px}body[data-platform="5"] .catalog-card{border-radius:12px}body[data-platform="6"] .catalog-card{border-radius:18px}body[data-platform="7"] .catalog-card{border-radius:10px}body[data-platform="8"] .catalog-card{border-radius:16px}body[data-platform="9"] .catalog-card{border-radius:18px}@media(max-width:360px){.catalog-grid{gap:8px}.catalog-image-wrap,.catalog-photo{height:150px}.catalog-info{padding:9px}.catalog-info b{font-size:12px}.catalog-buy button{padding:7px 8px}}</style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
+.catalog-showcase{margin:26px 0 22px}.catalog-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 13px}.catalog-head h3{font-size:19px;letter-spacing:-.04em;margin:0}.catalog-head small{font-size:11px;color:#888}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.catalog-card{min-width:0;background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 6px 22px #0000000b;border:1px solid #00000008}.catalog-image-wrap{height:174px;overflow:hidden;position:relative;background:#ddd}.catalog-photo{width:100%;height:174px;object-fit:cover;display:block;filter:blur(12px);transform:scale(1.08)}.catalog-image-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0005)}.catalog-kind{position:absolute;z-index:1;left:9px;top:9px;padding:5px 8px;border-radius:20px;background:#ffffffdf;color:#282828;font-size:10px;font-weight:700}.catalog-info{padding:11px 11px 12px}.catalog-info b{display:block;font-size:13px;line-height:1.45;min-height:37px}.catalog-info small{display:block;color:#888;font-size:10px;margin:5px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.catalog-buy{display:flex;align-items:center;justify-content:space-between;gap:5px}.catalog-buy strong{font-size:17px;letter-spacing:-.04em}.catalog-buy button{border:0;border-radius:9px;background:var(--accent,#171717);color:white;padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap}.catalog-foot{font-size:10px;color:#999;margin:12px 3px 0}body[data-platform="2"] .catalog-card,body[data-platform="3"] .catalog-card,body[data-platform="4"] .catalog-card{background:#211f24;border-color:#38343d;color:#fff}body[data-platform="2"] .catalog-info small,body[data-platform="3"] .catalog-info small,body[data-platform="4"] .catalog-info small{color:#aaa}body[data-platform="2"] .catalog-kind,body[data-platform="3"] .catalog-kind,body[data-platform="4"] .catalog-kind{background:#17151bdc;color:#fff}body[data-platform="4"] .catalog-card{border-radius:7px}body[data-platform="4"] .catalog-buy button{border-radius:4px}body[data-platform="5"] .catalog-card{border-radius:12px}body[data-platform="6"] .catalog-card{border-radius:18px}body[data-platform="7"] .catalog-card{border-radius:10px}body[data-platform="8"] .catalog-card{border-radius:16px}body[data-platform="9"] .catalog-card{border-radius:18px}@media(max-width:360px){.catalog-grid{gap:8px}.catalog-image-wrap,.catalog-photo{height:150px}.catalog-info{padding:9px}.catalog-info b{font-size:12px}.catalog-buy button{padding:7px 8px}}
+/* Mixed-media catalog: text, voice, photos, video and digital goods */
+.catalog-showcase{margin:26px 0 24px}
+.catalog-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 14px}
+.catalog-head h3{font-size:20px;letter-spacing:-.04em;margin:0}
+.catalog-head small{font-size:11px;color:#888}
+.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.catalog-card{min-width:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 7px 24px #0000000b;border:1px solid #00000009}
+.catalog-image-wrap{height:154px;overflow:hidden;position:relative;background:#e9e9e9}
+.catalog-photo{width:100%;height:154px;object-fit:cover;display:block;filter:blur(11px);transform:scale(1.08)}
+.catalog-image-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#0005)}
+.catalog-kind{position:absolute;z-index:1;left:9px;top:9px;padding:5px 8px;border-radius:20px;background:#ffffffdf;color:#282828;font-size:10px;font-weight:700}
+.catalog-play{position:absolute;z-index:2;inset:0;display:grid;place-items:center;color:white;font-size:28px;text-shadow:0 2px 9px #0008}
+.catalog-info{padding:12px}
+.catalog-info b{display:block;font-size:13px;line-height:1.45;min-height:36px}
+.catalog-info small{display:block;color:#888;font-size:10px;margin:5px 0 10px;line-height:1.5}
+.catalog-buy{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.catalog-buy strong{font-size:17px;letter-spacing:-.04em}
+.catalog-buy button{border:0;border-radius:10px;background:var(--accent,#171717);color:white;padding:8px 10px;font-size:11px;font-weight:750;white-space:nowrap}
+.catalog-text{min-height:154px;padding:15px 14px 12px;background:linear-gradient(145deg,#f7f3ee,#eee8e0);display:flex;flex-direction:column;justify-content:space-between}
+.catalog-text .quote-mark{font-family:Georgia,serif;font-size:32px;line-height:.8;color:#a78c76}
+.catalog-text p{font-size:13px;line-height:1.7;color:#39332e;margin:8px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.catalog-text small{font-size:10px;color:#8b8178}
+.catalog-audio{min-height:154px;padding:14px;background:linear-gradient(145deg,#e9eee9,#dce5df);display:flex;flex-direction:column;justify-content:space-between}
+.catalog-audio-top{display:flex;align-items:center;gap:8px;font-size:11px;color:#45554a}
+.catalog-audio-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffffb8;font-size:17px}
+.catalog-wave{height:38px;display:flex;align-items:center;gap:3px;justify-content:center}
+.catalog-wave i{display:block;width:3px;border-radius:4px;background:#668574;opacity:.8}
+.catalog-audio small{font-size:10px;color:#6e7c72}
+.catalog-file{min-height:154px;padding:15px;background:linear-gradient(145deg,#eef0f6,#e2e6f0);display:flex;flex-direction:column;justify-content:space-between}
+.catalog-file-icon{width:43px;height:49px;border-radius:9px;background:#ffffffc9;display:grid;place-items:center;font-size:22px;color:#69728b;box-shadow:0 4px 12px #0000000b}
+.catalog-file small{font-size:10px;color:#7a8295}
+.catalog-foot{font-size:10px;color:#999;margin:12px 3px 0}
+body[data-platform="2"] .catalog-card,body[data-platform="3"] .catalog-card,body[data-platform="4"] .catalog-card{background:#211f24;border-color:#38343d;color:#fff}
+body[data-platform="2"] .catalog-info small,body[data-platform="3"] .catalog-info small,body[data-platform="4"] .catalog-info small{color:#aaa}
+body[data-platform="2"] .catalog-kind,body[data-platform="3"] .catalog-kind,body[data-platform="4"] .catalog-kind{background:#17151bdc;color:#fff}
+body[data-platform="2"] .catalog-text,body[data-platform="3"] .catalog-text,body[data-platform="4"] .catalog-text{background:linear-gradient(145deg,#38333e,#29252e)}
+body[data-platform="2"] .catalog-text p,body[data-platform="3"] .catalog-text p,body[data-platform="4"] .catalog-text p{color:#f1edf4}
+body[data-platform="2"] .catalog-audio,body[data-platform="3"] .catalog-audio,body[data-platform="4"] .catalog-audio{background:linear-gradient(145deg,#34303a,#27242c)}
+body[data-platform="2"] .catalog-audio-top,body[data-platform="3"] .catalog-audio-top,body[data-platform="4"] .catalog-audio-top,body[data-platform="2"] .catalog-audio small,body[data-platform="3"] .catalog-audio small,body[data-platform="4"] .catalog-audio small{color:#d0c8d7}
+body[data-platform="4"] .catalog-card{border-radius:7px}
+body[data-platform="4"] .catalog-buy button{border-radius:4px}
+@media(max-width:360px){.catalog-grid{gap:8px}.catalog-image-wrap,.catalog-photo,.catalog-text,.catalog-audio,.catalog-file{min-height:142px;height:142px}.catalog-info{padding:9px}.catalog-info b{font-size:12px}.catalog-buy button{padding:7px 8px}}
+</style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];
 const pageParams=new URLSearchParams(location.search);const platformIndex={'私密付费对话':0,'单链接解锁':1,'粉丝订阅':2,'创作者订阅':3,'视频照片商店':4,'影音商店':5,'会员商品页':6,'数字内容下载':7,'打赏数字商店':8,'个人商品主页':9};const sharedItem=pageParams.has('商品标题')?{platform:Number(pageParams.get('商品平台')||1),id:Number(pageParams.get('商品编号')||9001),title:pageParams.get('商品标题')||'专属内容',price:pageParams.get('商品价格')||'18',kind:pageParams.get('商品类型')||'独立商品',description:pageParams.get('商品说明')||'',freePreview:pageParams.get('免费预览')||'',blur:pageParams.get('预览模糊')||'',expiry:pageParams.get('链接期限')||'',maxFiles:pageParams.get('文件上限')||''}:null;let active=sharedItem?sharedItem.platform:(pageParams.get('creator')==='linxia'?7:0),unlockTarget=Number(pageParams.get('item')||0);const unlockedItems=new Set();const xoxo自定义金额=[];try{const oldState=JSON.parse(localStorage.getItem('heartStudioDemoState')||'{}');if(Array.isArray(oldState.xoxoCustomMessages))xoxo自定义金额.push(...oldState.xoxoCustomMessages)}catch(e){}const createdContent={};const creatorMediaPreview={};let pendingCreatorFiles=[];let pendingUnlocktVoice=null;const dynamicUnlockPrices={};
@@ -337,22 +380,114 @@ case 7:return `
 <div class="unlockable-page">
  <header><div class="unlockable-brand">林夏的数字内容仓库</div><p>一次购买，立即获取文件</p><div class="line"><span>5 份商品 · 3 组合集</span><button class="pill" onclick="copy创作者链接()">复制商店链接</button></div></header>
  <div class="unlockable-tabs"><button onclick="setCatalogFilter('drop','全部')">全部文件</button><button onclick="setCatalogFilter('drop','照片')">照片</button><button onclick="setCatalogFilter('drop','音频')">音频</button><button onclick="setCatalogFilter('drop','合集')">组合包</button></div>
- <div class="unlockable-products"><article data-group="drop" data-kind="照片">${img(0,true)}<div><b>私藏照片合集</b><small>18 张高清图片 · 图片文件</small><strong>¥9.9</strong><button onclick="openProductDetail(0)">购买并获取文件</button></div></article><article data-group="drop" data-kind="音频">${img(1,true)}<div><b>语音信件</b><small>02:18 · 音频文件</small><strong>¥6.9</strong><button onclick="openProductDetail(1)">购买并获取文件</button></div></article><article data-group="drop" data-kind="合集">${img(2,true)}<div><b>创作收藏包</b><small>照片、语音与视频 · 28 个文件</small><strong>¥36</strong><button onclick="openProductDetail(2)">购买整套文件</button></div></article></div>
- <div class="unlockable-delivery"><b>购买后如何获取？</b><p>付款完成后在当前页面展示文件清单与下载入口。此演示版本尚未连接真实云端交付。</p></div>
- <div class="unlockable-publisher"><h3>上传数字商品</h3><input type="file" accept="image/*,video/*,audio/*,.pdf,.zip" multiple onchange="selectCreatorMedia(this)"><input id="dropTitle" placeholder="文件或合集名称"><select id="dropType"><option>照片合集</option><option>音频文件</option><option>视频文件</option><option>组合包</option></select><input id="dropPrice" type="number" value="18"><button class="btn" onclick="publishUnlockable()">创建商品</button></div>
-</div>`;
-case 8:return `
-<div class="kofi-page">
- <div class="kofi-card"><div class="kofi-brand">☕ 请林夏喝杯咖啡</div>${img(2,false,'avatar')}<h2>支持我的创作</h2><p>每一份支持，都会成为我继续创作的动力。</p><div class="kofi-tip-amounts"><button onclick="purchaseOffer('请喝咖啡',6.9)">☕ ¥6.9</button><button onclick="purchaseOffer('送上一份支持',18)">☕☕ ¥18</button><button onclick="purchaseOffer('特别支持',36)">☕☕☕ ¥36</button></div><div class="line"><input id="kofiCustom" type="number" placeholder="自定义金额"><button onclick="purchaseOffer('自定义支持',Number(document.getElementById('kofiCustom').value)||18)">支持</button></div></div>
- <div class="kofi-goal"><div class="line"><b>本月创作目标</b><strong>¥680 / ¥1,000</strong></div><div class="kofi-progress"><i></i></div><small>感谢 26 位支持者，让新作品更进一步</small></div>
- <div class="kofi-shop"><h3>数字小店</h3><article>${img(0,false,'thumb')}<div><b>手机壁纸合集</b><small>数字下载 · 付款后获取</small><strong>¥18</strong></div><button onclick="openProductDetail(0)">购买</button></article><article>${img(1,false,'thumb')}<div><b>语音明信片</b><small>音频下载 · 即时获取</small><strong>¥6.9</strong></div><button onclick="openProductDetail(1)">购买</button></article></div>
- <div class="kofi-commission"><h3>委托创作</h3><p>想要专属内容？可以提交一个创作请求。</p><button onclick="purchaseOffer('定制创作委托',88)">查看委托项目 · ¥88 起</button></div>
- <div class="kofi-publisher"><h3>添加数字商品</h3><input type="file" accept="image/*,video/*,audio/*,.pdf,.zip" multiple onchange="selectCreatorMedia(this)"><input id="kofiProduct" placeholder="商品名称"><input id="kofiPrice" type="number" value="18"><button class="btn" onclick="publishKofi()">添加到小店</button></div>
-</div>`;
-case 9:return `
-<div class="beacons-page">
- <div class="beacons-hero">${img(1,false)}<div class="beacons-identity">${img(1,false,'avatar')}<h1>林夏</h1><p>把我的内容、预约和日常都放在这里</p></div></div>
- <div class="beacons-link-stack"><button onclick="goSection('bc-shop')"><span>▧</span><b>精选数字内容</b><small>照片、语音与视频合集</small><i>↗</i></button><button onclick="goSection('bc-book')"><span>◷</span><b>预约专属体验</b><small>选择时间，提交预约</small><i>↗</i></button><button onclick="goSection('bc-members')"><span>♡</span><b>加入会员</b><small>每月获得专属更新</small><i>↗</i></button><button onclick="goSection('bc-social')"><span>◎</span><b>其他社交平台</b><small>关注我的日常账号</small><i>↗</i></button></div>
+ <div class="unlockable-profunction renderCatalogShowcase(){
+const data=[
+{title:'付费私聊 · 消息商店',sub:'文字、语音、照片与视频消息分开售卖',items:[
+['只给你看的那段话','文字消息 · 读完即解锁','text',9.9,'其实今天有件小事，第一时间就想告诉你。'],
+['睡前留给你的声音','语音消息 · 01:18','audio',12.9],
+['今天拍下的几张照片','照片消息 · 6 张','photo',18],
+['刚刚录的一小段','视频消息 · 00:46','video',26],
+['一封认真写给你的信','长文字 · 专属内容','text',16.9,'有些话当面不好意思说，所以认真写在这里。'],
+['早安语音包','3 条语音 · 共 2 分钟','audio',18],
+['照片+语音小惊喜','组合消息 · 8 项','mixed',36],
+['专属回复','定制文字回复','text',28,'根据你的留言，单独写一段回复。']]},
+{title:'单条解锁链接 · 内容包',sub:'照片/视频为付费主体，语音留言和描述负责预告',items:[
+['一组完整写真','照片 · 8 张','photo',18],
+['周末记录','视频 · 02:36','video',26],
+['这份内容的语音介绍','创作者语音留言 · 00:24','teaserAudio',0],
+['这次拍摄想说的话','链接描述 · 140 字以内','description',0,'这组照片是周末傍晚拍的，留了几张最喜欢的给你。'],
+['写真+短片组合','照片 6 张 + 视频 1 支','mixed',36],
+['夜色主题相册','照片 · 10 张','photo',48],
+['限时惊喜包','7 天有效 · 5 个媒体文件','mixed',28],
+['单独一段影像','视频 · 03:10','video',32]]},
+{title:'粉丝动态 · 多种权限内容',sub:'公开动态、锁定文字、语音/媒体 PPV、订阅权限',items:[
+['今天的小日记','公开文字动态','textFree',0,'今天去了一家新的咖啡店，想把这份好心情分享出来。'],
+['一段只对粉丝开放的话','锁定文字 · PPV','text',8.9,'有一件最近一直放在心里的事，想在这里慢慢讲给你听。'],
+['语音近况','锁定语音 · 02:05','audio',12.9],
+['周末照片动态','锁定照片 · 4 张','photo',18],
+['幕后短视频','锁定视频 · 01:40','video',26],
+['会员专属长文','订阅会员可见','memberText',0,'本周的完整记录、一些幕后想法和没有公开发布的故事。'],
+['粉丝提问回复','付费文字回复','text',6.9,'挑选一个问题，认真写下专属回答。'],
+['本月内容合集','文字+语音+媒体','mixed',48]]},
+{title:'会员订阅 · 会员内容库',sub:'会员等级、订阅动态、语音日记和单条 PPV',items:[
+['月度会员日记','会员长文 · 每周更新','memberText',28,'每周一篇完整日记，记录生活、灵感和幕后故事。'],
+['本月语音日记','会员音频 · 4 段','audio',28],
+['会员照片专栏','每月更新 · 12 张','photo',28],
+['幕后视频日志','会员视频 · 3 集','video',36],
+['年度会员档案','全年内容访问','membership',268],
+['单条语音特辑','独立 PPV · 03:30','audio',9.9],
+['节日特别信','付费文字 · 完整信件','text',12.9,'这封信只在这个特别的日子发布。'],
+['本月精选合集','照片+视频+文字','mixed',66]]},
+{title:'视频与照片商品市场',sub:'以视频作品、照片套装和定制视频为主',items:[
+['精选短片 · 午后','视频作品 · 04:20','video',18],
+['城市光影写真集','照片套装 · 24 张','photo',26],
+['完整主题影片','视频作品 · 12:08','video',48],
+['写真拍摄幕后手记','作品说明 · 文字专栏','text',6.9,'这组作品的灵感、拍摄过程和选片笔记。'],
+['定制视频申请','填写主题与时长要求','service',168],
+['幕后口述花絮','创作语音 · 05:12','audio',9.9],
+['双主题照片套装','照片套装 · 36 张','photo',66],
+['作品收藏组合','视频 2 支 + 照片 12 张','mixed',88]]},
+{title:'视频商店 / 音频商店 / 付费消息',sub:'按媒体类型分区，不把音频当照片卡片',items:[
+['视频商店 · 夜晚','视频 · 04:20','video',26],
+['视频商店 · 花絮','视频 · 06:10','video',36],
+['音频商店 · 晚安留言','音频 · 01:24','audio',9.9],
+['音频商店 · 清晨叫醒','音频 · 00:52','audio',6.9],
+['付费消息 · 一封信','私密文字消息','text',12.9,'想把今天的心情写完整，再交给你慢慢读。'],
+['付费消息 · 语音问候','私密语音 · 02:12','audio',16.9],
+['照片商店 · 日常精选','照片 · 15 张','photo',18],
+['影音组合包','视频+音频 · 6 项','mixed',48]]},
+{title:'会员通行证 / 活动 / 付费体验',sub:'购买的是权益、席位和体验，不只是媒体文件',items:[
+['好友月度通行证','30 天会员权益','membership',28],
+['永久支持者通行证','长期权益 · 一次购买','membership',168],
+['线上见面会','活动门票 · 12 月场','event',66],
+['主题直播席位','限量席位 · 预约入场','event',36],
+['一对一语音通话','预约时段 · 15 分钟','service',88],
+['专属文字问答','付费提问 · 单次回复','text',18,'提交一个问题，获得创作者专属文字答复。'],
+['活动前语音通知','语音通知 · 00:45','audio',0],
+['活动纪念数字册','PDF · 活动回顾','file',18]]},
+{title:'数字文件 / 一次性付费内容',sub:'支持文字、音频、视频、PDF、压缩包等文件',items:[
+['语音信件 Vol.01','MP3 · 5 段音频','audio',9.9],
+['一封完整的电子信','PDF · 8 页','file',12.9],
+['短视频收藏包','MP4 · 3 个文件','video',26],
+['照片原图下载包','JPG · 24 个文件','photo',18],
+['创作笔记与教程','PDF · 文字内容','textFile',18,'一份完整的文字教程，包含步骤、心得与可执行清单。'],
+['手机壁纸套装','ZIP · 12 张高清壁纸','file',6.9],
+['原创音频合集','MP3 · 8 首/段','audio',36],
+['综合数字资料包','ZIP · PDF+音频+视频','file',48]]},
+{title:'创作支持小店 / 委托',sub:'数字商品、支持目标、文字委托与音频定制',items:[
+['给创作者的一封信','文字支持 · 留言','text',6.9,'写下一段鼓励的话，支持下一次创作。'],
+['语音明信片','MP3 · 3 段','audio',9.9],
+['数字写真日历','PDF · 可下载','file',26],
+['手机壁纸合集','数字下载 · 12 张','photo',18],
+['支持本月创作计划','一次性支持','tip',36],
+['定制文字故事','填写主题 · 文字委托','service',88],
+['专属语音祝福','定制录制 · 1 段','audio',66],
+['创作过程笔记','数字文字内容','textFile',12.9,'记录创作背后的灵感、过程与完整心得。']]},
+{title:'个人主页 · 多类型商品入口',sub:'主页组合商品、课程、预约、会员和数字下载',items:[
+['语音专辑 · 留给你的声音','音频专辑 · 6 段','audio',18],
+['文字专栏 · 每周一信','持续更新 · 文字订阅','text',28,'每周更新一封信，记录日常、灵感与故事。'],
+['精选数字写真','下载商品 · 18 张','photo',18],
+['短视频课程','视频课程 · 5 节','course',66],
+['预约一对一交流','预约服务 · 20 分钟','service',88],
+['会员内容计划','月度订阅 · 专属更新','membership',28],
+['电子指南与资料','PDF · 文字指南','file',26],
+['音频+文字组合','音频 4 段 + 文字手册','mixed',36]]}
+];
+const c=data[active];
+const escHtml=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const bars=[9,15,22,13,28,19,11,25,17,30,14,21,10,26,16,23,12,19,28,14,22,9,17,25,13,20];
+function art(p,i){
+const type=p[2];
+if(type==='photo'||type==='video'||type==='mixed')return '<div class="catalog-image-wrap">'+pic((i+active)%5,true,'catalog-photo')+(type==='video'?'<span class="catalog-play">▶</span>':'')+'<span class="catalog-kind">'+p[2]+'</span></div>';
+if(type==='text'||type==='textFree'||type==='memberText'||type==='description'||type==='textFile')return '<div class="catalog-text"><div><span class="quote-mark">“</span><p>'+escHtml(p[4]||p[1])+'</p></div><small>'+(type==='textFree'?'公开文字':type==='memberText'?'会员专属文字':type==='description'?'链接语音/文字预告':'文字内容')+'</small></div>';
+if(type==='audio'||type==='teaserAudio')return '<div class="catalog-audio"><div class="catalog-audio-top"><span class="catalog-audio-icon">♫</span><span>'+(type==='teaserAudio'?'创作者语音留言':'专属语音内容')+'</span></div><div class="catalog-wave">'+bars.map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><small>语音 · '+p[1].split('·').pop().trim()+(type==='teaserAudio'?' · 购买前试听位':' · 音频商品')+'</small></div>';
+if(type==='file'||type==='textFile')return '<div class="catalog-file"><div class="catalog-file-icon">'+(p[1].includes('PDF')?'▤':'↓')+'</div><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>';
+const icons={membership:'♛',event:'◷',service:'✳',tip:'♡',course:'▹'};
+return '<div class="catalog-file"><div class="catalog-file-icon">'+(icons[type]||'✦')+'</div><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>';
+}
+return '<section class="catalog-showcase"><div class="catalog-head"><div><h3>'+c.title+'</h3><small>'+c.sub+'</small></div><span class="pill">'+c.items.length+' 个项目</span></div><div class="catalog-grid">'+c.items.map((p,i)=>'<article class="catalog-card">'+art(p,i)+'<div class="catalog-info"><b>'+escHtml(p[0])+'</b><small>'+escHtml(p[1])+'</small><div class="catalog-buy"><strong>'+(p[3]===0?'免费': '¥'+p[3])+'</strong><button onclick="purchaseOffer('+JSON.stringify(p[0])+','+p[3]+')">'+(p[3]===0?'查看详情':'查看详情')+'</button></div></div></article>').join('')+'</div><div class="catalog-foot">商品形式按各平台功能类型展示；当前为交互原型，不代表真实支付或真实音频交付。</div></section>';
+}
+</small><i>↗</i></button><button onclick="goSection('bc-members')"><span>♡</span><b>加入会员</b><small>每月获得专属更新</small><i>↗</i></button><button onclick="goSection('bc-social')"><span>◎</span><b>其他社交平台</b><small>关注我的日常账号</small><i>↗</i></button></div>
  <section id="bc-shop" class="beacons-block"><h3>精选商品</h3><div class="beacons-product">${img(0,true,'thumb')}<div><b>照片合集</b><small>数字内容 · 即时获取</small><strong>¥18</strong></div><button onclick="openProductDetail(0)">购买</button></div></section>
  <section id="bc-book" class="beacons-block"><h3>预约服务</h3><p>选择一个适合你的时间</p><input type="date" id="bcDate"><select id="bcTime"><option>上午 10:00</option><option>下午 14:00</option><option>晚上 20:00</option></select><button class="btn" onclick="purchaseOffer('预约专属体验',66)">提交预约 · ¥66</button></section>
  <section id="bc-members" class="beacons-block"><h3>会员入口</h3><div class="line"><b>亲密好友</b><strong>¥28/月</strong><button onclick="purchaseOffer('亲密好友会员',28)">加入</button></div></section>
