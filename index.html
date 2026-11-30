@@ -1632,7 +1632,7 @@ case 1:return `
 <div class="unlockt-product">
  <div class="unlockt-hero">${img(1,!isUnlocked(0))}<span>7 个文件</span><small class="unlockt-preview-tag">PRIVATE DROP</small></div>
  <div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">${img(0,false,'avatar')}<div><b>林夏</b><small>创作者 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="purchaseOffer('支持创作者',6.9)">Tips</button><button class="pill" onclick="toastMsg('已打开联系入口（演示）')">Text me</button></div></div><div class="unlockt-content-note"><b>一份专属内容</b><span>✨ 一组照片和一段特别的回忆，留给你慢慢看。</span></div><div class="unlockt-voice-note"><span>♫</span><div><b>创作者语音留言</b><small>00:18 · 解锁前试听介绍</small></div><span class="unlockt-play">▶</span></div><div class="unlockt-date">分享链接 · 单次购买　　发布于今天 · 11:20</div><div class="line unlockt-buy"><strong>¥18</strong><button onclick="openProductDetail(0)">解锁内容</button></div><small class="unlockt-safe">一次性购买 · 解锁后立即查看</small><small class="unlockt-fee-note">支付前确认订单金额，无自动续费</small></div>
- <div class="unlockt-maker"><h3>制作单条分享链接</h3><input id="unlocktTitle" placeholder="内容标题" value="一份私密照片合集"><input id="unlocktPrice" type="number" value="18" min="5"><div class="line"><select id="unlocktCount"><option>最多 10 个文件</option><option>3 个文件</option><option>5 个文件</option></select><select id="unlocktBlur"><option>强模糊预览</option><option>中度模糊预览</option><option>轻度模糊预览</option></select></div><select id="unlocktExpiry"><option>长期有效</option><option>24 小时后失效</option><option>7 天后失效</option></select><select id="unlocktFreePreview"><option>不设置免费预览</option><option>第一张照片免费预览</option></select><textarea id="unlocktDesc" placeholder="内容说明，最多 140 字"></textarea><input type="file" accept="image/*,video/*" multiple onchange="selectCreatorMedia(this)"><button class="btn" onclick="publishUnlockt()">生成分享链接</button></div>
+ 
 </div>`;
 case 2:return `
 <div class="fansly-page">
@@ -1642,7 +1642,7 @@ case 2:return `
  <article class="fansly-post" data-group="fans" data-kind="公开"><div class="line"><b>林夏</b><small>今天 · 公开动态</small></div><p>今天的阳光很好，分享一点日常 ☀️</p>${img(0,false)}<small>公开可见 · 点赞与评论演示</small></article>
  <article class="fansly-post" data-group="fans" data-kind="付费"><div class="line"><b>周末照片合集</b><small>单独付费</small></div>${img(1,true)}<div class="line"><span>12 张照片 · ¥9.9</span><button class="btn" onclick="openProductDetail(0)">单独解锁</button></div></article>
  <article class="fansly-post" data-group="fans" data-kind="会员"><div class="line"><b>会员幕后日记</b><small>贵宾专属</small></div>${img(2,true)}<div class="line"><span>仅会员可见</span><button class="btn" onclick="purchaseOffer('贵宾会员',28)">加入会员</button></div></article>
- <div class="fansly-publisher"><h3>发布动态</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><textarea id="fanslyText" placeholder="分享一条动态…"></textarea><select id="fanslyAccess"><option>公开预览 + 付费媒体</option><option>仅贵宾会员可见</option><option>单独付费解锁</option></select><input id="fanslyPrice" type="number" value="9.9"><button class="btn" onclick="publishFansly()">发布动态</button></div>
+ 
 </div>`;
 case 3:return `
 <div class="fanvue-page">
@@ -1650,7 +1650,7 @@ case 3:return `
  <div class="fanvue-subscribe"><h3>订阅林夏</h3><div class="fanvue-tier"><div><b>月度会员</b><small>访问会员动态与专属相册</small></div><strong>¥28<span>/月</span></strong><button onclick="purchaseOffer('月度会员',28)">订阅</button></div><div class="fanvue-tier featured"><div><b>年度会员</b><small>全年访问 · 比月付更优惠</small></div><strong>¥268<span>/年</span></strong><button onclick="purchaseOffer('年度会员',268)">订阅</button></div></div>
  <div class="fanvue-wall"><h3>会员内容墙</h3><div class="fanvue-wall-grid"><div>${img(0,true)}<small>会员照片日记</small></div><div>${img(1,true)}<small>幕后花絮</small></div><div>${img(2,true)}<small>本周视频</small></div></div></div>
  <div class="fanvue-ppv"><h3>不订阅，也可单独购买</h3><div class="line">${img(1,true,'thumb')}<div><b>专属视频 · 01:36</b><small>一次性付费，不需要开通会员</small><strong>¥18</strong></div><button class="btn" onclick="openProductDetail(1)">单独购买</button></div></div>
- <div class="fanvue-publisher"><h3>发布内容</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><input id="fanvueTitle" placeholder="内容标题"><select id="fanvueAccess"><option>仅订阅会员可见</option><option>免费关注者可见</option><option>单独付费内容</option></select><input id="fanvuePrice" type="number" value="18"><button class="btn" onclick="publishFanvue()">发布到主页</button></div>
+ 
 </div>`;
 case 4:return `
 <div class="manyvids-page">
@@ -1659,7 +1659,7 @@ case 4:return `
  <div class="manyvids-store-nav"><button class="active" onclick="setCatalogFilter('mv','全部')">全部作品</button><button onclick="setCatalogFilter('mv','视频')">视频短片</button><button onclick="setCatalogFilter('mv','照片')">照片合集</button><button onclick="setCatalogFilter('mv','定制')">定制服务</button></div><div class="manyvids-cats"><button onclick="setCatalogFilter('mv','全部')">全部</button><button onclick="setCatalogFilter('mv','视频')">视频</button><button onclick="setCatalogFilter('mv','照片')">照片合集</button><button onclick="setCatalogFilter('mv','定制')">定制</button></div>
  <div class="manyvids-feature" data-group="mv" data-kind="视频">${img(0,true)}<span>精选视频 · 04:20</span><div class="line"><b>高清短片 · 完整播放</b><strong>¥18</strong></div><button class="btn" onclick="openProductDetail(0)">购买并观看</button></div>
  <div class="manyvids-list-head"><b>最新上架</b><small>按发布时间排序　⌄</small></div><div class="manyvids-list"><article data-group="mv" data-kind="视频">${img(1,true,'thumb')}<div><b>夜晚时光</b><small>短片 · 03:16 · 高清</small><strong>¥26</strong><button onclick="openProductDetail(1)">购买</button></div></article><article data-group="mv" data-kind="照片">${img(2,true,'thumb')}<div><b>私藏照片组</b><small>18 张照片 · 可下载</small><strong>¥18</strong><button onclick="openProductDetail(2)">购买</button></div></article><article data-group="mv" data-kind="定制">${img(3,false,'thumb')}<div><b>定制视频申请</b><small>填写主题与要求</small><strong>¥168 起</strong><button onclick="purchaseOffer('定制视频申请',168)">申请定制</button></div></article></div>
- <div class="manyvids-publisher"><h3>上架新商品</h3><input type="file" accept="image/*,video/*" multiple onchange="selectCreatorMedia(this)"><input id="mvTitle" placeholder="商品名称"><select id="mvType"><option>视频商品</option><option>照片合集</option><option>定制视频</option></select><input id="mvPrice" type="number" value="18"><button class="btn" onclick="publishManyVids()">上架商品</button></div>
+ 
 </div>`;
 case 5:return `
 <div class="loyalfans-page">
@@ -1669,7 +1669,7 @@ case 5:return `
  <section id="lf-audio"><h3>语音商店 <small>AUDIO STORE</small></h3><div class="loyalfans-audio"><span>♫</span><div><b>晚安语音留言</b><small>01:24 · 专属音频</small></div><strong>¥9.9</strong><button onclick="openProductDetail(2)">购买音频</button></div></section>
  <section id="lf-messages"><h3>付费消息 <small>PAY TO OPEN</small></h3><div class="loyalfans-message">我为你准备了一份小礼物…… <b>🔒</b><div class="line"><small>附带媒体 · 私信解锁</small><button onclick="openProductDetail(3)">¥18 · 解锁</button></div></div></section>
  <section id="lf-feed"><h3>动态与故事 <small>CREATOR FEED</small></h3><div class="loyalfans-story">${img(2,false,'thumb')}${img(3,false,'thumb')}${img(4,false,'thumb')}</div><p>今天更新了新的日常故事</p></section>
- <div class="loyalfans-publisher"><h3>创建影音商品</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><select id="loyalType"><option>视频商品</option><option>语音商品</option><option>照片合集</option><option>付费私信</option></select><input id="loyalTitle" placeholder="内容标题"><input id="loyalPrice" type="number" value="18"><button class="btn" onclick="publishLoyalFans()">发布商品</button></div>
+ 
 </div>`;
 case 6:return `
 <div class="passes-page">
@@ -1677,7 +1677,7 @@ case 6:return `
  <div class="passes-membership"><div class="passes-section-head"><h3>选择你的通行证</h3><small>MEMBERSHIP PASSES</small></div><div class="passes-tier"><div><b>好友会员</b><small>每月会员动态与专属内容</small></div><strong>¥28/月</strong><button onclick="purchaseOffer('好友会员',28)">加入</button></div><div class="passes-tier"><div><b>永久通行证</b><small>一次购买，长期访问</small></div><strong>¥168</strong><button onclick="purchaseOffer('永久通行证',168)">获取</button></div></div>
  <div class="passes-events"><div class="passes-section-head"><h3>会员活动与门票</h3><small>UPCOMING EVENTS</small></div><article><div class="passes-date"><b>12</b><small>月</small></div><div><b>冬日线上见面会</b><small>12 月 12 日 · 线上活动 · 剩余 8 席</small><strong>¥66</strong></div><button class="btn" onclick="purchaseOffer('冬日线上见面会席位',66)">获取席位</button></article><article><div class="passes-date"><b>20</b><small>月</small></div><div><b>专属主题直播</b><small>12 月 20 日 · 会员优先</small><strong>¥36</strong></div><button class="btn" onclick="purchaseOffer('主题直播席位',36)">报名</button></article></div>
  <div class="passes-shop"><div class="passes-section-head"><h3>会员专属福利</h3><small>EXTRA PERKS</small></div><button onclick="openProductDetail(0)">照片合集 · ¥18</button><button onclick="purchaseOffer('定制内容申请',88)">提交定制请求 · ¥88</button></div>
- <div class="passes-publisher"><h3>创建会员或活动</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><select id="passesType"><option>付费动态</option><option>数字商品</option><option>会员方案</option><option>线上活动门票</option><option>定制请求</option></select><input id="passesTitle" placeholder="商品或活动名称"><input id="passesPrice" type="number" value="66"><button class="btn" onclick="publishPasses()">创建并发布</button></div>
+ 
 </div>`;
 
 case 7:return `
@@ -1690,7 +1690,7 @@ case 7:return `
   <article data-group="drop" data-kind="合集">${img(8,true,'thumb')}<div><b>周末生活合集</b><small>照片 + 视频 · 6 个文件</small><strong>¥36</strong><button class="btn" onclick="openProductDetail(2)">购买合集</button></div></article>
  </div>
  <div class="unlockable-delivery"><b>付款后立即获取</b><p>无需安装应用。购买完成后在当前页面查看文件交付状态。</p></div>
- <div class="unlockable-maker"><h3>创建数字商品</h3><input id="dropTitle" placeholder="商品名称"><input id="dropPrice" type="number" value="18"><select id="dropType"><option>照片文件</option><option>音频文件</option><option>视频文件</option><option>数字合集</option></select><input type="file" accept="image/*,video/*,audio/*,.pdf,.zip" multiple onchange="selectCreatorMedia(this)"><button class="btn" onclick="publishUnlockable()">创建商品链接</button></div>
+ 
 </div>`;
 case 8:return `
 <div class="kofi-page">
@@ -1698,7 +1698,7 @@ case 8:return `
  <section class="kofi-shop"><h3>数字小店</h3><div class="kofi-shop-grid"><article class="tile">${img(10,true)}<div class="pad"><b>日常照片合集</b><small>数字下载 · 12 张</small><div class="line"><strong>¥18</strong><button class="btn" onclick="openProductDetail(0)">购买</button></div></div></article><article class="tile">${img(11,true)}<div class="pad"><b>语音明信片</b><small>MP3 · 3 段</small><div class="line"><strong>¥9.9</strong><button class="btn" onclick="openProductDetail(1)">购买</button></div></div></article></div></section>
  <section class="kofi-membership"><h3>支持者会员</h3><div class="line"><div><b>亲密好友</b><small>每月专属动态与幕后更新</small></div><strong>¥28/月</strong><button class="btn" onclick="purchaseOffer('亲密好友会员',28)">加入</button></div></section>
  <section class="kofi-commission"><h3>委托创作</h3><p>定制文字、语音祝福或专属内容。</p><button class="btn" onclick="purchaseOffer('定制创作委托',88)">提交委托 · ¥88</button></section>
- <div class="kofi-editor"><h3>添加小店商品</h3><input type="file" accept="image/*,video/*,audio/*,.pdf" multiple onchange="selectCreatorMedia(this)"><input id="kofiProduct" placeholder="商品名称"><input id="kofiPrice" type="number" value="18"><button class="btn" onclick="publishKofi()">添加商品</button></div>
+ 
 </div>`;
 case 9:return `
 <div class="beacons-page">
@@ -1713,7 +1713,7 @@ case 9:return `
  <section id="bc-book" class="beacons-block"><h3>预约服务</h3><p>选择一个适合你的时间</p><input type="date" id="bcDate"><select id="bcTime"><option>上午 10:00</option><option>下午 14:00</option><option>晚上 20:00</option></select><button class="btn" onclick="purchaseOffer('预约专属体验',66)">提交预约 · ¥66</button></section>
  <section id="bc-members" class="beacons-block"><h3>会员入口</h3><div class="line"><b>亲密好友</b><strong>¥28/月</strong><button class="btn" onclick="purchaseOffer('亲密好友会员',28)">加入</button></div></section>
  <section id="bc-social" class="beacons-block"><h3>社交账号</h3><button onclick="toastMsg('社交主页演示入口')">短视频主页</button><button onclick="toastMsg('社交主页演示入口')">生活分享主页</button></section>
- <div class="beacons-editor"><h3>编辑主页模块</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><input id="beaconsName" value="林夏的主页"><select id="beaconsType"><option>数字下载商品</option><option>预约服务</option><option>会员订阅</option><option>社交主页链接</option></select><input id="beaconsProduct" placeholder="模块标题"><input id="beaconsPrice" type="number" value="18"><button class="btn" onclick="publishBeacons()">添加主页模块</button></div>
+ 
 </div>`;
 default:return '';
 }
