@@ -994,7 +994,7 @@ return heads[active]||'';
 function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function setCatalogFilter(group,value){document.querySelectorAll('[data-group="'+group+'"]').forEach(el=>el.style.display=value==='全部'||el.dataset.kind===value?'':'none')}
 function renderPlatformExperience(){
-const img=(i,blur=false,cls='photo')=>pic(i,blur,cls);
+const platformPhotoOrder=[[0,1,2,3,4,5],[2,4,1,5,0,3],[4,0,3,1,5,2],[1,5,2,4,3,0],[3,2,5,0,4,1],[5,1,4,2,0,3],[2,5,0,3,1,4],[4,3,1,5,2,0],[1,3,0,5,2,4],[3,0,4,1,5,2]][active]||[0,1,2,3,4,5];const img=(i,blur=false,cls='photo')=>pic(platformPhotoOrder[((i%platformPhotoOrder.length)+platformPhotoOrder.length)%platformPhotoOrder.length],blur,cls);
 const xoxoCreated=(createdContent[0]||[]).map(p=>{
  const media=creatorMediaPreview[p.id]||[];
  const first=media[0];
