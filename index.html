@@ -1064,6 +1064,44 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
  .manyvids-feature>img{height:215px}
  .loyalfans-video-grid img{height:138px}
 }
+
+/* 第三轮纯展示面：十个平台各自的品牌色与商品陈列节奏 */
+.catalog-showcase{--showcase-accent:#8d667a;--showcase-soft:#f8f0f4;--showcase-line:#eee5eb}
+.catalog-showcase .catalog-head h3{letter-spacing:-.035em}
+.catalog-showcase .catalog-head .pill{border:1px solid var(--showcase-line);background:var(--showcase-soft);color:var(--showcase-accent)}
+.catalog-showcase .catalog-spotlight{border-color:var(--showcase-line);background:linear-gradient(135deg,#fff 0%,var(--showcase-soft) 100%)}
+.catalog-showcase .spotlight-copy>small{color:var(--showcase-accent)}
+.catalog-showcase .spotlight-bottom strong,.catalog-showcase .catalog-buy strong{color:var(--showcase-accent)}
+.catalog-showcase .spotlight-bottom button,.catalog-showcase .catalog-buy button{background:var(--showcase-accent);color:#fff}
+.catalog-showcase .catalog-card{border-color:var(--showcase-line);box-shadow:0 5px 18px #17121a08}
+.catalog-showcase .catalog-kind{background:var(--showcase-accent);color:#fff}
+.catalog-showcase .catalog-subhead{border-bottom:1px solid var(--showcase-line);padding-bottom:9px}
+.catalog-showcase .catalog-subhead>span{color:var(--showcase-accent)}
+.catalog-p0{--showcase-accent:#9b647c;--showcase-soft:#fbf2f6;--showcase-line:#f0e4eb}
+.catalog-p1{--showcase-accent:#248d58;--showcase-soft:#eff8f2;--showcase-line:#e0eee4}
+.catalog-p2{--showcase-accent:#a58bdf;--showcase-soft:#f5f1fc;--showcase-line:#e7e0f3}
+.catalog-p3{--showcase-accent:#7454a8;--showcase-soft:#f4f0fa;--showcase-line:#e8e0f1}
+.catalog-p4{--showcase-accent:#bd493d;--showcase-soft:#fff3f1;--showcase-line:#f2e2df}
+.catalog-p5{--showcase-accent:#287eaa;--showcase-soft:#eff7fb;--showcase-line:#deebf2}
+.catalog-p6{--showcase-accent:#7556bd;--showcase-soft:#f4f1fc;--showcase-line:#e8e1f5}
+.catalog-p7{--showcase-accent:#355c83;--showcase-soft:#eff4f8;--showcase-line:#dfe8ef}
+.catalog-p8{--showcase-accent:#98683e;--showcase-soft:#faf4ed;--showcase-line:#eee3d6}
+.catalog-p9{--showcase-accent:#6651a4;--showcase-soft:#f4f1fb;--showcase-line:#e6e0f1}
+.catalog-showcase .catalog-image-wrap,.catalog-showcase .catalog-mixed-art{background:var(--showcase-soft)}
+.catalog-showcase .catalog-text{background:linear-gradient(145deg,var(--showcase-soft),#fff)}
+.catalog-showcase .catalog-audio{background:var(--showcase-soft)}
+.catalog-showcase .catalog-file{background:linear-gradient(145deg,var(--showcase-soft),#fff)}
+.catalog-showcase .catalog-file-icon{color:var(--showcase-accent)}
+.catalog-showcase .catalog-audio-icon{background:var(--showcase-accent)}
+.catalog-showcase .catalog-foot{border-top:1px solid var(--showcase-line);margin-top:14px;padding-top:12px}
+.catalog-showcase .catalog-card .catalog-info>b{line-height:1.4;letter-spacing:-.01em}
+.catalog-showcase .catalog-card .catalog-info>small{line-height:1.45}
+@media(max-width:380px){
+ .catalog-showcase .catalog-grid{gap:8px}
+ .catalog-showcase .catalog-card .catalog-info{padding:9px 10px 11px}
+ .catalog-showcase .catalog-card .catalog-buy button{padding:7px 9px}
+ .catalog-showcase .spotlight-copy h4{font-size:13px}
+}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
