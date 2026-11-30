@@ -883,6 +883,15 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
  body[data-platform="4"] .spotlight-art,.catalog-p4 .spotlight-art>.catalog-image-wrap{height:170px;min-height:170px}
  .spotlight-copy h4{font-size:16px}
 }
+
+/* Digital file products: document-first presentation, distinct from text posts */
+.catalog-file em{display:inline-block;margin-top:9px;font-style:normal;font-size:8px;letter-spacing:.13em;font-weight:800;color:#8b8f93}
+.catalog-p7 .catalog-file{background:linear-gradient(145deg,#f5f8fb,#e8eef4);border:1px solid #dce5ed}
+.catalog-p7 .catalog-file-icon{width:48px;height:58px;border-radius:9px;background:#fff;box-shadow:0 5px 15px #27394b12;color:#42617c}
+.catalog-p7 .catalog-file b{display:block;line-height:1.4}
+.catalog-p7 .catalog-file small{display:block;margin-top:5px}
+.catalog-p7 .catalog-file em{color:#57728c}
+@media(max-width:380px){.catalog-p7 .catalog-file{padding:11px}.catalog-p7 .catalog-file-icon{width:40px;height:50px}}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];
@@ -1128,9 +1137,9 @@ const bars=[9,15,22,13,28,19,11,25,17,30,14,21,10,26,16,23,12,19,28,14,22,9,17,2
 function art(p,i){
 const type=p[2];
 if(type==='photo'||type==='video'||type==='mixed')return '<div class="catalog-image-wrap">'+pic((i*3+active*2+1)%photos.length,true,'catalog-photo')+(type==='video'?'<span class="catalog-play">▶</span>':'')+'<span class="catalog-kind">'+p[2]+'</span></div>';
-if(type==='text'||type==='textFree'||type==='memberText'||type==='description'||type==='textFile')return '<div class="catalog-text"><div><span class="quote-mark">“</span><p>'+escHtml(p[4]||p[1])+'</p></div><small>'+(type==='textFree'?'公开文字':type==='memberText'?'会员专属文字':type==='description'?'链接语音/文字预告':'文字内容')+'</small></div>';
+if(type==='text'||type==='textFree'||type==='memberText'||type==='description')return '<div class="catalog-text"><div><span class="quote-mark">“</span><p>'+escHtml(p[4]||p[1])+'</p></div><small>'+(type==='textFree'?'公开文字':type==='memberText'?'会员专属文字':type==='description'?'链接语音/文字预告':'文字内容')+'</small></div>';
 if(type==='audio'||type==='teaserAudio')return '<div class="catalog-audio"><div class="catalog-audio-top"><span class="catalog-audio-icon">♫</span><span>'+(type==='teaserAudio'?'创作者语音留言':'专属语音内容')+'</span></div><div class="catalog-wave">'+bars.map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><small>语音 · '+p[1].split('·').pop().trim()+(type==='teaserAudio'?' · 购买前试听位':' · 音频商品')+'</small></div>';
-if(type==='file'||type==='textFile')return '<div class="catalog-file"><div class="catalog-file-icon">'+(p[1].includes('PDF')?'▤':'↓')+'</div><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>';
+if(type==='file'||type==='textFile')return '<div class="catalog-file"><div class="catalog-file-icon">'+(p[1].includes('PDF')?'▤':p[1].includes('ZIP')?'⇩':'↓')+'</div><div><b>'+p[0]+'</b><small>'+p[1]+'</small><em>'+(p[1].includes('PDF')?'PDF DOCUMENT':p[1].includes('ZIP')?'DIGITAL ARCHIVE':'DOWNLOAD FILE')+'</em></div></div>';
 const icons={membership:'♛',event:'◷',service:'✳',tip:'♡',course:'▹'};
 return '<div class="catalog-file"><div class="catalog-file-icon">'+(icons[type]||'✦')+'</div><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>';
 }
