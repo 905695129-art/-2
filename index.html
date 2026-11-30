@@ -1591,6 +1591,31 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 .creator-membership>strong{font-size:19px;white-space:nowrap}
 .creator-membership>strong span{font-size:10px;color:#888;font-weight:400}
 .creator-membership button{grid-column:1/-1;width:100%;border:0;border-radius:10px;background:#20c46b;color:#071b0f;font-weight:750;padding:12px;margin-top:7px}
+
+/* XOXO-inspired visitor-side product detail */
+.xoxo-product-detail{max-width:480px;margin:0 auto;padding:8px 0 30px;color:#191919}
+.xoxo-detail-creator{display:flex;align-items:center;gap:10px;padding:5px 2px 16px}
+.xoxo-detail-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ececea;font-size:15px;font-weight:750}
+.xoxo-detail-creator b{display:block;font-size:13px}.xoxo-detail-creator small{display:block;color:#999;font-size:11px;margin-top:3px}
+.xoxo-detail-type{margin-left:auto;padding:6px 10px;border-radius:20px;background:#f1f1ef;color:#777;font-size:10px}
+.xoxo-detail-media,.xoxo-detail-mixed{height:340px;position:relative;overflow:hidden;border-radius:17px;background:#e9e9e7}
+.xoxo-detail-media>img,.xoxo-detail-mixed>img{width:100%;height:100%;object-fit:cover;display:block}
+.xoxo-detail-media .detail-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffffd9;color:#171717}
+.xoxo-media-count{position:absolute;left:12px;top:12px;background:#171717b8;color:white;padding:7px 10px;border-radius:20px;font-size:10px}
+.xoxo-detail-mixed{display:grid;grid-template-columns:1.4fr 1fr;gap:5px;padding:5px}
+.xoxo-detail-mixed img{min-width:0;border-radius:12px}
+.xoxo-detail-mixed span{position:absolute;left:14px;bottom:14px;background:#171717b8;color:white;padding:7px 10px;border-radius:20px;font-size:10px}
+.xoxo-detail-audio,.xoxo-detail-text,.xoxo-detail-file{min-height:180px;border-radius:17px;background:#f1f1ef;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.xoxo-audio-icon{font-size:28px;margin-bottom:18px}.xoxo-wave{height:42px;display:flex;align-items:center;gap:4px}.xoxo-wave i{display:block;flex:1;max-width:5px;background:#777;border-radius:5px}.xoxo-detail-audio small,.xoxo-detail-text small,.xoxo-detail-file small{font-size:11px;color:#888;margin-top:14px}
+.xoxo-detail-text>span{font-size:44px;line-height:.8;color:#aaa}.xoxo-detail-text p{font-size:16px;line-height:1.7;margin:14px 0 0}
+.xoxo-detail-file{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}.xoxo-detail-file>b{width:54px;height:64px;border-radius:12px;background:white;display:grid;place-items:center;font-size:24px}.xoxo-detail-file strong{display:block;font-size:14px}.xoxo-detail-file small{display:block}
+.xoxo-detail-copy{padding:21px 2px 16px}.xoxo-detail-copy h1{font-size:22px;line-height:1.3;letter-spacing:-.04em;margin:0 0 9px}.xoxo-detail-copy p{font-size:13px;line-height:1.7;color:#777;margin:0}
+.xoxo-detail-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.xoxo-detail-meta span{font-size:10px;color:#777;background:#f2f2f0;border-radius:20px;padding:6px 9px}
+.xoxo-detail-buy{border-top:1px solid #ececea;padding:17px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.xoxo-detail-buy small{display:block;color:#999;font-size:11px;margin-bottom:5px}.xoxo-detail-buy strong{font-size:25px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.xoxo-detail-buy button{border:0;border-radius:12px;background:#20c46b;color:#092012;font-weight:800;font-size:14px;padding:14px 24px;min-width:145px;box-shadow:0 5px 14px #20c46b30}
+.xoxo-detail-paynote{text-align:center;font-size:10px;color:#aaa;padding:8px 0 0}.xoxo-detail-paynote i{font-style:normal;padding:0 5px}
+@media(max-width:380px){.xoxo-detail-media,.xoxo-detail-mixed{height:290px}.xoxo-detail-buy button{min-width:125px;padding:13px 16px}}
 </style></head><body><header class="top"><div class="brand">Heart Studio · 十位女生的个人内容主页</div><div class="sub">照片 · 视频 · 语音 · 专属内容展示</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
@@ -1905,25 +1930,22 @@ function openCatalogDetail(platform,index){
  const item=window.catalogShowcaseData?.[platform]?.items?.[index];if(!item)return;
  const [title,subtitle,type,price,copy]=item;
  const detail=document.getElementById('detailView');detail.dataset.platform=String(platform);
- document.getElementById('detailBrand').textContent=names[platform]+' · 商品详情';
+ document.getElementById('detailBrand').textContent=names[platform]+' · 内容商店';
  let visual='';
- if(type==='text'||type==='textFree'||type==='memberText'||type==='description'){
-  visual='<div class="catalog-text detail-text-preview"><span class="quote-mark">“</span><p>'+esc(copy||subtitle)+'</p><small>'+(type==='memberText'?'会员专属文字':type==='textFree'?'公开文字动态':type==='description'?'购买前内容说明':'付费文字内容')+'</small></div>';
- }else if(type==='audio'||type==='teaserAudio'){
-  visual='<div class="catalog-audio detail-audio-preview"><div class="catalog-audio-top"><span class="catalog-audio-icon">♫</span><span>语音内容 · '+esc(subtitle)+'</span></div><div class="catalog-wave">'+Array.from({length:36},(_,i)=>'<i style="height:'+([10,18,25,14,30,20,12,27][i%8])+'px"></i>').join('')+'</div><small>'+(type==='teaserAudio'?'创作者语音留言 · 购买前预告':'独立音频商品 · 当前为波形示意')+'</small></div>';
- }else if(type==='file'||type==='textFile'){
-  const fileKind=subtitle.includes('PDF')?'PDF DOCUMENT':subtitle.includes('ZIP')?'ZIP ARCHIVE':'DIGITAL FILE';
-  visual='<div class="catalog-file detail-file-preview"><div class="catalog-file-icon">'+(subtitle.includes('PDF')?'▤':subtitle.includes('ZIP')?'⇩':'↓')+'</div><div><b>'+esc(title)+'</b><small>'+esc(subtitle)+'</small><em>'+fileKind+'</em><span>购买后获取数字文件</span></div></div>';
- }else if(type==='photo'||type==='video'){
-  visual='<div class="detail-hero detail-media-preview">'+pic((index+platform)%photos.length,true,'')+(type==='video'?'<span class="detail-play">▶</span>':'')+'</div><div class="detail-meta"><span>'+esc(subtitle)+'</span><span>'+(type==='video'?'视频作品预览':'照片内容预览')+'</span></div>';
+ if(type==='photo'||type==='video'){
+  visual='<div class="xoxo-detail-media">'+pic((index+platform)%photos.length,true,'')+(type==='video'?'<span class="detail-play">▶</span>':'')+'<span class="xoxo-media-count">'+esc(subtitle)+'</span></div>';
  }else if(type==='mixed'){
-  visual='<div class="detail-mixed-preview"><div class="detail-mixed-main">'+pic((index+platform)%photos.length,true,'')+'</div><div class="detail-mixed-side">'+pic((index+platform+2)%photos.length,true,'')+pic((index+platform+4)%photos.length,true,'')+'</div><span class="detail-mixed-count">'+esc(subtitle)+'</span></div>';
+  visual='<div class="xoxo-detail-mixed">'+pic((index+platform)%photos.length,true,'')+pic((index+platform+2)%photos.length,true,'')+'<span>'+esc(subtitle)+'</span></div>';
+ }else if(type==='audio'||type==='teaserAudio'){
+  visual='<div class="xoxo-detail-audio"><div class="xoxo-audio-icon">♫</div><div class="xoxo-wave">'+Array.from({length:34},(_,i)=>'<i style="height:'+([9,16,23,13,28,18,11,24][i%8])+'px"></i>').join('')+'</div><small>'+esc(subtitle)+'</small></div>';
+ }else if(type==='text'||type==='textFree'||type==='memberText'||type==='description'){
+  visual='<div class="xoxo-detail-text"><span>“</span><p>'+esc(copy||subtitle)+'</p><small>文字内容预览</small></div>';
  }else{
-  visual='<div class="catalog-file detail-file-preview"><div class="catalog-file-icon">'+(type==='event'?'◷':type==='membership'?'♛':type==='service'?'✳':type==='course'?'▹':type==='tip'?'♡':'▤')+'</div><div><b>'+esc(title)+'</b><small>'+esc(subtitle)+'</small><em>'+(type==='event'?'EVENT PASS':type==='membership'?'MEMBERSHIP':type==='service'?'PERSONAL SERVICE':type==='course'?'DIGITAL COURSE':'CREATOR SUPPORT')+'</em></div></div>';
+  visual='<div class="xoxo-detail-file"><b>'+(type==='membership'?'♛':type==='event'?'◷':type==='service'?'✳':type==='course'?'▶':'▤')+'</b><div><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small></div></div>';
  }
- const note=platform===0?'消息商品：文字、语音和媒体可分别作为付费消息发送。':platform===1?'链接商品：照片/视频为付费主体，语音留言仅作购买前预告。':platform===2?'动态商品：可设置公开、关注者、订阅会员或单条付费权限。':platform===3?'会员商品：周期订阅权益与单条 PPV 分开购买。':platform===4?'市场商品：以作品规格、分类和定制申请为核心。':platform===5?'影音商店：视频、音频、照片和付费消息分栏管理。':platform===6?'通行权益：展示会员期限、活动时间、席位与预约规则。':platform===7?'数字交付：购买后应获得对应文件格式与下载入口。':platform===8?'创作支持：可购买数字商品、支持目标或提交委托。':'主页项目：从统一主页进入商品、课程、预约或会员服务。';
- const actionLabel=platform===0?'解锁消息':platform===1?'解锁内容':platform===2?'解锁动态':platform===3?'加入会员 / 解锁':platform===4?'购买作品':platform===5?'获取影音内容':platform===6?'获取通行权益':platform===7?'获取文件':platform===8?'支持 / 购买': '查看并购买';
- document.getElementById('detailContent').innerHTML='<div class="detail-body"><div class="detail-kicker">'+names[platform]+' / '+esc(type)+'</div><h1>'+esc(title)+'</h1><p class="detail-desc">'+esc(subtitle)+'</p>'+visual+'<div class="detail-extra"><h3>商品形式</h3><p>'+note+'</p></div><div class="detail-extra"><h3>内容说明</h3><p>'+esc(copy||subtitle)+'</p></div><div class="detail-price-row"><div><div class="detail-kicker">'+(type==='membership'?'会员/权益价格':'商品价格')+'</div><div class="detail-price">'+(price===0?'免费':'¥'+price)+'</div></div><button class="detail-buy" onclick="'+(price===0?'closeProductDetail();toastMsg(\'这是免费内容展示样例\')':'purchaseOffer('+JSON.stringify(title)+','+price+')')+'">'+(price===0?'免费查看':actionLabel)+'</button></div><div class="detail-note">微信支付 · 支付宝演示 ｜ 不会真实扣款</div></div>';
+ const free=Number(price)===0;
+ const label=free?'免费查看':type==='membership'?'加入会员':type==='service'?'提交预约':type==='event'?'获取席位':'立即解锁';
+ document.getElementById('detailContent').innerHTML='<div class="xoxo-product-detail"><div class="xoxo-detail-creator"><span class="xoxo-detail-avatar">'+esc((names[platform]||'她').slice(0,1))+'</span><div><b>'+esc(names[platform])+'</b><small>个人内容商店</small></div><span class="xoxo-detail-type">'+esc(type==='photo'?'照片':type==='video'?'视频':type==='audio'?'语音':type==='mixed'?'组合内容':type==='membership'?'会员权益':type==='file'||type==='textFile'?'数字文件':'专属内容')+'</span></div>'+visual+'<div class="xoxo-detail-copy"><h1>'+esc(title)+'</h1><p>'+esc(copy||subtitle)+'</p><div class="xoxo-detail-meta"><span>即时开放</span><span>一次性购买</span><span>数字内容</span></div></div><div class="xoxo-detail-buy"><div><small>价格</small><strong>'+(free?'免费':'¥'+price)+'</strong></div><button onclick="'+(free?'closeProductDetail();toastMsg(\'免费内容展示样例\')':'purchaseOffer('+JSON.stringify(title)+','+Number(price)+')')+'">'+label+'</button></div><div class="xoxo-detail-paynote">微信支付 · 支付宝演示 <i>·</i> 不会真实扣款</div></div>';
  detail.classList.add('show');detail.setAttribute('aria-hidden','false');detail.scrollTop=0;
 }
 
