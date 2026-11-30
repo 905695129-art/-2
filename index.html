@@ -641,6 +641,7 @@ function creatorManagerLabels(){
 }
 function creatorItemMatchesSection(p,section){
  if(section===0)return true;
+ if(active===0){if(section===1)return p.status==='draft'||p.details?.status==='draft';if(section===2)return true;if(section===3)return isUnlocked(p.id)}
  const kind=String(p.kind||'').toLowerCase();
  const title=String(p.title||'').toLowerCase();
  const detail=JSON.stringify(p.details||{}).toLowerCase();
