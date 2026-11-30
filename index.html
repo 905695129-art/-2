@@ -311,6 +311,111 @@ body[data-platform="4"] .catalog-buy button{border-radius:4px}
 .catalog-p9 .catalog-image-wrap,.catalog-p9 .catalog-text,.catalog-p9 .catalog-audio,.catalog-p9 .catalog-file{height:100%;min-height:136px}
 .catalog-p9 .catalog-info{align-self:center}
 @media(max-width:360px){.catalog-p1 .catalog-image-wrap,.catalog-p1 .catalog-photo,.catalog-p4 .catalog-image-wrap,.catalog-p4 .catalog-photo{height:155px}.catalog-p0 .catalog-card,.catalog-p2 .catalog-card,.catalog-p3 .catalog-card,.catalog-p5 .catalog-card,.catalog-p6 .catalog-card,.catalog-p7 .catalog-card,.catalog-p9 .catalog-card{grid-template-columns:94px minmax(0,1fr)}}
+
+/* 2026 premium storefront presentation */
+#app{max-width:490px}
+.showcase-masthead{--brand:#20252b;--soft:#eef1f3;position:relative;isolation:isolate;overflow:hidden;margin:2px 0 18px;border-radius:27px;background:var(--soft);color:var(--brand);box-shadow:0 16px 42px rgba(20,24,30,.09)}
+.showcase-cover{height:190px;position:relative;overflow:hidden;background:#d9dce0}
+.showcase-cover>img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
+.showcase-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 15%,rgba(0,0,0,.58) 100%)}
+.showcase-cover-label{position:absolute;z-index:1;left:17px;top:15px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.showcase-cover-title{position:absolute;z-index:1;left:18px;right:18px;bottom:18px;color:#fff;font-family:Georgia,serif;font-size:clamp(27px,7vw,38px);line-height:1.02;letter-spacing:-.045em;font-weight:500}
+.showcase-profile{display:flex;align-items:center;gap:12px;padding:16px 17px 12px}
+.showcase-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 12px #0002}
+.showcase-profile-copy{min-width:0;flex:1}
+.showcase-profile-copy b{display:block;font-size:14px;letter-spacing:-.02em}
+.showcase-profile-copy small{display:block;color:color-mix(in srgb,var(--brand) 56%,transparent);font-size:10px;margin-top:3px}
+.showcase-follow{border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:99px;background:transparent;color:var(--brand);padding:8px 13px;font-size:10px;font-weight:750}
+.showcase-bio{padding:0 18px 14px;font-size:11px;line-height:1.65;color:color-mix(in srgb,var(--brand) 70%,transparent)}
+.showcase-stats{display:flex;gap:0;border-top:1px solid color-mix(in srgb,var(--brand) 12%,transparent);padding:11px 17px 14px}
+.showcase-stat{flex:1;border-right:1px solid color-mix(in srgb,var(--brand) 12%,transparent)}
+.showcase-stat:last-child{border:0}
+.showcase-stat b{display:block;font-size:14px;letter-spacing:-.03em}
+.showcase-stat small{display:block;font-size:9px;color:color-mix(in srgb,var(--brand) 54%,transparent);margin-top:2px}
+body[data-platform="0"] .showcase-masthead{--brand:#4b2838;--soft:#f6eaf0}
+body[data-platform="1"] .showcase-masthead{--brand:#202a25;--soft:#eef1ee}
+body[data-platform="2"] .showcase-masthead{--brand:#f5f0fa;--soft:#211d27}
+body[data-platform="3"] .showcase-masthead{--brand:#f4ead7;--soft:#1c1915}
+body[data-platform="4"] .showcase-masthead{--brand:#f7eeee;--soft:#211719}
+body[data-platform="5"] .showcase-masthead{--brand:#233d4c;--soft:#eaf2f5}
+body[data-platform="6"] .showcase-masthead{--brand:#382c58;--soft:#f0ebfb}
+body[data-platform="7"] .showcase-masthead{--brand:#28415a;--soft:#edf3f8}
+body[data-platform="8"] .showcase-masthead{--brand:#5b4030;--soft:#f8f0e5}
+body[data-platform="9"] .showcase-masthead{--brand:#352b57;--soft:#f0edfa}
+.catalog-showcase{margin:24px 0 27px}
+.catalog-head{align-items:end;margin:0 2px 15px}
+.catalog-head h3{font-size:22px;letter-spacing:-.055em;font-weight:780}
+.catalog-head small{font-size:10px;letter-spacing:.04em}
+.catalog-grid{gap:13px}
+.catalog-card{border-radius:19px;border:1px solid rgba(30,35,40,.065);box-shadow:0 8px 26px rgba(24,30,38,.075);transition:transform .2s ease,box-shadow .2s ease}
+.catalog-image-wrap,.catalog-photo{height:168px}
+.catalog-photo{filter:blur(8px);transform:scale(1.07)}
+.catalog-kind{font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;backdrop-filter:blur(12px)}
+.catalog-info{padding:13px 13px 14px}
+.catalog-info b{font-size:13px;line-height:1.48;min-height:38px;letter-spacing:-.015em}
+.catalog-info small{font-size:10px;line-height:1.55}
+.catalog-buy{padding-top:2px}
+.catalog-buy strong{font-size:19px;letter-spacing:-.055em}
+.catalog-buy button{border-radius:99px;padding:9px 13px;font-size:10px;letter-spacing:.01em}
+.catalog-text,.catalog-audio,.catalog-file{min-height:168px}
+.catalog-text{padding:16px;background:linear-gradient(145deg,#fbf7f1,#eee5d9)}
+.catalog-text .quote-mark{font-size:38px}
+.catalog-text p{font-family:Georgia,serif;font-size:14px;line-height:1.65;letter-spacing:-.01em}
+.catalog-audio{padding:16px;background:linear-gradient(145deg,#eef4f0,#dce8df)}
+.catalog-wave{height:44px}
+.catalog-wave i{width:3px;border-radius:9px}
+.catalog-file{padding:16px;background:linear-gradient(145deg,#f1f3f8,#e3e8f1)}
+.catalog-file-icon{width:46px;height:54px;border-radius:12px}
+.catalog-p0 .catalog-card{grid-template-columns:116px minmax(0,1fr);border-radius:18px}
+.catalog-p0 .catalog-image-wrap,.catalog-p0 .catalog-text,.catalog-p0 .catalog-audio,.catalog-p0 .catalog-file{min-height:146px}
+.catalog-p1 .catalog-card{border-radius:22px}
+.catalog-p1 .catalog-image-wrap,.catalog-p1 .catalog-photo{height:192px}
+.catalog-p2 .catalog-card{grid-template-columns:132px minmax(0,1fr);border-radius:15px}
+.catalog-p3 .catalog-card{grid-template-columns:148px minmax(0,1fr);border-radius:18px}
+.catalog-p4 .catalog-card{border-radius:9px}
+.catalog-p4 .catalog-buy button{border-radius:5px}
+.catalog-p5 .catalog-card{grid-template-columns:124px minmax(0,1fr);border-radius:13px}
+.catalog-p6 .catalog-card{grid-template-columns:98px minmax(0,1fr);border-radius:15px;border-style:solid}
+.catalog-p7 .catalog-card{grid-template-columns:92px minmax(0,1fr);border-radius:13px}
+.catalog-p8 .catalog-card{border-radius:19px}
+.catalog-p9 .catalog-card{grid-template-columns:126px minmax(0,1fr);border-radius:18px}
+body[data-platform="0"] .catalog-buy button{background:#b54d78}
+body[data-platform="1"] .catalog-buy button{background:#1cbd69}
+body[data-platform="2"] .catalog-buy button{background:#8b5cf6}
+body[data-platform="3"] .catalog-buy button{background:#c6a46a;color:#1d1912}
+body[data-platform="4"] .catalog-buy button{background:#e54848}
+body[data-platform="5"] .catalog-buy button{background:#1673a5}
+body[data-platform="6"] .catalog-buy button{background:#6d4bc3}
+body[data-platform="7"] .catalog-buy button{background:#286da6}
+body[data-platform="8"] .catalog-buy button{background:#a66a43}
+body[data-platform="9"] .catalog-buy button{background:#6855b5}
+.xoxo-app,.unlockt-product,.fansly-page,.fanvue-page,.manyvids-page,.loyalfans-page,.passes-page,.unlockable-page,.kofi-page,.beacons-page{box-shadow:0 14px 38px rgba(24,30,38,.07)}
+.xoxo-app{border-radius:25px;padding:16px}
+.unlockt-product{border-radius:26px;padding:11px}
+.unlockt-hero{height:355px;border-radius:22px}
+.unlockt-product-body{border-radius:22px;padding:19px}
+.fansly-page{border-radius:22px;padding:15px}
+.fansly-cover{height:205px}
+.fansly-post{border:1px solid #ffffff0c;border-radius:17px;padding:15px}
+.fanvue-page{border-radius:22px;padding:15px}
+.fanvue-banner{height:180px;overflow:hidden;border-radius:15px}
+.fanvue-tier{border-radius:14px;padding:15px}
+.manyvids-page{border-radius:12px;padding:16px}
+.manyvids-feature{border-radius:10px;padding:12px}
+.manyvids-feature>img{height:255px;border-radius:6px}
+.loyalfans-page{border-radius:22px;padding:17px}
+.loyalfans-video-grid article{border-radius:15px;padding:9px}
+.loyalfans-video-grid img{border-radius:10px}
+.passes-page{border-radius:24px;padding:15px}
+.passes-welcome{border-radius:20px;padding:19px}
+.passes-membership,.passes-events,.passes-shop{border-radius:18px;padding:16px}
+.unlockable-page{border-radius:18px;padding:17px}
+.unlockable-products img{border-radius:13px}
+.kofi-page{border-radius:22px;padding:16px}
+.kofi-card{border-radius:22px;padding:22px}
+.beacons-page{border-radius:22px;padding:16px}
+.beacons-link-stack button{border-radius:16px;padding:15px}
+@media(max-width:380px){.showcase-cover{height:166px}.showcase-profile{padding:13px 14px 10px}.showcase-bio{padding-inline:15px}.showcase-stats{padding-inline:15px}.catalog-grid{gap:9px}.catalog-image-wrap,.catalog-photo{height:148px}.catalog-info{padding:10px}.catalog-info b{font-size:12px}.catalog-buy strong{font-size:17px}.catalog-buy button{padding:8px 10px}.catalog-p0 .catalog-card,.catalog-p2 .catalog-card,.catalog-p3 .catalog-card,.catalog-p5 .catalog-card,.catalog-p6 .catalog-card,.catalog-p7 .catalog-card,.catalog-p9 .catalog-card{grid-template-columns:96px minmax(0,1fr)}.unlockt-hero{height:300px}}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];
@@ -554,8 +659,24 @@ const data=[
 const c=data[active];return '<section class="catalog-showcase"><div class="catalog-head"><div><h3>'+c[0]+'</h3><small>'+c[1]+'</small></div><span class="pill">精选 '+c[2].length+' 项</span></div><div class="catalog-grid">'+c[2].map((p,i)=>'<article class="catalog-card"><div class="catalog-image-wrap">'+pic((i+active)%5,true,'catalog-photo')+'<span class="catalog-kind">'+p[2]+'</span></div><div class="catalog-info"><b>'+p[0]+'</b><small>'+p[1]+'</small><div class="catalog-buy"><strong>'+(p[3]===0?'免费':'¥'+p[3])+'</strong><button onclick="purchaseOffer('+JSON.stringify(p[0])+','+p[3]+')">'+(p[3]===0?'免费查看':'立即查看')+'</button></div></div></article>').join('')+'</div><div class="catalog-foot">平台商品陈列示例 · 点击体验演示购买</div></section>';
 }
 
+function renderShowcaseMasthead(){
+ const profiles=[
+  ['PRIVATE NOTES','A little closer','把文字、声音和影像，变成一条条只属于彼此的私密消息。','私聊消息','24','本周消息','4.9k','关注者'],
+  ['ONE LINK · ONE MOMENT','A private collection','一条链接，收藏这一刻。精选照片与影像，完整内容一次解锁。','分享内容','08','精选作品','2.6k','访问'],
+  ['THE DAILY EDIT','Closer every day','日常动态、锁定内容与粉丝专属更新，都在这里持续发生。','粉丝动态','94','已发布动态','2.8k','关注者'],
+  ['MEMBERS ONLY','The inner circle','订阅会员的专属日记、幕后影像与持续更新的内容空间。','会员内容','12','本月更新','1.9k','订阅者'],
+  ['THE VIDEO ROOM','Selected works','精选影像、照片套装与定制作品，像一间真正的数字作品商店。','作品商店','26','视频作品','8','照片套装'],
+  ['AUDIO · VIDEO · NOTES','A creator archive','视频、语音、照片与私信，各自拥有清晰的内容入口。','影音收藏','42','影音作品','16','语音内容'],
+  ['ACCESS & EXPERIENCES','Your place, your pass','会员通行证、限量活动与专属体验，所有权益一目了然。','专属体验','03','会员方案','02','近期活动'],
+  ['DIGITAL GOODS','Made to keep','把数字文件、音频信件和主题合集，整理成一间精致的小商店。','数字商品','18','可下载内容','06','主题合集'],
+  ['A LITTLE SUPPORT','Made with care','用数字小物、创作支持和专属委托，连接每一次喜欢。','创作小店','12','精选商品','03','委托项目'],
+  ['YOUR CREATOR PAGE','Everything in one place','一个主页，清楚呈现作品、课程、预约与会员内容。','个人主页','08','内容入口','04','服务项目']
+ ];
+ const p=profiles[active]||profiles[0];
+ return '<section class="showcase-masthead"><div class="showcase-cover">'+pic((active+1)%5,false,'')+'<span class="showcase-cover-label">'+p[0]+'</span><div class="showcase-cover-title">'+p[1]+'</div></div><div class="showcase-profile">'+pic(0,false,'showcase-avatar')+'<div class="showcase-profile-copy"><b>林夏 · Creator</b><small>创作者主页 · 已持续更新</small></div><button class="showcase-follow" onclick="toastMsg(\'关注功能为演示\')">＋ 关注</button></div><div class="showcase-bio">'+p[2]+'</div><div class="showcase-stats"><div class="showcase-stat"><b>'+p[4]+'</b><small>'+p[5]+'</small></div><div class="showcase-stat"><b>'+p[6]+'</b><small>'+p[7]+'</small></div><div class="showcase-stat"><b>精选</b><small>'+p[3]+'</small></div></div></section>';
+}
 function render(){document.body.dataset.platform=String(active);document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===active));let a='';
-a=renderPlatformExperience();a+=renderCatalogShowcase();if(!sharedItem){}if(createdContent[active]?.length){a+='<div class="section">'+(['已发送的付费消息','我的分享链接','已发布动态','会员内容管理','已上架视频与照片','影音商品管理','会员与活动管理','数字文件商品库','小店商品管理','主页模块管理'][active])+'</div>'+createdContent[active].map((p,i)=>'<div class="tile pad"><div class="line"><b>'+esc(p.title)+'</b><b class="price">¥'+esc(p.price)+'</b></div><div class="muted" style="margin-top:6px">'+esc(p.kind)+' · '+esc(p.access||'独立售卖')+' · '+(isUnlocked(p.id)?'已解锁':'待解锁')+'</div>'+(p.details?.description?'<div class="muted" style="margin-top:8px">'+esc(p.details.description)+'</div>':'')+(p.details?.freePreview?'<div class="pill" style="margin-top:7px">'+esc(p.details.freePreview)+'</div>':'')+(creatorMediaPreview[p.id]||[]).map(f=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-top:10px">':f.type.startsWith('video/')?'<video src="'+f.url+'" controls playsinline style="width:100%;max-height:230px;border-radius:12px;margin-top:10px"></video>':f.type.startsWith('audio/')?'<audio src="'+f.url+'" controls style="width:100%;margin-top:10px"></audio>':'').join('')+'<div class="muted" style="margin-top:6px">'+(p.media?.length?'关联文件 '+p.media.length+' 个':'尚未关联媒体文件')+'</div><div class="line" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="openProductDetail('+p.id+')">'+(isUnlocked(p.id)?'查看内容':'购买并解锁')+'</button><button class="btn secondary" style="flex:1" onclick="share商品('+active+','+p.id+',\''+esc(p.title).replace(/'/g,"\\'")+'\',\''+esc(p.price)+'\',\''+esc(p.kind).replace(/'/g,"\\'")+'\')">分享链接</button></div></div>').join('')}if(sharedItem){const opened=isUnlocked(sharedItem.id);const localProduct=(createdContent[sharedItem.platform]||[]).find(p=>p.id===sharedItem.id);const media=creatorMediaPreview[sharedItem.id]||[];const mediaHTML=media.map(f=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-top:10px">':f.type.startsWith('video/')?'<video src="'+f.url+'" controls playsinline style="width:100%;max-height:420px;border-radius:14px;margin-top:10px"></video>':f.type.startsWith('audio/')?'<audio src="'+f.url+'" controls style="width:100%;margin-top:12px"></audio>':'').join('');const voiceTeaser=media.find(f=>f.type.startsWith('audio/'));const voiceTeaserHTML=voiceTeaser?'<div class="tile pad" style="margin-top:12px"><div class="muted">创作者语音留言 · 购买前试听</div><audio src="'+voiceTeaser.url+'" controls style="width:100%;margin-top:8px"></audio></div>':'';a='<div class="tile pad" style="margin:12px 0"><div class="muted">创作者分享的专属内容</div><h2 style="margin:10px 0">'+esc(sharedItem.title)+'</h2><div class="line"><span class="muted">'+esc(sharedItem.kind)+'</span><b class="price">¥'+esc(sharedItem.price)+'</b></div><div class="muted" style="margin-top:10px">创作者 · 林夏　·　一次性购买</div>'+(sharedItem.description?'<div class="muted" style="margin-top:10px;line-height:1.7">'+esc(sharedItem.description)+'</div>':'')+(sharedItem.freePreview?'<div class="pill" style="margin-top:8px">'+esc(sharedItem.freePreview)+'</div>':'')+voiceTeaserHTML+(opened?'<div style="margin-top:14px;padding:14px;border-radius:14px;background:#f1f4f1"><div style="font-size:22px">✓</div><b>已完成模拟解锁</b><div class="muted" style="margin-top:6px">'+(mediaHTML?'以下为当前设备可读取的完整媒体：':'该分享链接只有商品信息。创作者媒体目前保存在原设备，尚未上传到云端，因此此设备无法读取文件。')+'</div>'+mediaHTML+'</div>':'<div style="position:relative;margin-top:14px;border-radius:14px;overflow:hidden;background:#eee;min-height:170px">'+(media.length?media.slice(0,3).map((f,mi)=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:32%;height:170px;object-fit:cover;filter:'+(mi===0&&sharedItem.freePreview==='第一张照片免费预览'?'none':'blur(18px)')+';margin-right:1%">':'<div style="display:inline-flex;width:32%;height:170px;align-items:center;justify-content:center;background:#ddd">媒体</div>').join(''):'<div style="height:170px;display:flex;align-items:center;justify-content:center;color:#888">专属媒体预览</div>')+'<span class="pill" style="position:absolute;left:12px;top:12px;background:#ffffffdf">购买后查看完整内容</span></div><div class="muted" style="margin-top:12px">购买前可查看商品信息。完成模拟支付后展示解锁状态。</div><button class="btn" style="width:100%;margin-top:14px" onclick="openProductDetail('+sharedItem.id+')">购买并解锁 · ¥'+esc(sharedItem.price)+'</button>')+'</div>'+a}document.getElementById('app').innerHTML=a;document.querySelectorAll('.native-nav span').forEach(el=>{el.style.cursor='pointer';el.setAttribute('role','button');el.tabIndex=0;el.onclick=()=>jumpNativeTab(el.textContent.trim());el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jumpNativeTab(el.textContent.trim())}}})}
+a=renderShowcaseMasthead();a+=renderPlatformExperience();a+=renderCatalogShowcase();if(!sharedItem){}if(createdContent[active]?.length){a+='<div class="section">'+(['已发送的付费消息','我的分享链接','已发布动态','会员内容管理','已上架视频与照片','影音商品管理','会员与活动管理','数字文件商品库','小店商品管理','主页模块管理'][active])+'</div>'+createdContent[active].map((p,i)=>'<div class="tile pad"><div class="line"><b>'+esc(p.title)+'</b><b class="price">¥'+esc(p.price)+'</b></div><div class="muted" style="margin-top:6px">'+esc(p.kind)+' · '+esc(p.access||'独立售卖')+' · '+(isUnlocked(p.id)?'已解锁':'待解锁')+'</div>'+(p.details?.description?'<div class="muted" style="margin-top:8px">'+esc(p.details.description)+'</div>':'')+(p.details?.freePreview?'<div class="pill" style="margin-top:7px">'+esc(p.details.freePreview)+'</div>':'')+(creatorMediaPreview[p.id]||[]).map(f=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin-top:10px">':f.type.startsWith('video/')?'<video src="'+f.url+'" controls playsinline style="width:100%;max-height:230px;border-radius:12px;margin-top:10px"></video>':f.type.startsWith('audio/')?'<audio src="'+f.url+'" controls style="width:100%;margin-top:10px"></audio>':'').join('')+'<div class="muted" style="margin-top:6px">'+(p.media?.length?'关联文件 '+p.media.length+' 个':'尚未关联媒体文件')+'</div><div class="line" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1" onclick="openProductDetail('+p.id+')">'+(isUnlocked(p.id)?'查看内容':'购买并解锁')+'</button><button class="btn secondary" style="flex:1" onclick="share商品('+active+','+p.id+',\''+esc(p.title).replace(/'/g,"\\'")+'\',\''+esc(p.price)+'\',\''+esc(p.kind).replace(/'/g,"\\'")+'\')">分享链接</button></div></div>').join('')}if(sharedItem){const opened=isUnlocked(sharedItem.id);const localProduct=(createdContent[sharedItem.platform]||[]).find(p=>p.id===sharedItem.id);const media=creatorMediaPreview[sharedItem.id]||[];const mediaHTML=media.map(f=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-top:10px">':f.type.startsWith('video/')?'<video src="'+f.url+'" controls playsinline style="width:100%;max-height:420px;border-radius:14px;margin-top:10px"></video>':f.type.startsWith('audio/')?'<audio src="'+f.url+'" controls style="width:100%;margin-top:12px"></audio>':'').join('');const voiceTeaser=media.find(f=>f.type.startsWith('audio/'));const voiceTeaserHTML=voiceTeaser?'<div class="tile pad" style="margin-top:12px"><div class="muted">创作者语音留言 · 购买前试听</div><audio src="'+voiceTeaser.url+'" controls style="width:100%;margin-top:8px"></audio></div>':'';a='<div class="tile pad" style="margin:12px 0"><div class="muted">创作者分享的专属内容</div><h2 style="margin:10px 0">'+esc(sharedItem.title)+'</h2><div class="line"><span class="muted">'+esc(sharedItem.kind)+'</span><b class="price">¥'+esc(sharedItem.price)+'</b></div><div class="muted" style="margin-top:10px">创作者 · 林夏　·　一次性购买</div>'+(sharedItem.description?'<div class="muted" style="margin-top:10px;line-height:1.7">'+esc(sharedItem.description)+'</div>':'')+(sharedItem.freePreview?'<div class="pill" style="margin-top:8px">'+esc(sharedItem.freePreview)+'</div>':'')+voiceTeaserHTML+(opened?'<div style="margin-top:14px;padding:14px;border-radius:14px;background:#f1f4f1"><div style="font-size:22px">✓</div><b>已完成模拟解锁</b><div class="muted" style="margin-top:6px">'+(mediaHTML?'以下为当前设备可读取的完整媒体：':'该分享链接只有商品信息。创作者媒体目前保存在原设备，尚未上传到云端，因此此设备无法读取文件。')+'</div>'+mediaHTML+'</div>':'<div style="position:relative;margin-top:14px;border-radius:14px;overflow:hidden;background:#eee;min-height:170px">'+(media.length?media.slice(0,3).map((f,mi)=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:32%;height:170px;object-fit:cover;filter:'+(mi===0&&sharedItem.freePreview==='第一张照片免费预览'?'none':'blur(18px)')+';margin-right:1%">':'<div style="display:inline-flex;width:32%;height:170px;align-items:center;justify-content:center;background:#ddd">媒体</div>').join(''):'<div style="height:170px;display:flex;align-items:center;justify-content:center;color:#888">专属媒体预览</div>')+'<span class="pill" style="position:absolute;left:12px;top:12px;background:#ffffffdf">购买后查看完整内容</span></div><div class="muted" style="margin-top:12px">购买前可查看商品信息。完成模拟支付后展示解锁状态。</div><button class="btn" style="width:100%;margin-top:14px" onclick="openProductDetail('+sharedItem.id+')">购买并解锁 · ¥'+esc(sharedItem.price)+'</button>')+'</div>'+a}document.getElementById('app').innerHTML=a;document.querySelectorAll('.native-nav span').forEach(el=>{el.style.cursor='pointer';el.setAttribute('role','button');el.tabIndex=0;el.onclick=()=>jumpNativeTab(el.textContent.trim());el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jumpNativeTab(el.textContent.trim())}}})}
 function share商品(platform,id,title,price,kind){const u=new URL(location.href.split('#')[0]);u.search='';const product=(createdContent[platform]||[]).find(p=>p.id===id);u.searchParams.set('商品平台',platform);u.searchParams.set('商品编号',id);u.searchParams.set('商品标题',title);u.searchParams.set('商品价格',price);u.searchParams.set('商品类型',kind);if(product?.details?.description)u.searchParams.set('商品说明',product.details.description);if(product?.details?.freePreview)u.searchParams.set('免费预览',product.details.freePreview);if(product?.details?.blur)u.searchParams.set('预览模糊',product.details.blur);if(product?.details?.expiry)u.searchParams.set('链接期限',product.details.expiry);if(product?.details?.maxFiles)u.searchParams.set('文件上限',product.details.maxFiles);const link=u.toString();if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(()=>toastMsg('专属商品链接已复制')).catch(()=>toastMsg(link))}else{toastMsg(link)}}function copyItemLink(i){share商品(active,i,'专属内容 '+(i+1),'18','独立商品')}
 function copy创作者链接(){const link=location.href.split('#')[0]+'?creator=linxia';if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(()=>toastMsg('主页链接已复制')).catch(()=>toastMsg(link))}else{toastMsg(link)}}
 function joinDropUpdates(){const v=document.getElementById('dropEmail')?.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'')){toastMsg('请输入有效邮箱');return}toastMsg('已订阅新品通知（演示）')}
