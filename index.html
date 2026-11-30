@@ -238,6 +238,60 @@ body[data-platform="1"] #app input[type=file]{margin-top:5px}body[data-platform=
  .kofi-shop-grid .tile img{height:105px}
 }
 
+/* 第二轮展示面精修：XOXO消息节奏、Fansly动态流、Fanvue会员层级 */
+.xoxo-app{background:#f5f1f3;padding:12px}
+.xoxo-chat-top{position:relative}
+.xoxo-chat-top>span{color:#a18c96;letter-spacing:2px}
+.xoxo-chat-date{margin:14px 0 18px}
+.xoxo-msg.received{box-shadow:0 2px 8px #51334408}
+.xoxo-paid-message{margin-left:34px;box-shadow:0 5px 18px #4d29370d;border:1px solid #f0e6eb}
+.xoxo-paid-meta{align-items:center}
+.xoxo-paid-meta b{font-size:15px;color:#a83f6b}
+.xoxo-paid-message button{font-weight:700;letter-spacing:.01em}
+.xoxo-lock-cover:after{content:'🔒 私密预览';position:absolute;left:9px;bottom:9px;background:#ffffffdf;color:#55414a;border-radius:20px;padding:5px 9px;font-size:10px}
+.xoxo-lock-cover.audio-lock:after{display:none}
+.xoxo-composer{background:#fff;border:1px solid #eee3e9;border-radius:24px;padding:6px}
+.xoxo-composer input{border:0;background:transparent;outline:none}
+.fansly-page{background:#101014;padding:11px}
+.fansly-cover{height:195px}
+.fansly-profile{background:linear-gradient(180deg,transparent,#111014 35%);padding:8px 10px 10px;margin-top:-44px}
+.fansly-profile>div{min-width:0}
+.fansly-profile b{font-size:15px}
+.fansly-levels{padding:13px 0 10px;border-bottom:1px solid #302b36}
+.fansly-levels button{margin-left:0;flex:0 0 auto}
+.fansly-filter{padding:8px 0 12px}
+.fansly-filter button{white-space:nowrap;border-radius:18px;padding:7px 12px}
+.fansly-post{border:1px solid #302b35;box-shadow:0 5px 18px #0003}
+.fansly-post>.line:first-child{align-items:center}
+.fansly-post>p{line-height:1.65;color:#e4dfe8}
+.fansly-post img.photo{height:230px}
+.fansly-post .line span{font-size:12px;color:#ddd}
+.fansly-post .btn{background:#8b5cf6;border:0;border-radius:8px;color:white;padding:9px 12px}
+.fanvue-page{background:#11100e;padding:12px}
+.fanvue-banner{height:175px;overflow:hidden;border-radius:9px}
+.fanvue-identity{position:relative;margin-top:-3px}
+.fanvue-identity img{box-shadow:0 0 0 4px #11100e}
+.fanvue-identity .line{justify-content:center;gap:18px}
+.fanvue-subscribe{border-top:1px solid #39352b}
+.fanvue-tier{grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:10px}
+.fanvue-tier>div{min-width:0}
+.fanvue-tier small{line-height:1.45;margin-top:4px}
+.fanvue-tier strong{white-space:nowrap;font-size:17px}
+.fanvue-tier button{grid-column:1/-1;border-radius:7px;font-weight:700}
+.fanvue-tier.featured{background:linear-gradient(120deg,#282116,#1b1916);box-shadow:inset 0 0 0 1px #8b7043}
+.fanvue-wall-grid>div{min-width:0}
+.fanvue-wall-grid img{border-radius:7px}
+.fanvue-ppv .line{align-items:center}
+.fanvue-ppv .line>div{min-width:0}
+.fanvue-ppv .btn{white-space:nowrap;background:#c9a96e;color:#17130d;border:0;border-radius:7px;padding:9px 11px}
+@media(max-width:380px){
+ .xoxo-paid-message{margin-left:18px}
+ .fansly-cover{height:165px}
+ .fansly-post img.photo{height:190px}
+ .fanvue-tier{padding:10px}
+ .fanvue-ppv .btn{font-size:10px;padding:8px}
+}
+
 /* 发布控件归属各平台自身的创作流程 */
 #app .xoxo-creator input[type=file],#app .fansly-publisher input[type=file],#app .fanvue-publisher input[type=file],#app .manyvids-publisher input[type=file],#app .loyalfans-publisher input[type=file],#app .passes-publisher input[type=file],#app .unlockable-publisher input[type=file],#app .kofi-publisher input[type=file],#app .beacons-editor input[type=file]{width:100%;font-size:11px;padding:9px;border:1px dashed #cfcfcf;border-radius:9px;margin:8px 0}
 
