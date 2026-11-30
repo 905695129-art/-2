@@ -1480,6 +1480,46 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
  #app .unlockable-store-meta{font-size:9px}
  #app .beacons-identity{left:11px;bottom:10px}
 }
+
+
+/* 本轮竞品对标：单条付费链接 / 粉丝动态订阅 / 创作者会员墙 */
+#app .unlockt-preview-tag{position:absolute;top:12px;right:12px;left:auto;background:#202520d9;color:#fff;padding:7px 10px;border-radius:20px;font-size:9px;letter-spacing:1px}
+#app .unlockt-content-note{display:flex;flex-direction:column;gap:4px}
+#app .unlockt-content-note b{font-size:14px;color:#202520}
+#app .unlockt-content-note span{font-size:12px;color:#686e68}
+#app .unlockt-date{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#app .fansly-membership-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 0}
+#app .fansly-membership-head span{font-size:13px;font-weight:700}
+#app .fansly-membership-head small{font-size:10px;color:#a9a1b5}
+#app .fansly-levels{padding:9px 0 13px;border-bottom:1px solid #302b36}
+#app .fansly-levels button{margin:0;flex:1;font-size:10px;padding:9px 6px}
+#app .fansly-levels button.active{background:#8b5cf6;border-color:#8b5cf6}
+#app .fansly-feed-heading{display:flex;justify-content:space-between;align-items:center;padding:13px 2px 0}
+#app .fansly-feed-heading b{font-size:15px}
+#app .fansly-feed-heading span{font-size:10px;color:#9e95aa}
+#app .fansly-filter{padding:8px 0 12px;border-bottom:1px solid #302b36}
+#app .fansly-filter button{white-space:nowrap;border-radius:18px;padding:7px 11px;font-size:10px}
+#app .fansly-post{border:1px solid #302b36}
+#app .fanvue-banner{height:175px;overflow:hidden;border-radius:9px}
+#app .fanvue-banner b{position:absolute;left:13px;bottom:34px;font-size:17px;max-width:80%}
+#app .fanvue-banner span{bottom:13px;font-size:9px;letter-spacing:1px;color:#e0c58f}
+#app .fanvue-identity{padding-bottom:14px}
+#app .fanvue-subscribe>div:first-child{margin-bottom:10px}
+#app .fanvue-subscribe>div:first-child h3{margin:0 0 4px;font-size:16px}
+#app .fanvue-subscribe>div:first-child small{color:#aaa;font-size:10px}
+#app .fanvue-tier{border-radius:10px;grid-template-columns:1fr auto;align-items:center}
+#app .fanvue-tier>div{min-width:0}
+#app .fanvue-tier>div b{font-size:13px}
+#app .fanvue-tier button{border-radius:7px;font-weight:700}
+#app .fanvue-tier.featured{background:linear-gradient(120deg,#28231b,#1b1916);box-shadow:inset 0 0 0 1px #c9a96e}
+#app .fanvue-wall-head{display:flex;justify-content:space-between;align-items:center}
+#app .fanvue-wall-head h3{margin:0}
+#app .fanvue-wall-head small{font-size:9px;letter-spacing:1px;color:#c9a96e}
+#app .fanvue-wall-grid>div{min-width:0;background:#1c1a17;border-radius:7px;overflow:hidden}
+#app .fanvue-wall-grid img{display:block;height:116px}
+#app .fanvue-wall-grid small{display:block;padding:6px;line-height:1.3}
+@media(max-width:380px){#app .unlockt-buy button{min-width:128px;padding:12px}#app .fansly-levels{gap:5px}#app .fansly-levels button{font-size:9px}#app .fanvue-banner{height:155px}#app .fanvue-wall-grid img{height:96px}}
+
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
@@ -1549,15 +1589,15 @@ case 0:return `
 </div>`;
 case 1:return `
 <div class="unlockt-product">
- <div class="unlockt-hero">${img(1,!isUnlocked(0))}<span>7 个文件</span></div>
- <div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">${img(0,false,'avatar')}<div><b>林夏</b><small>创作者 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="purchaseOffer('支持创作者',6.9)">Tips</button><button class="pill" onclick="toastMsg('已打开联系入口（演示）')">Text me</button></div></div><div class="unlockt-content-note">✨ 一组照片和一段特别的回忆，留给你慢慢看。</div><div class="unlockt-voice-note"><span>♫</span><div><b>创作者语音留言</b><small>00:18 · 解锁前试听介绍</small></div><span class="unlockt-play">▶</span></div><div class="unlockt-date">发布于今天 · 11:20</div><div class="line unlockt-buy"><strong>¥18</strong><button onclick="openProductDetail(0)">解锁内容</button></div><small class="unlockt-safe">一次性购买 · 解锁后立即查看</small><small class="unlockt-fee-note">支付前确认订单金额，无自动续费</small></div>
+ <div class="unlockt-hero">${img(1,!isUnlocked(0))}<span>7 个文件</span><small class="unlockt-preview-tag">PRIVATE DROP</small></div>
+ <div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">${img(0,false,'avatar')}<div><b>林夏</b><small>创作者 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="purchaseOffer('支持创作者',6.9)">Tips</button><button class="pill" onclick="toastMsg('已打开联系入口（演示）')">Text me</button></div></div><div class="unlockt-content-note"><b>一份专属内容</b><span>✨ 一组照片和一段特别的回忆，留给你慢慢看。</span></div><div class="unlockt-voice-note"><span>♫</span><div><b>创作者语音留言</b><small>00:18 · 解锁前试听介绍</small></div><span class="unlockt-play">▶</span></div><div class="unlockt-date">分享链接 · 单次购买　　发布于今天 · 11:20</div><div class="line unlockt-buy"><strong>¥18</strong><button onclick="openProductDetail(0)">解锁内容</button></div><small class="unlockt-safe">一次性购买 · 解锁后立即查看</small><small class="unlockt-fee-note">支付前确认订单金额，无自动续费</small></div>
  <div class="unlockt-maker"><h3>制作单条分享链接</h3><input id="unlocktTitle" placeholder="内容标题" value="一份私密照片合集"><input id="unlocktPrice" type="number" value="18" min="5"><div class="line"><select id="unlocktCount"><option>最多 10 个文件</option><option>3 个文件</option><option>5 个文件</option></select><select id="unlocktBlur"><option>强模糊预览</option><option>中度模糊预览</option><option>轻度模糊预览</option></select></div><select id="unlocktExpiry"><option>长期有效</option><option>24 小时后失效</option><option>7 天后失效</option></select><select id="unlocktFreePreview"><option>不设置免费预览</option><option>第一张照片免费预览</option></select><textarea id="unlocktDesc" placeholder="内容说明，最多 140 字"></textarea><input type="file" accept="image/*,video/*" multiple onchange="selectCreatorMedia(this)"><button class="btn" onclick="publishUnlockt()">生成分享链接</button></div>
 </div>`;
 case 2:return `
 <div class="fansly-page">
  <div class="fansly-cover">${img(2,false)}<div class="fansly-profile">${img(2,false,'avatar')}<div><b>林夏</b><small>2.8 千关注者 · 94 条动态</small></div><button onclick="toastMsg('已关注（演示）')">关注</button></div></div>
- <div class="fansly-levels"><button class="active">公开关注</button><button onclick="purchaseOffer('贵宾会员 · 月度',28)">贵宾会员 ¥28/月</button><button onclick="purchaseOffer('年度会员',268)">年度会员 ¥268</button></div>
- <div class="fansly-filter"><button onclick="setCatalogFilter('fans','全部')">全部</button><button onclick="setCatalogFilter('fans','公开')">公开</button><button onclick="setCatalogFilter('fans','付费')">付费动态</button><button onclick="setCatalogFilter('fans','会员')">会员专属</button></div>
+ <div class="fansly-membership-head"><span>支持林夏</span><small>选择你想加入的等级</small></div><div class="fansly-levels"><button class="active">免费关注</button><button onclick="purchaseOffer('贵宾会员 · 月度',28)">VIP · ¥28/月</button><button onclick="purchaseOffer('年度会员',268)">年度 · ¥268</button></div>
+ <div class="fansly-feed-heading"><b>动态</b><span>最新发布　⌄</span></div><div class="fansly-filter"><button onclick="setCatalogFilter('fans','全部')">全部</button><button onclick="setCatalogFilter('fans','公开')">公开</button><button onclick="setCatalogFilter('fans','付费')">付费动态</button><button onclick="setCatalogFilter('fans','会员')">会员专属</button></div>
  <article class="fansly-post" data-group="fans" data-kind="公开"><div class="line"><b>林夏</b><small>今天 · 公开动态</small></div><p>今天的阳光很好，分享一点日常 ☀️</p>${img(0,false)}<small>公开可见 · 点赞与评论演示</small></article>
  <article class="fansly-post" data-group="fans" data-kind="付费"><div class="line"><b>周末照片合集</b><small>单独付费</small></div>${img(1,true)}<div class="line"><span>12 张照片 · ¥9.9</span><button class="btn" onclick="openProductDetail(0)">单独解锁</button></div></article>
  <article class="fansly-post" data-group="fans" data-kind="会员"><div class="line"><b>会员幕后日记</b><small>贵宾专属</small></div>${img(2,true)}<div class="line"><span>仅会员可见</span><button class="btn" onclick="purchaseOffer('贵宾会员',28)">加入会员</button></div></article>
@@ -1565,9 +1605,9 @@ case 2:return `
 </div>`;
 case 3:return `
 <div class="fanvue-page">
- <div class="fanvue-banner">${img(3,false)}<span>创作者专属空间</span></div><div class="fanvue-identity">${img(3,false,'avatar')}<h2>林夏</h2><p>日常、幕后和专属内容，每周持续更新</p><div class="line"><span>1.9 千粉丝</span><span>本月更新 12 次</span></div></div>
- <div class="fanvue-subscribe"><h3>选择你的会员方案</h3><div class="fanvue-tier"><div><b>月度会员</b><small>访问会员动态与专属相册</small></div><strong>¥28<span>/月</span></strong><button onclick="purchaseOffer('月度会员',28)">订阅</button></div><div class="fanvue-tier featured"><div><b>年度会员</b><small>全年访问 · 比月付更优惠</small></div><strong>¥268<span>/年</span></strong><button onclick="purchaseOffer('年度会员',268)">订阅</button></div></div>
- <div class="fanvue-wall"><h3>会员动态墙</h3><div class="fanvue-wall-grid"><div>${img(0,true)}<small>会员照片日记</small></div><div>${img(1,true)}<small>幕后花絮</small></div><div>${img(2,true)}<small>本周视频</small></div></div></div>
+ <div class="fanvue-banner">${img(3,false)}<span>CREATOR PROFILE · 林夏</span><b>独家内容与会员社区</b></div><div class="fanvue-identity">${img(3,false,'avatar')}<h2>林夏</h2><p>日常、幕后和专属内容，每周持续更新</p><div class="line"><span>1.9 千粉丝</span><span>本月更新 12 次</span></div></div>
+ <div class="fanvue-subscribe"><h3>订阅林夏</h3><div class="fanvue-tier"><div><b>月度会员</b><small>访问会员动态与专属相册</small></div><strong>¥28<span>/月</span></strong><button onclick="purchaseOffer('月度会员',28)">订阅</button></div><div class="fanvue-tier featured"><div><b>年度会员</b><small>全年访问 · 比月付更优惠</small></div><strong>¥268<span>/年</span></strong><button onclick="purchaseOffer('年度会员',268)">订阅</button></div></div>
+ <div class="fanvue-wall"><h3>会员内容墙</h3><div class="fanvue-wall-grid"><div>${img(0,true)}<small>会员照片日记</small></div><div>${img(1,true)}<small>幕后花絮</small></div><div>${img(2,true)}<small>本周视频</small></div></div></div>
  <div class="fanvue-ppv"><h3>不订阅，也可单独购买</h3><div class="line">${img(1,true,'thumb')}<div><b>专属视频 · 01:36</b><small>一次性付费，不需要开通会员</small><strong>¥18</strong></div><button class="btn" onclick="openProductDetail(1)">单独购买</button></div></div>
  <div class="fanvue-publisher"><h3>发布内容</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><input id="fanvueTitle" placeholder="内容标题"><select id="fanvueAccess"><option>仅订阅会员可见</option><option>免费关注者可见</option><option>单独付费内容</option></select><input id="fanvuePrice" type="number" value="18"><button class="btn" onclick="publishFanvue()">发布到主页</button></div>
 </div>`;
