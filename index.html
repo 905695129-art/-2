@@ -202,6 +202,31 @@ body[data-platform="1"] #app input[type=file]{margin-top:5px}body[data-platform=
 
 .top{background:rgba(250,250,249,.94);padding:18px 16px 11px;border-bottom:1px solid #0000000b;box-shadow:0 8px 30px #19191909}.brand{font-size:13px;letter-spacing:.045em}.sub{font-size:10px;letter-spacing:.04em}.wrap{max-width:460px;padding:22px 15px calc(64px + env(safe-area-inset-bottom))}.tabs{gap:8px;padding:15px 0 5px}.tabs button{font-size:11px;padding:9px 13px;border-color:#00000012;box-shadow:0 2px 7px #00000008}.detail-view{position:fixed;inset:0;z-index:30;background:#f6f6f4;overflow:auto;display:none;padding-bottom:calc(30px + env(safe-area-inset-bottom));animation:detailIn .24s ease}.detail-view.show{display:block}@keyframes detailIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.detail-toolbar{position:sticky;top:0;z-index:2;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fafaf9eF;backdrop-filter:blur(18px);border-bottom:1px solid #0000000b;font-size:12px;font-weight:700}.detail-toolbar button{border:0;background:transparent;padding:9px 0;font-weight:650;color:inherit}.detail-hero{height:min(68vh,560px);min-height:310px;position:relative;overflow:hidden;background:#e5e5e2}.detail-hero img{width:100%;height:100%;object-fit:cover;display:block}.detail-hero:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0004)}.detail-body{max-width:460px;margin:-24px auto 0;position:relative;background:white;border-radius:24px 24px 0 0;padding:23px 20px 28px;box-shadow:0 -8px 30px #0000000a}.detail-kicker{font-size:10px;letter-spacing:.12em;color:#92928d;font-weight:750}.detail-body h1{font-size:25px;line-height:1.25;letter-spacing:-.045em;margin:10px 0}.detail-desc{font-size:13px;line-height:1.75;color:#777;margin:9px 0 20px}.detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.detail-meta span{background:#f4f4f1;padding:8px 11px;border-radius:30px;font-size:10px;color:#666}.detail-price-row{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-block:1px solid #eee}.detail-price{font-size:30px;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.detail-buy{border:0;background:var(--accent,#171717);color:white;border-radius:13px;padding:14px 25px;font-size:13px;font-weight:800;box-shadow:0 7px 18px #00000018}.detail-note{font-size:10px;color:#999;text-align:center;margin-top:14px}.detail-extra{padding:18px 0;border-bottom:1px solid #eee}.detail-extra h3{font-size:13px;margin:0 0 8px}.detail-extra p{font-size:12px;color:#777;line-height:1.7;margin:0}
 .detail-view[data-platform="0"]{background:#f7f2f5}.detail-view[data-platform="0"] .detail-buy{background:#bd5a82}.detail-view[data-platform="1"]{background:#f1f2f1}.detail-view[data-platform="1"] .detail-buy{background:#20b968;color:#082012}.detail-view[data-platform="2"]{background:#111014;color:#f7f5f8}.detail-view[data-platform="2"] .detail-toolbar{background:#17151a;color:white}.detail-view[data-platform="2"] .detail-body{background:#211e25;color:white}.detail-view[data-platform="2"] .detail-desc,.detail-view[data-platform="2"] .detail-extra p{color:#aaa}.detail-view[data-platform="2"] .detail-meta span{background:#302a37;color:#ddd}.detail-view[data-platform="2"] .detail-buy{background:#8b5cf6}.detail-view[data-platform="3"]{background:#101010;color:#f5f2ec}.detail-view[data-platform="3"] .detail-toolbar{background:#171717;color:white}.detail-view[data-platform="3"] .detail-body{background:#1b1b1b;color:#f5f2ec}.detail-view[data-platform="3"] .detail-desc,.detail-view[data-platform="3"] .detail-extra p{color:#aaa}.detail-view[data-platform="3"] .detail-meta span{background:#302d27;color:#ddd}.detail-view[data-platform="3"] .detail-buy{background:#c9a96e;color:#17130b}.detail-view[data-platform="4"]{background:#151515;color:white}.detail-view[data-platform="4"] .detail-toolbar{background:#1a1a1a;color:white}.detail-view[data-platform="4"] .detail-body{background:#222;color:white}.detail-view[data-platform="4"] .detail-desc,.detail-view[data-platform="4"] .detail-extra p{color:#aaa}.detail-view[data-platform="4"] .detail-meta span{background:#333;color:#ddd}.detail-view[data-platform="4"] .detail-buy{background:#e54848}.detail-view[data-platform="5"] .detail-buy{background:#225b91}.detail-view[data-platform="6"] .detail-buy{background:#6845b5}.detail-view[data-platform="7"] .detail-buy{background:#2859b8}.detail-view[data-platform="8"] .detail-buy{background:#a96d43}.detail-view[data-platform="9"] .detail-buy{background:#6548a4}@media(max-width:380px){.detail-body{padding:20px 16px}.detail-hero{min-height:285px}}
+
+/* 购买后交付体验：按平台呈现不同的内容交付形态 */
+.delivery-screen{position:fixed;inset:0;z-index:120;background:#f3f4f6;overflow:auto;animation:detailIn .24s ease}
+.delivery-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid #e8e9ec}
+.delivery-main{max-width:560px;margin:0 auto;padding:22px 18px 42px}
+.delivery-success{display:flex;align-items:center;gap:10px;color:#188653;font-size:13px;font-weight:700;letter-spacing:.04em}
+.delivery-title{font-size:27px;line-height:1.2;letter-spacing:-.04em;margin:12px 0 7px;color:#17191c}
+.delivery-sub{color:#777e87;font-size:13px;line-height:1.65}
+.delivery-panel{margin-top:20px;background:#fff;border:1px solid #e8eaed;border-radius:23px;padding:17px;box-shadow:0 12px 35px rgba(22,28,36,.055)}
+.delivery-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.delivery-media img{width:100%;height:150px;object-fit:cover;border-radius:14px}
+.delivery-file{display:flex;align-items:center;gap:12px;padding:13px;border-radius:15px;background:#f5f6f7;margin-top:9px}
+.delivery-file .file-icon{width:42px;height:42px;border-radius:13px;background:#e8f5ee;color:#16834f;display:grid;place-items:center;font-size:19px}
+.delivery-action{width:100%;border:0;border-radius:15px;background:#198653;color:white;padding:15px;font-weight:750;font-size:15px;margin-top:16px}
+.delivery-muted{font-size:11px;color:#9298a0;text-align:center;margin-top:12px}
+.delivery-chat{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.delivery-bubble{max-width:88%;background:#f1f2f4;border-radius:17px 17px 17px 5px;padding:13px 15px;font-size:14px;line-height:1.6}
+.delivery-bubble.mine{align-self:flex-end;background:#d9f5e4;border-radius:17px 17px 5px 17px}
+.delivery-ticket{border:1px dashed #aeb8c2;border-radius:18px;padding:20px;text-align:center;background:linear-gradient(145deg,#fff,#f5f7f8)}
+.delivery-ticket strong{font-size:30px;letter-spacing:.06em;display:block;margin:12px 0}
+.delivery-progress{height:7px;background:#eceef0;border-radius:99px;overflow:hidden;margin:13px 0}
+.delivery-progress i{display:block;height:100%;width:68%;background:#198653;border-radius:99px}
+.delivery-manager{margin-top:12px;border:1px solid #e9ebee;border-radius:18px;padding:14px;background:#fff}
+.delivery-manager h3{font-size:15px;margin:0 0 8px}
+.delivery-manager p{font-size:12px;line-height:1.55;color:#777e87;margin:0}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];
@@ -240,7 +265,7 @@ function renderPlatformExperience(){
 const img=(i,blur=false,cls='photo')=>pic(i,blur,cls);
 const created=(createdContent[active]||[]).map(p=>'<article class="created-item"><b>'+esc(p.title)+'</b><span>¥'+esc(p.price)+'</span><small>'+esc(p.kind)+'</small><button class="btn" onclick="openProductDetail('+p.id+')">预览商品</button><button class="pill" onclick="shareCreated('+p.id+')">复制分享链接</button></article>').join('');
 const creatorUpload='<div class="section">本机内容素材</div><div class="creator-upload"><input type="file" accept="'+(active===1?'image/*,video/*':'image/*,video/*,audio/*')+'" multiple onchange="selectCreatorMedia(this)"><small id="creatorMediaStatus">'+(pendingCreatorFiles.length?'已选择 '+pendingCreatorFiles.length+' 个文件':'选择要加入商品的照片、视频或语音')+'</small></div>';
-const own=created?'<section class="creator-library"><h3>已创建的内容</h3>'+created+'</section>':'';
+const own=created?'<section class="creator-library"><div style="display:flex;align-items:center;justify-content:space-between"><h3>已创建的内容</h3><button class="pill" onclick="openCreatorManager()">管理中心 ↗</button></div>'+created+'</section>':'<section class="creator-library"><button class="pill" onclick="openCreatorManager()">打开 '+names[active]+' 创作者管理中心 ↗</button></section>';
 switch(active){
 case 0:return `
 <div class="xoxo-app">
@@ -372,9 +397,60 @@ function openProductDetail(id,kind='专属内容'){
 function closeProductDetail(){const d=document.getElementById('detailView');d.classList.remove('show');d.setAttribute('aria-hidden','true')}
 
 function purchaseOffer(title,price){let h=0;const key=active+':'+title;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))|0;unlockTarget=900000+Math.abs(h);document.getElementById('mtitle').textContent=title;document.getElementById('mprice').textContent='¥'+price;document.getElementById('modal').classList.add('show')}
+
+function closeDeliveryView(){document.getElementById('deliveryScreen')?.remove()}
+function showDeliveryView(id,method){
+ const product=(createdContent[active]||[]).find(p=>p.id===id);
+ const title=(sharedItem&&sharedItem.id===id?sharedItem.title:product?.title)||(['私密付费消息','私密分享链接','粉丝专属动态','会员专属内容','视频商店商品','影音商店内容','活动通行证','数字文件包','创作者小店商品','主页专属入口'][active]);
+ const media=product?.media||[];
+ const mediaHtml=media.length?media.map((m,i)=>'<div class="delivery-file"><div class="file-icon">'+(m.type.startsWith('image/')?'▧':m.type.startsWith('video/')?'▶':'♫')+'</div><div style="min-width:0;flex:1"><b style="font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis">'+esc(m.name)+'</b><small style="color:#8a9098">'+esc(m.type||'媒体文件')+' · '+(m.size?Math.max(1,Math.round(m.size/1024))+' KB':'已加入内容')+'</small></div><span style="color:#188653;font-size:12px">已解锁</span></div>').join(''):'<div class="delivery-file"><div class="file-icon">✦</div><div><b style="font-size:13px">演示内容已开放</b><small style="display:block;color:#8a9098">当前为预览素材，未连接真实云端交付</small></div></div>';
+ const views=[
+  '<div class="delivery-success">● 消息已解锁</div><h1 class="delivery-title">这条消息，现在属于你了</h1><p class="delivery-sub">付费消息已回到私密聊天时间线中，附件可在下方查看。</p><div class="delivery-panel"><div class="delivery-chat"><div class="delivery-bubble">刚刚想把这份小惊喜留给你 ☺️</div><div class="delivery-bubble mine">我已经打开啦</div><div class="delivery-bubble">记得慢慢看，也听听我留给你的语音。</div></div>'+mediaHtml+'</div>',
+  '<div class="delivery-success">● 链接内容已解锁</div><h1 class="delivery-title">完整内容已为你展开</h1><p class="delivery-sub">这条分享链接中的媒体内容已经开放，不需要额外订阅。</p><div class="delivery-panel"><div style="display:flex;justify-content:space-between"><b>已解锁的媒体</b><span style="font-size:12px;color:#8b929a">'+(media.length||2)+' 项内容</span></div><div class="delivery-media">'+pic(1,false,'')+pic(2,false,'')+'</div>'+mediaHtml+'</div>',
+  '<div class="delivery-success">● 粉丝动态已开放</div><h1 class="delivery-title">你已获得这条动态的访问权</h1><p class="delivery-sub">本次为单条内容解锁，不代表开通创作者订阅。</p><div class="delivery-panel"><div style="font-size:12px;color:#8b929a">林夏 · 粉丝动态</div><h3 style="margin:9px 0">'+esc(title)+'</h3><p class="delivery-sub">这份专属动态已经对你开放，后续会员动态仍按各自权限展示。</p>'+mediaHtml+'</div>',
+  '<div class="delivery-success">● 会员内容已开放</div><h1 class="delivery-title">欢迎进入会员内容区</h1><p class="delivery-sub">展示本次购买对应的内容权益；单条购买与周期订阅分开记录。</p><div class="delivery-panel"><b>本次获得</b><div class="delivery-file"><div class="file-icon">♛</div><div><b>专属内容访问权</b><small style="display:block;color:#8b929a">仅限本次购买的内容</small></div></div>'+mediaHtml+'</div>',
+  '<div class="delivery-success">● 商店订单已完成</div><h1 class="delivery-title">你的商品已加入收藏</h1><p class="delivery-sub">视频商店商品详情与媒体播放区域。</p><div class="delivery-panel"><div style="position:relative;border-radius:16px;overflow:hidden">'+pic(2,false,'')+'<span style="position:absolute;left:12px;bottom:12px;background:#111c;color:white;padding:7px 10px;border-radius:9px;font-size:12px">▶ 播放内容</span></div><h3>'+esc(title)+'</h3>'+mediaHtml+'</div>',
+  '<div class="delivery-success">● 影音内容已解锁</div><h1 class="delivery-title">打开你的影音收藏</h1><p class="delivery-sub">视频与音频分别呈现，购买记录保留在对应商店栏目。</p><div class="delivery-panel"><b>视频内容</b>'+mediaHtml+'<div class="delivery-file"><div class="file-icon">♫</div><div><b>专属语音留言</b><small style="display:block;color:#8b929a">语音播放区域 · 演示</small></div><span>▶</span></div></div>',
+  '<div class="delivery-success">● 通行凭证已生成</div><h1 class="delivery-title">你的专属通行证</h1><p class="delivery-sub">活动或会员权益的订单凭证演示。</p><div class="delivery-panel"><div class="delivery-ticket"><small style="color:#8b929a">HEART STUDIO · PASS</small><strong>HS · 0826</strong><b>'+esc(title)+'</b><p class="delivery-sub">持此凭证查看活动详情与权益说明</p></div><div class="delivery-manager"><h3>权益信息</h3><p>购买项目：'+esc(title)+'<br>状态：已获得（演示）<br>活动时间与席位以创作者发布信息为准</p></div></div>',
+  '<div class="delivery-success">● 数字商品已交付</div><h1 class="delivery-title">文件已准备就绪</h1><p class="delivery-sub">数字文件商品的交付清单与下载入口展示。</p><div class="delivery-panel"><b>你的文件</b>'+mediaHtml+'<button class="delivery-action" onclick="toastMsg(\'演示文件：尚未配置云端下载\')">查看交付文件</button></div>',
+  '<div class="delivery-success">● 支持记录已创建</div><h1 class="delivery-title">感谢你支持这份创作</h1><p class="delivery-sub">你的支持会显示在创作者小店的订单与支持记录中。</p><div class="delivery-panel"><b>创作计划</b><div class="delivery-progress"><i></i></div><p class="delivery-sub">本月创作目标 · 进度展示为演示数据</p><div class="delivery-manager"><h3>支持记录</h3><p>'+esc(title)+' · 已完成（演示）</p></div></div>',
+  '<div class="delivery-success">● 主页项目已加入</div><h1 class="delivery-title">已为你保留专属入口</h1><p class="delivery-sub">你购买的是主页中的独立项目，不会自动开通其他服务。</p><div class="delivery-panel"><b>'+esc(title)+'</b><div class="delivery-manager"><h3>后续安排</h3><p>预约、会员或数字商品的具体交付信息由创作者在对应项目中维护。</p></div>'+mediaHtml+'</div>'
+ ];
+ const screen=document.createElement('div');screen.id='deliveryScreen';screen.className='delivery-screen';screen.innerHTML='<header class="delivery-head"><button class="pill" onclick="closeDeliveryView()">← 返回</button><b>'+names[active]+'</b><span style="font-size:12px;color:#188653">已完成</span></header><main class="delivery-main">'+(views[active]||views[1])+'<button class="delivery-action" onclick="closeDeliveryView()">完成</button><div class="delivery-muted">演示订单 · '+method+' · 未发生真实扣款</div></main>';
+ document.body.appendChild(screen);
+}
+function openCreatorManager(){
+ const labels=[
+  ['消息会话','付费消息草稿','发送记录','解锁记录'],
+  ['分享链接','媒体组合','价格与预览','链接有效期'],
+  ['动态时间线','访问权限','粉丝分组','PPV购买记录'],
+  ['会员等级','订阅周期','单条PPV','会员内容库'],
+  ['视频商品','照片合集','定制请求','商品分类'],
+  ['视频商店','音频商店','付费消息','媒体库'],
+  ['会员通行证','活动票券','席位管理','购买凭证'],
+  ['数字文件','内容合集','下载交付','限时链接'],
+  ['数字商品','创作目标','委托请求','支持记录'],
+  ['主页模块','商品入口','预约服务','会员项目']
+ ];
+ const descriptions=[
+  '按会话管理消息草稿、发送状态与已解锁附件。',
+  '管理每条独立分享链接的媒体、价格、预览与期限。',
+  '管理动态可见范围：公开、关注者、订阅会员或单条付费。',
+  '区分周期会员权益与单条PPV商品，分别维护价格。',
+  '管理视频、照片、定制服务与商品分类。',
+  '视频与音频商店分栏管理，消息付费独立维护。',
+  '管理会员期限、活动时间、席位数量与凭证。',
+  '管理文件规格、合集内容、下载状态与链接限制。',
+  '管理小店商品、创作目标和定制委托。',
+  '管理个人主页模块顺序及商品、预约和会员入口。'
+ ];
+ const el=document.createElement('div');el.id='deliveryScreen';el.className='delivery-screen';el.innerHTML='<header class="delivery-head"><button class="pill" onclick="closeDeliveryView()">← 返回</button><b>'+names[active]+' · 创作者管理</b><span style="font-size:12px;color:#888">本机演示</span></header><main class="delivery-main"><div class="delivery-success">CREATOR STUDIO · 管理中心</div><h1 class="delivery-title">内容与订单</h1><p class="delivery-sub">'+descriptions[active]+'</p><div class="delivery-panel">'+labels[active].map((x,i)=>'<div class="delivery-manager"><div style="display:flex;justify-content:space-between;align-items:center"><h3>'+x+'</h3><span style="color:#198653">›</span></div><p>'+(['查看内容与当前状态','编辑项目和展示信息','管理访问规则与价格','查看对应订单记录'][i])+'</p></div>').join('')+'</div><div class="delivery-panel"><b>已创建内容 · '+(createdContent[active]||[]).length+' 项</b>'+((createdContent[active]||[]).map(p=>'<div class="delivery-file"><div class="file-icon">▣</div><div style="flex:1;min-width:0"><b style="font-size:13px">'+esc(p.title)+'</b><small style="display:block;color:#8b929a">¥'+esc(p.price)+' · '+esc(p.kind)+'</small></div><span style="font-size:11px;color:#198653">'+(isUnlocked(p.id)?'已购买':'在售')+'</span></div>').join('')||'<p class="delivery-sub" style="margin-top:12px">还没有创建内容</p>')+'</div><button class="delivery-action" onclick="closeDeliveryView()">返回工作台</button></main>';
+ document.body.appendChild(el);
+}
+
 function unlock(i){unlockTarget=i;document.getElementById('mtitle').textContent=(sharedItem&&sharedItem.id===i?sharedItem.title:'解锁专属内容 #'+(i+1));const priceTables={0:[9.9,18,26,18],1:[18,9.9],2:[9.9,18,6.9,18],3:[18,9.9],4:[18,26,36,18],5:[26,36,9.9,18],6:[28,168,18,9.9],7:[9.9,6.9,18,26,36],8:[9.9,6.9,18],9:[18,9.9,66,28]};const custom=active===0&&i>=10?xoxo自定义金额[i-10]?.price:null;const dynamic=dynamicUnlockPrices[active+':'+i];const sharedPrice=sharedItem&&sharedItem.id===i?sharedItem.price:null;document.getElementById('mprice').textContent='¥'+(sharedPrice||dynamic||custom||priceTables[active]?.[i]||18);document.getElementById('modal').classList.add('show')}
 function closeModal(){document.getElementById('modal').classList.remove('show');closeProductDetail()}
-function confirm解锁(method){unlockedItems.add(active+':'+unlockTarget);saveDemoState();closeModal();render();toastMsg(method+'流程体验完成 · 未真实扣款')}
+function confirm解锁(method){const id=unlockTarget;unlockedItems.add(active+':'+id);saveDemoState();closeModal();render();showDeliveryView(id,method)}
 function toastMsg(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 document.getElementById('tabs').innerHTML=names.map((n,i)=>'<button onclick="active='+i+';render()">'+n+'</button>').join('');render();restoreLocalMedia();if(sharedItem){dynamicUnlockPrices[sharedItem.platform+':'+sharedItem.id]=sharedItem.price;unlockTarget=sharedItem.id}else if(pageParams.has('item'))unlock(unlockTarget);
 </script></body></html>
