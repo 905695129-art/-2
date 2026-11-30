@@ -1396,7 +1396,7 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 
 
 
-/* XOXO.bio 对标：链接型创作者商店，不模拟聊天软件 */
+/* XOXO 对标：私聊消息与逐条付费解锁 */
 #app .xoxo-store{background:#fff8fb;color:#322630;border-radius:20px;overflow:hidden;padding-bottom:14px}
 #app .xoxo-store-hero{height:190px;position:relative}
 #app .xoxo-store-hero>img{width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
@@ -1757,20 +1757,17 @@ function renderPlatformExperience(){
 const platformPhotoOrder=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,9,0],[2,3,4,5,6,7,8,9,0,1],[3,4,5,6,7,8,9,0,1,2],[4,5,6,7,8,9,0,1,2,3],[5,6,7,8,9,0,1,2,3,4],[6,7,8,9,0,1,2,3,4,5],[7,8,9,0,1,2,3,4,5,6],[8,9,0,1,2,3,4,5,6,7],[9,0,1,2,3,4,5,6,7,8]][active]||[0,1,2,3,4,5,6,7,8,9];const img=(i,blur=false,cls='photo')=>pic(cls==='avatar'?active:platformPhotoOrder[((i%platformPhotoOrder.length)+platformPhotoOrder.length)%platformPhotoOrder.length],blur,cls);
 switch(active){
 case 0:return `
-<div class="xoxo-store">
- <div class="xoxo-store-hero">${img(0,false)}<div class="xoxo-store-profile">${img(0,false,'avatar')}<div><h2>晚晚</h2><small>生活方式 · 日常影像 · 专属分享</small></div><button onclick="toastMsg('已关注（演示）')">关注</button></div></div>
- <div class="xoxo-store-intro"><span>CREATOR STORE</span><h2>把喜欢的内容，慢慢收藏</h2><p>照片合集、语音明信片和专属体验，都在这里。</p></div>
- <div class="xoxo-store-links"><button onclick="goSection('xoxo-products')"><span>▧</span><b>数字内容</b><small>照片 · 视频 · 语音</small><i>↗</i></button><button onclick="goSection('xoxo-membership')"><span>♡</span><b>会员专属</b><small>每月更新与幕后记录</small><i>↗</i></button><button onclick="goSection('xoxo-booking')"><span>◷</span><b>预约体验</b><small>专属定制与预约</small><i>↗</i></button></div>
- <section class="xoxo-store-section" id="xoxo-products"><div class="xoxo-section-heading"><h3>精选内容</h3><small>FEATURED</small></div><div class="xoxo-store-grid">
-  <article>${img(1,true)}<div><b>周末日常照片集</b><small>12 张照片 · 数字合集</small><div class="line"><strong>¥9.9</strong><button onclick="openProductDetail(0)">查看内容</button></div></div></article>
-  <article>${img(2,true)}<div><b>晚安语音明信片</b><small>3 段语音 · MP3</small><div class="line"><strong>¥6.9</strong><button onclick="openProductDetail(2)">查看内容</button></div></div></article>
-  <article>${img(3,true)}<div><b>私藏短片合集</b><small>4 段视频 · 高清</small><div class="line"><strong>¥18</strong><button onclick="openProductDetail(1)">查看内容</button></div></div></article>
-  <article>${img(4,true)}<div><b>生活灵感小册</b><small>数字下载 · PDF</small><div class="line"><strong>¥12</strong><button onclick="openProductDetail(3)">查看内容</button></div></div></article>
- </div></section>
- <section class="xoxo-store-membership" id="xoxo-membership"><div><small>MEMBERSHIP</small><h3>亲密好友会员</h3><p>每月专属动态、幕后花絮与新内容优先体验。</p></div><strong>¥28<span>/月</span></strong><button onclick="purchaseOffer('亲密好友会员',28)">加入会员</button></section>
- <section class="xoxo-store-booking" id="xoxo-booking"><h3>预约与专属体验</h3><p>选择一次专属语音祝福或主题内容定制。</p><button onclick="purchaseOffer('专属体验预约',66)">查看可预约体验 · ¥66 起</button></section>
- <div class="xoxo-store-social"><span>Instagram</span><span>小红书</span><span>微信</span></div>
- 
+<div class="xoxo-app">
+ <div class="xoxo-chat-top"><div class="xoxo-person">${img(0,false,'avatar')}<div><b>晚晚</b><small>在线 · 私密聊天</small></div></div><span>⋯</span></div>
+ <div class="xoxo-chat-date">今天 20:18</div>
+ <div class="xoxo-msg received">今天拍了一些新照片，想先分享给你 💗</div>
+ <div class="xoxo-msg received">还有一段语音，是专门留给你的。</div>
+ <div class="xoxo-paid-message"><div class="xoxo-lock-cover">${img(1,true)}<div class="audio-lock"><span>▣</span><small>锁定照片 · 4 张</small></div></div><div class="xoxo-paid-meta"><span>🔒 私密照片消息</span><b>¥18</b></div><button onclick="openProductDetail(0)">解锁照片消息 · ¥18</button></div>
+ <div class="xoxo-paid-message"><div class="xoxo-lock-cover audio-lock"><span>♫</span><small>锁定语音 · 00:36</small></div><div class="xoxo-paid-meta"><span>🔒 语音消息</span><b>¥6.9</b></div><button onclick="openProductDetail(2)">解锁语音 · ¥6.9</button></div>
+ <div class="xoxo-msg received">喜欢的话，下面还有一条只给你的文字 💌</div>
+ <div class="xoxo-paid-message"><div class="xoxo-paid-meta"><span>🔒 私密文字消息</span><b>¥9.9</b></div><p style="filter:blur(5px);margin:8px 2px">今晚有句话想悄悄告诉你……</p><button onclick="openProductDetail(3)">解锁文字 · ¥9.9</button></div>
+ <div class="xoxo-composer"><input placeholder="发送消息（演示）" disabled><button onclick="toastMsg('聊天发送为演示功能')">＋</button></div>
+ <div class="xoxo-chat-date">以上为 XOXO 式私聊付费消息体验</div>
 </div>`;
 case 1:return `
 <div class="unlockt-product">
