@@ -1597,18 +1597,6 @@ function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoV
 function setCatalogFilter(group,value){document.querySelectorAll('[data-group="'+group+'"]').forEach(el=>el.style.display=value==='全部'||el.dataset.kind===value?'':'none')}
 function renderPlatformExperience(){
 const platformPhotoOrder=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,9,0],[2,3,4,5,6,7,8,9,0,1],[3,4,5,6,7,8,9,0,1,2],[4,5,6,7,8,9,0,1,2,3],[5,6,7,8,9,0,1,2,3,4],[6,7,8,9,0,1,2,3,4,5],[7,8,9,0,1,2,3,4,5,6],[8,9,0,1,2,3,4,5,6,7],[9,0,1,2,3,4,5,6,7,8]][active]||[0,1,2,3,4,5,6,7,8,9];const img=(i,blur=false,cls='photo')=>pic(cls==='avatar'?active:platformPhotoOrder[((i%platformPhotoOrder.length)+platformPhotoOrder.length)%platformPhotoOrder.length],blur,cls);
-const xoxoCreated=(createdContent[0]||[]).map(p=>{
- const media=creatorMediaPreview[p.id]||[];
- const first=media[0];
- const count=(p.media||[]).length||media.length||1;
- let cover='<div class="audio-lock">♫<small>'+esc(p.kind||'语音内容')+'</small></div>';
- if(first&&first.type.startsWith('image/'))cover='<img class="blur" src="'+esc(first.url||'')+'" alt="锁定照片预览">';
- else if(first&&first.type.startsWith('video/'))cover='<div class="xoxo-video-lock"><video class="blur" src="'+esc(first.url||'')+'" muted playsinline preload="metadata"></video><span>▶ 视频内容</span></div>';
- else if(first&&first.type.startsWith('audio/'))cover='<div class="audio-lock">♫<small>语音留言 · '+count+' 项</small></div>';
- else if(p.kind&&String(p.kind).includes('文字'))cover='<div class="xoxo-text-lock"><b>私密文字消息</b><small>解锁后阅读完整内容</small></div>';
- return '<div class="xoxo-paid-message"><div class="xoxo-lock-cover">'+cover+'</div><div class="xoxo-paid-meta"><span>'+esc(p.kind||'专属内容')+' · '+count+' 项内容</span><b>¥'+esc(p.price)+'</b></div><div class="xoxo-created-title">'+esc(p.title)+'</div><button onclick="openProductDetail('+p.id+',\'付费消息\')">'+(isUnlocked(p.id)?'查看已解锁消息':'解锁这条消息')+'</button><button class="pill" style="margin-top:7px" onclick="shareCreated('+p.id+')">分享消息链接</button></div>';
-}).join('');
-const created=(createdContent[active]||[]).map(p=>'<article class="created-item"><b>'+esc(p.title)+'</b><span>¥'+esc(p.price)+'</span><small>'+esc(p.kind)+'</small><button class="btn" onclick="openProductDetail('+p.id+')">预览商品</button><button class="pill" onclick="shareCreated('+p.id+')">复制分享链接</button></article>').join('');
 switch(active){
 case 0:return `
 <div class="xoxo-store">
@@ -1624,7 +1612,7 @@ case 0:return `
  <section class="xoxo-store-membership" id="xoxo-membership"><div><small>MEMBERSHIP</small><h3>亲密好友会员</h3><p>每月专属动态、幕后花絮与新内容优先体验。</p></div><strong>¥28<span>/月</span></strong><button onclick="purchaseOffer('亲密好友会员',28)">加入会员</button></section>
  <section class="xoxo-store-booking" id="xoxo-booking"><h3>预约与专属体验</h3><p>选择一次专属语音祝福或主题内容定制。</p><button onclick="purchaseOffer('专属体验预约',66)">查看可预约体验 · ¥66 起</button></section>
  <div class="xoxo-store-social"><span>Instagram</span><span>小红书</span><span>微信</span></div>
- <div class="xoxo-creator"><h3>添加商店商品</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><textarea id="xoxoPaidText" placeholder="商品名称或内容说明"></textarea><div class="line"><select id="xoxoPaidType"><option>照片商品</option><option>视频商品</option><option>语音商品</option><option>数字文件</option></select><input id="xoxoPaidPrice" type="number" value="9.9" min="1"></div><button class="btn" onclick="publishXoxoMessage()">添加到商店（演示）</button></div>
+ 
 </div>`;
 case 1:return `
 <div class="unlockt-product">
