@@ -1757,23 +1757,54 @@ function renderPlatformExperience(){
 const platformPhotoOrder=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,9,0],[2,3,4,5,6,7,8,9,0,1],[3,4,5,6,7,8,9,0,1,2],[4,5,6,7,8,9,0,1,2,3],[5,6,7,8,9,0,1,2,3,4],[6,7,8,9,0,1,2,3,4,5],[7,8,9,0,1,2,3,4,5,6],[8,9,0,1,2,3,4,5,6,7],[9,0,1,2,3,4,5,6,7,8]][active]||[0,1,2,3,4,5,6,7,8,9];const img=(i,blur=false,cls='photo')=>pic(cls==='avatar'?active:platformPhotoOrder[((i%platformPhotoOrder.length)+platformPhotoOrder.length)%platformPhotoOrder.length],blur,cls);
 switch(active){
 case 0:return `
-<div class="xoxo-app">
- <div class="xoxo-chat-top"><div class="xoxo-person">${img(0,false,'avatar')}<div><b>晚晚</b><small>在线 · 私密聊天</small></div></div><span>⋯</span></div>
- <div class="xoxo-chat-date">今天 20:18</div>
- <div class="xoxo-msg received">图片消息 · 4 张照片</div>
- <div class="xoxo-msg received">语音消息 · 00:36</div>
- <div class="xoxo-paid-message"><div class="xoxo-lock-cover">${img(1,true)}<div class="audio-lock"><span>▣</span><small>锁定照片 · 4 张</small></div></div><div class="xoxo-paid-meta"><span>🔒 私密照片消息</span><b>¥18</b></div><button onclick="openProductDetail(0)">解锁照片消息 · ¥18</button></div>
- <div class="xoxo-paid-message"><div class="xoxo-lock-cover audio-lock"><span>♫</span><small>锁定语音 · 00:36</small></div><div class="xoxo-paid-meta"><span>🔒 语音消息</span><b>¥6.9</b></div><button onclick="openProductDetail(2)">解锁语音 · ¥6.9</button></div>
- <div class="xoxo-msg received">文字消息 · 私密内容</div>
- <div class="xoxo-paid-message"><div class="xoxo-paid-meta"><span>🔒 私密文字消息</span><b>¥9.9</b></div><p style="filter:blur(5px);margin:8px 2px">今晚有句话想悄悄告诉你……</p><button onclick="openProductDetail(3)">解锁文字 · ¥9.9</button></div>
- <div class="xoxo-composer"><input placeholder="发送消息（演示）" disabled><button onclick="toastMsg('聊天发送为演示功能')">＋</button></div>
- 
+<div class="xoxo-app" style="max-width:560px;margin:16px auto;padding:18px">
+ <div style="display:flex;align-items:center;gap:12px;padding:8px 2px 18px">
+  <div style="width:52px;height:52px;border-radius:50%;overflow:hidden">${img(0,false,'avatar')}</div>
+  <div style="flex:1"><b style="font-size:19px">创作者主页</b><div class="muted">XOXO · 数字商品与免费内容</div></div>
+  <span style="font-size:20px">⋯</span>
+ </div>
+ <div style="border-radius:20px;background:#f4f4f4;padding:18px;margin-bottom:14px">
+  <small style="letter-spacing:1px;color:#777">FREE DOWNLOAD</small>
+  <h3 style="margin:8px 0">免费领取创作指南</h3>
+  <p class="muted" style="margin:0 0 14px">先通过免费资料建立联系，之后创作者可以通过邮件分享新内容。</p>
+  <button class="btn" style="width:100%" onclick="toastMsg('免费资料领取流程演示')">免费领取</button>
+ </div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px"><b style="font-size:18px">数字商品</b><small class="muted">独立购买 · 即时交付</small></div>
+ <div style="border:1px solid #e7e7e7;border-radius:18px;padding:14px;margin-bottom:12px">
+  <div style="height:148px;border-radius:12px;overflow:hidden;margin-bottom:12px">${img(1,true)}</div>
+  <div class="line"><b>Creator Playbook</b><strong>$39</strong></div>
+  <p class="muted" style="font-size:13px;margin:8px 0 12px">官方功能页展示的数字商品示例。买家可在创作者主页购买。</p>
+  <a href="https://xoxo.bio/features" target="_blank" rel="noopener" class="btn" style="display:block;text-align:center;text-decoration:none">查看官方示例</a>
+ </div>
+ <div style="border:1px solid #e7e7e7;border-radius:18px;padding:14px">
+  <div class="line"><b>创作者后续内容</b><span class="muted">邮件触达</span></div>
+  <p class="muted" style="font-size:13px;margin:8px 0 0">官方介绍还展示了免费领取后加入受众列表、再通过邮件推荐后续付费商品的流程。</p>
+ </div>
+ <div style="text-align:center;color:#999;font-size:11px;margin:16px 0">官方页面中的商品与流程示意 · 非真实订单数据</div>
 </div>`;
 case 1:return `
-<div class="unlockt-product">
- <div class="unlockt-hero">${img(1,!isUnlocked(0))}<span>7 个文件</span><small class="unlockt-preview-tag">PRIVATE DROP</small></div>
- <div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">${img(0,false,'avatar')}<div><b>林夏</b><small>个人主页 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="purchaseOffer('支持创作者',6.9)">Tips</button><button class="pill" onclick="toastMsg('已打开联系入口（演示）')">Text me</button></div></div><div class="unlockt-content-note"><b>一份专属内容</b><span>✨ 一组照片和一段特别的回忆，留给你慢慢看。</span></div><div class="unlockt-voice-note"><span>♫</span><div><b>她的语音留言</b><small>00:18 · 解锁前试听介绍</small></div><span class="unlockt-play">▶</span></div><div class="unlockt-date">分享链接 · 单次购买　　发布于今天 · 11:20</div><div class="line unlockt-buy"><strong>¥18</strong><button onclick="openProductDetail(0)">解锁内容</button></div><small class="unlockt-safe">一次性购买 · 解锁后立即查看</small><small class="unlockt-fee-note">支付前确认订单金额，无自动续费</small></div>
- 
+<div class="unlockt-product" style="max-width:560px;margin:16px auto">
+ <div class="unlockt-product-body">
+  <div class="unlockt-creator-row">
+   <div class="creator-mini">${img(1,false,'avatar')}<div><b>extras</b><small>Unlockt · 公开创作者主页</small></div></div>
+   <a href="https://unlockt.me/extras" target="_blank" rel="noopener" class="pill" style="text-decoration:none">Text me</a>
+  </div>
+  <div style="margin:18px 0 12px"><b style="font-size:20px">独立分享链接</b><div class="muted" style="font-size:12px;margin-top:4px">以下取自该公开主页的真实商品条目</div></div>
+  <article style="border:1px solid #e8e8e8;border-radius:18px;padding:12px;margin-bottom:12px">
+   <div class="unlockt-hero" style="height:164px">${img(1,true)}<span>4 个媒体</span></div>
+   <div style="padding:12px 2px 2px"><p style="margin:0 0 8px;font-size:14px">未发布过的旧照片合集 💔</p><div class="line"><small class="muted">12 Oct 2026 · 4 media</small><b style="font-size:20px">$6.00</b></div><a href="https://unlockt.me/extras" target="_blank" rel="noopener" class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px">打开真实商品页</a></div>
+  </article>
+  <article style="border:1px solid #e8e8e8;border-radius:18px;padding:12px;margin-bottom:12px">
+   <div class="unlockt-hero" style="height:164px">${img(2,true)}<span>3 个媒体</span></div>
+   <div style="padding:12px 2px 2px"><p style="margin:0 0 8px;font-size:14px">第一年做交易的记录，曾经非常投入</p><div class="line"><small class="muted">12 Oct 2026 · 3 media</small><b style="font-size:20px">$5.00</b></div><a href="https://unlockt.me/extras" target="_blank" rel="noopener" class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px">打开真实商品页</a></div>
+  </article>
+  <article style="border:1px solid #e8e8e8;border-radius:18px;padding:12px;margin-bottom:12px">
+   <div class="unlockt-hero" style="height:164px">${img(3,true)}<span>3 个媒体</span></div>
+   <div style="padding:12px 2px 2px"><p style="margin:0 0 8px;font-size:14px">最近忙于交易，想念以前精心打扮的日子</p><div class="line"><small class="muted">12 Oct 2026 · 3 media</small><b style="font-size:20px">$5.00</b></div><a href="https://unlockt.me/extras" target="_blank" rel="noopener" class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px">打开真实商品页</a></div>
+  </article>
+  <div class="unlockt-fee-note">原站标价为美元；此处保留原币种用于竞品研究，不代表 Heart Studio 的人民币定价或支付结果。</div>
+  <a href="https://unlockt.me/extras" target="_blank" rel="noopener" style="display:block;text-align:center;margin:16px 0;color:#188653">查看 extras 完整公开主页 ↗</a>
+ </div>
 </div>`;
 case 2:return `
 <div class="fansly-page">
@@ -1983,8 +2014,7 @@ function renderSharedExperience(item,opened,media,mediaHTML,voiceHTML){
  const unlock='<button class="btn" style="width:100%;margin-top:14px" onclick="openProductDetail('+item.id+')">解锁 · ¥'+price+'</button>';
  const result=opened?'<section class="tile pad" style="margin-top:14px"><b>已解锁</b><div class="muted" style="margin-top:6px">当前设备可读取的完整内容</div>'+mediaHTML+'</section>':unlock;
  switch(item.platform){
- case 0:return '<main class="xoxo-store" style="max-width:520px;margin:16px auto;padding:18px"><div style="text-align:center;color:#888;font-size:12px">XOXO · PRIVATE CHAT</div><div style="display:flex;align-items:center;gap:10px;margin:18px 0"><div class="creator-mini">'+img(0,false,'avatar')+'</div><div><b>'+name+'</b><div class="muted">在线 · 私密对话</div></div></div><div style="background:#f2f2f2;border-radius:18px;padding:14px;max-width:85%;margin:12px 0">我刚刚给你留了一份特别的内容 💌</div><div style="background:#f2f2f2;border-radius:18px;padding:14px;max-width:85%;margin:12px 0">想看的话，点开这条私密消息</div><div style="border:1px solid #ddd;border-radius:18px;padding:16px;margin:14px 0"><div style="font-size:12px;color:#888">LOCKED MESSAGE · '+kind+'</div><div style="margin:12px 0;filter:blur('+(opened?'0':'8')+'px)">'+title+'</div><b>¥'+price+'</b></div>'+voiceHTML+result+'</main>';
- case 1:return '<main class="unlockt-product" style="max-width:540px;margin:16px auto"><div class="unlockt-hero">'+(hasMedia?preview:'<div style="height:260px;background:linear-gradient(135deg,#ddd,#aaa);filter:blur(4px)"></div>')+'<span> '+(item.maxFiles||media.length||'3')+' 个文件</span><small class="unlockt-preview-tag">PRIVATE DROP</small></div><div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">'+img(1,false,'avatar')+'<div><b>'+name+'</b><small>分享给你 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="toastMsg(\'Tips 演示\')">Tips</button><button class="pill" onclick="toastMsg(\'联系入口演示\')">Text me</button></div></div><div class="unlockt-content-note"><b>'+title+'</b><span>'+ (desc||'一组私密照片与独家内容，专门分享给你。')+'</span></div>'+voiceHTML+'<div class="unlockt-date">单次购买 · '+(item.expiry?('有效期 '+esc(item.expiry)):'分享链接')+'</div><div class="line unlockt-buy"><strong>¥'+price+'</strong>'+(opened?'<span>已解锁</span>':'<button onclick="openProductDetail('+item.id+')">解锁</button>')+'</div><small class="unlockt-fee-note">一次性购买 · 无自动续费</small>'+ (opened?mediaHTML:'')+'</div></main>';
+ case 0:return '<main class="xoxo-app" style="max-width:540px;margin:16px auto;padding:18px"><div class="xoxo-chat-top"><div class="xoxo-person">'+img(0,false,'avatar')+'<div><b>'+name+'</b><small>创作者主页 · XOXO</small></div></div><span>⋯</span></div><section style="background:#f4f4f4;border-radius:18px;padding:16px;margin:14px 0"><small class="muted">DIGITAL PRODUCT</small><h2 style="margin:8px 0">'+title+'</h2><p class="muted">'+(desc||'创作者主页中的独立数字商品，购买后查看交付内容。')+'</p>'+preview+'<div class="line" style="margin-top:12px"><b>一次性购买</b><strong>¥'+price+'</strong></div>'+result+'</section><div class="muted" style="font-size:12px;text-align:center">XOXO 模式参考：创作者主页、免费领取、数字商品与邮件触达；不是站内聊天。</div></main>'; case 1:return '<main class="unlockt-product" style="max-width:540px;margin:16px auto"><div class="unlockt-hero">'+(hasMedia?preview:'<div style="height:260px;background:linear-gradient(135deg,#ddd,#aaa);filter:blur(4px)"></div>')+'<span> '+(item.maxFiles||media.length||'3')+' 个文件</span><small class="unlockt-preview-tag">PRIVATE DROP</small></div><div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">'+img(1,false,'avatar')+'<div><b>'+name+'</b><small>分享给你 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="toastMsg(\'Tips 演示\')">Tips</button><button class="pill" onclick="toastMsg(\'联系入口演示\')">Text me</button></div></div><div class="unlockt-content-note"><b>'+title+'</b><span>'+ (desc||'一组私密照片与独家内容，专门分享给你。')+'</span></div>'+voiceHTML+'<div class="unlockt-date">单次购买 · '+(item.expiry?('有效期 '+esc(item.expiry)):'分享链接')+'</div><div class="line unlockt-buy"><strong>¥'+price+'</strong>'+(opened?'<span>已解锁</span>':'<button onclick="openProductDetail('+item.id+')">解锁</button>')+'</div><small class="unlockt-fee-note">一次性购买 · 无自动续费</small>'+ (opened?mediaHTML:'')+'</div></main>';
  case 2:return '<main class="fansly-page" style="max-width:560px;margin:16px auto"><div class="fansly-cover" style="height:130px"></div><div class="fansly-profile"><div class="creator-mini">'+img(2,false,'avatar')+'<div><b>'+name+'</b><small>@'+name+' · Creator</small></div></div><div class="fansly-levels"><span>免费关注</span><span>订阅内容</span></div></div><article class="fansly-post tile pad"><div class="muted">刚刚发布 · 付费动态</div><h3>'+title+'</h3><p>'+ (desc||'这条动态包含仅对购买者开放的媒体内容。')+'</p><div style="display:flex;flex-wrap:wrap;gap:6px">'+preview+'</div><div class="line" style="margin-top:12px"><span class="muted">单条内容解锁</span><b>¥'+price+'</b></div>'+result+'</article></main>';
  case 3:return '<main class="fanvue-page" style="max-width:560px;margin:16px auto"><div class="fanvue-banner"></div><div class="fanvue-identity"><div class="creator-mini">'+img(3,false,'avatar')+'<div><b>'+name+'</b><small>Creator profile</small></div></div><button class="pill" onclick="toastMsg(\'订阅演示入口\')">订阅主页</button></div><section class="fanvue-ppv tile pad"><div class="muted">PAY PER VIEW · 单独购买</div><h2>'+title+'</h2><p>'+ (desc||'这是一份独立付费内容，不包含在会员订阅内。')+'</p>'+preview+'<div class="line" style="margin-top:12px"><b>单独解锁</b><strong>¥'+price+'</strong></div>'+result+'</section></main>';
  case 4:return '<main class="manyvids-page" style="max-width:600px;margin:16px auto"><div class="manyvids-heading"><b>'+name+' · Video Store</b><div class="muted">VID STORE　BUNDLES　CLUB</div></div><section class="manyvids-feature tile pad"><div class="muted">FEATURED VIDEO</div>'+preview+'<h3>'+title+'</h3><div class="line"><span class="muted">独立视频作品 · '+kind+'</span><b>¥'+price+'</b></div>'+result+'</section></main>';
