@@ -33,6 +33,67 @@ body[data-platform="6"] .native-head{background:#fff;border-radius:18px;padding:
 body[data-platform="7"] .native-head{background:#fff;border-radius:12px;padding:16px;border:1px solid #dce5f5}
 body[data-platform="8"] .native-head{background:#fff;border-radius:18px;padding:16px;border:1px solid #f1e6d9}
 body[data-platform="9"] .native-head{background:#fff;border-radius:20px;padding:16px;border:1px solid #e5e1eb}
+
+/* 质感精修：字体、层次、触感与各平台组件细节 */
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.012em;transition:background .28s ease,color .28s ease}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.975);filter:brightness(.96)}
+img{max-width:100%}
+.top{padding-top:max(14px,env(safe-area-inset-top));box-shadow:0 5px 22px #00000005}
+.brand{display:flex;align-items:center;gap:8px}
+.brand:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 12%,transparent)}
+.sub{letter-spacing:.025em}
+.tabs{padding:13px 0 4px;scroll-snap-type:x proximity}
+.tabs button{scroll-snap-align:start;min-height:34px;transition:all .2s ease}
+.tabs button.on{box-shadow:0 4px 12px #00000016;transform:translateY(-1px)}
+.wrap{padding:20px 15px calc(50px + env(safe-area-inset-bottom))}
+.phone{animation:pageIn .28s ease both}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.tile{position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.tile:has(button:active){transform:scale(.995)}
+.photo{background:linear-gradient(135deg,#dedede,#f3f3f3)}
+.avatar{border:2px solid #ffffff;box-shadow:0 2px 12px #00000016}
+.name{letter-spacing:-.025em}
+.price{font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+.btn{min-height:42px;box-shadow:0 4px 12px #00000012;letter-spacing:.01em}
+.pill{white-space:nowrap;font-weight:600;letter-spacing:.01em}
+.section{font-weight:800;letter-spacing:.09em;text-transform:none}
+.feedrow{align-items:center}
+.thumb{flex-shrink:0;box-shadow:0 3px 10px #00000012}
+.bubble{line-height:1.65;box-shadow:0 2px 8px #00000006}
+.native-head{position:relative}
+.native-title{letter-spacing:-.025em}
+.native-nav{scrollbar-width:none}
+.native-nav::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.native-nav .selected:after{height:2.5px}
+.native-search{border:1px solid #ffffff26;backdrop-filter:blur(10px)}
+.modal{backdrop-filter:blur(7px)}
+.sheet{padding:26px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 45px #00000018}
+.sheet h2{letter-spacing:-.04em}
+.toast{box-shadow:0 8px 28px #00000030;z-index:20}
+input,textarea,select{outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,textarea:focus,select:focus{border-color:#8b8b8b!important;box-shadow:0 0 0 3px #8882}
+body[data-platform="0"] .native-head{box-shadow:0 10px 30px #8e48600c}
+body[data-platform="0"] .tile{border:1px solid #f0e5eb}
+body[data-platform="0"] .btn{box-shadow:0 5px 13px #bd5a822b}
+body[data-platform="1"] .tile{border:1px solid #e8eae8}
+body[data-platform="1"] .btn{box-shadow:0 5px 13px #20c46b30;font-weight:800}
+body[data-platform="2"] .tile{border:1px solid #37313e}
+body[data-platform="2"] .btn{box-shadow:0 5px 14px #8b5cf633}
+body[data-platform="3"] .tile{border-color:#39352c}
+body[data-platform="3"] .btn{box-shadow:0 4px 12px #c9a96e26}
+body[data-platform="4"] .tile{border:1px solid #343434}
+body[data-platform="4"] .grid .photo{border-radius:6px}
+body[data-platform="4"] .btn{box-shadow:0 4px 12px #e5484830}
+body[data-platform="5"] .btn{box-shadow:0 4px 12px #225b9128}
+body[data-platform="6"] .btn{box-shadow:0 5px 14px #6845b52b}
+body[data-platform="7"] .btn{box-shadow:0 4px 12px #2859b82b}
+body[data-platform="8"] .btn{box-shadow:0 5px 14px #9b68482b}
+body[data-platform="9"] .btn{box-shadow:0 5px 14px #6548a42b}
+@media(min-width:600px){.top{padding-left:max(18px,calc((100vw - 480px)/2));padding-right:max(18px,calc((100vw - 480px)/2))}.wrap{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['付费私聊','单链接解锁','粉丝订阅','创作者订阅','视频照片商店','影音商店','会员商品页','数字内容下载','打赏数字商店','个人商品主页'];
