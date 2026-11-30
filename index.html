@@ -271,6 +271,46 @@ body[data-platform="2"] .catalog-audio-top,body[data-platform="3"] .catalog-audi
 body[data-platform="4"] .catalog-card{border-radius:7px}
 body[data-platform="4"] .catalog-buy button{border-radius:4px}
 @media(max-width:360px){.catalog-grid{gap:8px}.catalog-image-wrap,.catalog-photo,.catalog-text,.catalog-audio,.catalog-file{min-height:142px;height:142px}.catalog-info{padding:9px}.catalog-info b{font-size:12px}.catalog-buy button{padding:7px 8px}}
+
+/* Distinct storefront structures per platform */
+.catalog-p0 .catalog-grid{grid-template-columns:1fr}
+.catalog-p0 .catalog-card{display:grid;grid-template-columns:112px minmax(0,1fr);border-radius:15px}
+.catalog-p0 .catalog-image-wrap,.catalog-p0 .catalog-text,.catalog-p0 .catalog-audio,.catalog-p0 .catalog-file{height:100%;min-height:136px}
+.catalog-p0 .catalog-info{align-self:center}
+.catalog-p1 .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog-p1 .catalog-card{border-radius:22px}
+.catalog-p1 .catalog-image-wrap,.catalog-p1 .catalog-photo{height:184px}
+.catalog-p1 .catalog-teaserAudio{border:1px dashed #b6b6b6}
+.catalog-p2 .catalog-grid{grid-template-columns:1fr}
+.catalog-p2 .catalog-card{display:grid;grid-template-columns:128px minmax(0,1fr);border-radius:14px}
+.catalog-p2 .catalog-image-wrap,.catalog-p2 .catalog-text,.catalog-p2 .catalog-audio,.catalog-p2 .catalog-file{height:100%;min-height:145px}
+.catalog-p2 .catalog-info{align-self:center}
+.catalog-p3 .catalog-grid{grid-template-columns:1fr}
+.catalog-p3 .catalog-card{display:grid;grid-template-columns:150px minmax(0,1fr);border-radius:18px}
+.catalog-p3 .catalog-image-wrap,.catalog-p3 .catalog-text,.catalog-p3 .catalog-audio,.catalog-p3 .catalog-file{height:100%;min-height:150px}
+.catalog-p3 .catalog-info{align-self:center}
+.catalog-p4 .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog-p4 .catalog-card{border-radius:8px}
+.catalog-p4 .catalog-image-wrap,.catalog-p4 .catalog-photo{height:190px}
+.catalog-p5 .catalog-grid{grid-template-columns:1fr}
+.catalog-p5 .catalog-card{display:grid;grid-template-columns:118px minmax(0,1fr);border-radius:12px}
+.catalog-p5 .catalog-image-wrap,.catalog-p5 .catalog-text,.catalog-p5 .catalog-audio,.catalog-p5 .catalog-file{height:100%;min-height:128px}
+.catalog-p5 .catalog-info{align-self:center}
+.catalog-p6 .catalog-grid{grid-template-columns:1fr}
+.catalog-p6 .catalog-card{display:grid;grid-template-columns:94px minmax(0,1fr);border-radius:13px;border-style:dashed}
+.catalog-p6 .catalog-image-wrap,.catalog-p6 .catalog-text,.catalog-p6 .catalog-audio,.catalog-p6 .catalog-file{height:100%;min-height:120px}
+.catalog-p6 .catalog-info{align-self:center}
+.catalog-p7 .catalog-grid{grid-template-columns:1fr}
+.catalog-p7 .catalog-card{display:grid;grid-template-columns:86px minmax(0,1fr);border-radius:12px}
+.catalog-p7 .catalog-image-wrap,.catalog-p7 .catalog-text,.catalog-p7 .catalog-audio,.catalog-p7 .catalog-file{height:100%;min-height:116px}
+.catalog-p7 .catalog-info{align-self:center}
+.catalog-p8 .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog-p8 .catalog-card{border-radius:16px}
+.catalog-p9 .catalog-grid{grid-template-columns:1fr}
+.catalog-p9 .catalog-card{display:grid;grid-template-columns:120px minmax(0,1fr);border-radius:16px}
+.catalog-p9 .catalog-image-wrap,.catalog-p9 .catalog-text,.catalog-p9 .catalog-audio,.catalog-p9 .catalog-file{height:100%;min-height:136px}
+.catalog-p9 .catalog-info{align-self:center}
+@media(max-width:360px){.catalog-p1 .catalog-image-wrap,.catalog-p1 .catalog-photo,.catalog-p4 .catalog-image-wrap,.catalog-p4 .catalog-photo{height:155px}.catalog-p0 .catalog-card,.catalog-p2 .catalog-card,.catalog-p3 .catalog-card,.catalog-p5 .catalog-card,.catalog-p6 .catalog-card,.catalog-p7 .catalog-card,.catalog-p9 .catalog-card{grid-template-columns:94px minmax(0,1fr)}}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];
@@ -485,7 +525,7 @@ if(type==='file'||type==='textFile')return '<div class="catalog-file"><div class
 const icons={membership:'♛',event:'◷',service:'✳',tip:'♡',course:'▹'};
 return '<div class="catalog-file"><div class="catalog-file-icon">'+(icons[type]||'✦')+'</div><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div></div>';
 }
-return '<section class="catalog-showcase"><div class="catalog-head"><div><h3>'+c.title+'</h3><small>'+c.sub+'</small></div><span class="pill">'+c.items.length+' 个项目</span></div><div class="catalog-grid">'+c.items.map((p,i)=>'<article class="catalog-card">'+art(p,i)+'<div class="catalog-info"><b>'+escHtml(p[0])+'</b><small>'+escHtml(p[1])+'</small><div class="catalog-buy"><strong>'+(p[3]===0?'免费': '¥'+p[3])+'</strong><button onclick="purchaseOffer('+JSON.stringify(p[0])+','+p[3]+')">'+(p[3]===0?'查看详情':'查看详情')+'</button></div></div></article>').join('')+'</div><div class="catalog-foot">商品形式按各平台功能类型展示；当前为交互原型，不代表真实支付或真实音频交付。</div></section>';
+return '<section class="catalog-showcase catalog-p'+active+'"><div class="catalog-head"><div><h3>'+c.title+'</h3><small>'+c.sub+'</small></div><span class="pill">'+c.items.length+' 个项目</span></div><div class="catalog-grid">'+c.items.map((p,i)=>'<article class="catalog-card catalog-'+p[2]+'">'+art(p,i)+'<div class="catalog-info"><b>'+escHtml(p[0])+'</b><small>'+escHtml(p[1])+'</small><div class="catalog-buy"><strong>'+(p[3]===0?'免费': '¥'+p[3])+'</strong><button onclick="purchaseOffer('+JSON.stringify(p[0])+','+p[3]+')">'+(p[3]===0?'查看详情':'查看详情')+'</button></div></div></article>').join('')+'</div><div class="catalog-foot">商品形式按各平台功能类型展示；当前为交互原型，不代表真实支付或真实音频交付。</div></section>';
 }
 </small><i>↗</i></button><button onclick="goSection('bc-members')"><span>♡</span><b>加入会员</b><small>每月获得专属更新</small><i>↗</i></button><button onclick="goSection('bc-social')"><span>◎</span><b>其他社交平台</b><small>关注我的日常账号</small><i>↗</i></button></div>
  <section id="bc-shop" class="beacons-block"><h3>精选商品</h3><div class="beacons-product">${img(0,true,'thumb')}<div><b>照片合集</b><small>数字内容 · 即时获取</small><strong>¥18</strong></div><button onclick="openProductDetail(0)">购买</button></div></section>
