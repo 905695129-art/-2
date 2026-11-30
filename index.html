@@ -1395,6 +1395,50 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 }
 
 
+
+/* XOXO.bio 对标：链接型创作者商店，不模拟聊天软件 */
+#app .xoxo-store{background:#fff8fb;color:#322630;border-radius:20px;overflow:hidden;padding-bottom:14px}
+#app .xoxo-store-hero{height:190px;position:relative}
+#app .xoxo-store-hero>img{width:100%;height:100%;object-fit:cover;filter:brightness(.82)}
+#app .xoxo-store-profile{position:absolute;left:13px;right:13px;bottom:12px;display:flex;align-items:center;gap:9px;color:#fff}
+#app .xoxo-store-profile>img{width:48px;height:48px;border:2px solid #fff;border-radius:50%;object-fit:cover}
+#app .xoxo-store-profile h2{font-size:16px;margin:0}
+#app .xoxo-store-profile small{display:block;font-size:10px;color:#fffD}
+#app .xoxo-store-profile button{margin-left:auto;background:#fff;color:#382a33;border:0;border-radius:22px;padding:8px 15px}
+#app .xoxo-store-intro{padding:17px 15px 12px}
+#app .xoxo-store-intro>span,#app .xoxo-store-membership small{font-size:9px;letter-spacing:1.5px;color:#b66b8b;font-weight:700}
+#app .xoxo-store-intro h2{font-size:19px;margin:5px 0}
+#app .xoxo-store-intro p,#app .xoxo-store-booking p{font-size:11px;color:#897985;margin:0}
+#app .xoxo-store-links{display:grid;gap:8px;padding:0 13px 14px}
+#app .xoxo-store-links button{display:grid;grid-template-columns:32px 1fr auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 8px;background:#fff;border:1px solid #f0e2e9;border-radius:12px;padding:10px 12px;color:#453440}
+#app .xoxo-store-links button>span{grid-row:1/3;color:#c06d91;font-size:19px}
+#app .xoxo-store-links button b{font-size:12px}
+#app .xoxo-store-links button small{font-size:10px;color:#9a8c95}
+#app .xoxo-store-links button i{grid-column:3;grid-row:1/3;color:#b88a9d;font-style:normal}
+#app .xoxo-store-section{padding:4px 13px 13px}
+#app .xoxo-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#app .xoxo-section-heading h3{font-size:15px;margin:0}
+#app .xoxo-section-heading small{font-size:9px;letter-spacing:1px;color:#b69aa8}
+#app .xoxo-store-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app .xoxo-store-grid article{background:#fff;border:1px solid #f0e7ec;border-radius:13px;overflow:hidden;min-width:0}
+#app .xoxo-store-grid article>img{width:100%;height:116px;object-fit:cover;display:block}
+#app .xoxo-store-grid article>div{padding:9px}
+#app .xoxo-store-grid article b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .xoxo-store-grid article small{display:block;color:#9b8e97;font-size:9px;margin:4px 0 8px}
+#app .xoxo-store-grid article .line{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#app .xoxo-store-grid article strong{font-size:13px;color:#a94f77}
+#app .xoxo-store-grid article button{background:#bd668b;color:#fff;border:0;border-radius:18px;padding:6px 9px;font-size:9px;white-space:nowrap}
+#app .xoxo-store-membership{margin:0 13px 12px;background:#f5e8ee;border-radius:14px;padding:13px;display:grid;grid-template-columns:1fr auto;gap:7px}
+#app .xoxo-store-membership h3{font-size:14px;margin:3px 0}
+#app .xoxo-store-membership p{font-size:10px;color:#87727f;margin:0}
+#app .xoxo-store-membership>strong{color:#a94f77;font-size:16px}
+#app .xoxo-store-membership>strong span{font-size:9px}
+#app .xoxo-store-membership button{grid-column:1/-1;border:0;background:#b85f84;color:#fff;border-radius:20px;padding:10px}
+#app .xoxo-store-booking{margin:0 13px 12px;background:#fff;border:1px solid #eee1e7;border-radius:14px;padding:13px}
+#app .xoxo-store-booking h3{font-size:14px;margin:0 0 5px}
+#app .xoxo-store-booking button{margin-top:10px;width:100%;padding:10px;border:1px solid #d8aabd;border-radius:20px;background:#fff;color:#a24f73}
+#app .xoxo-store-social{display:flex;justify-content:center;gap:18px;color:#a48b98;font-size:10px;padding:5px 0 12px}
+@media(max-width:380px){#app .xoxo-store-hero{height:165px}#app .xoxo-store-grid article>img{height:98px}#app .xoxo-store-grid article>div{padding:7px}}
 /* 竞品重新对标：LoyalFans / Passes / 数字商品商店 / Ko-fi / Beacons */
 #app .loyalfans-profile{padding:4px 0 12px;border-bottom:1px solid #e8edf0}
 #app .loyalfans-profile>div{min-width:0}
@@ -1488,17 +1532,20 @@ const creatorUpload='<div class="section">本机内容素材</div><div class="cr
 const own=created?'<section class="creator-library"><div style="display:flex;align-items:center;justify-content:space-between"><h3>已创建的内容</h3><button class="pill" onclick="openCreatorManager()">管理中心 ↗</button></div>'+created+'</section>':'<section class="creator-library"><button class="pill" onclick="openCreatorManager()">打开 '+names[active]+' 创作者管理中心 ↗</button></section>';
 switch(active){
 case 0:return `
-<div class="xoxo-app">
- <div class="xoxo-chat-top"><div class="xoxo-person">${img(0,false,'avatar')}<div><b>林夏</b><small>在线 · 私密对话</small></div></div><span>•••</span></div>
- <div class="xoxo-chat-date">今天 · 11:20</div>
- <div class="xoxo-msg received">刚刚拍了一组照片，想先给你看看 ☺️</div>
- <div class="xoxo-msg received">还有一段语音，留给你慢慢听。</div>
- <div class="xoxo-paid-message"><div class="xoxo-lock-cover">${img(1,true)}</div><div class="xoxo-paid-meta"><span>照片 · 4 张</span><b>¥9.9</b></div><button onclick="openProductDetail(0)">解锁这条消息</button></div>
- <div class="xoxo-paid-message"><div class="xoxo-lock-cover audio-lock">♫<small>语音留言 · 00:48</small></div><div class="xoxo-paid-meta"><span>专属语音</span><b>¥6.9</b></div><button onclick="openProductDetail(2)">解锁语音</button></div>
- <div class="xoxo-msg received">喜欢的话，我还准备了一个小视频 ✨</div>
- <div class="xoxo-paid-message"><div class="xoxo-lock-cover">${img(2,true)}</div><div class="xoxo-paid-meta"><span>视频 · 01:36</span><b>¥18</b></div><button onclick="openProductDetail(1)">解锁视频</button></div>
-${xoxoCreated} <div class="xoxo-composer"><input id="xoxoDraft" placeholder="发送一条免费消息"><button onclick="toastMsg(document.getElementById('xoxoDraft').value?'消息已加入本机演示':'请输入消息')">发送</button></div>
- <div class="xoxo-creator"><h3>创建一条付费消息</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><textarea id="xoxoPaidText" placeholder="写下要发送的内容或消息说明"></textarea><div class="line"><select id="xoxoPaidType"><option>付费文字</option><option>照片消息</option><option>视频消息</option><option>语音消息</option></select><input id="xoxoPaidPrice" type="number" value="9.9" min="1"></div><button class="btn" onclick="publishXoxoMessage()">创建付费消息</button></div>
+<div class="xoxo-store">
+ <div class="xoxo-store-hero">${img(0,false)}<div class="xoxo-store-profile">${img(0,false,'avatar')}<div><h2>晚晚</h2><small>生活方式 · 日常影像 · 专属分享</small></div><button onclick="toastMsg('已关注（演示）')">关注</button></div></div>
+ <div class="xoxo-store-intro"><span>CREATOR STORE</span><h2>把喜欢的内容，慢慢收藏</h2><p>照片合集、语音明信片和专属体验，都在这里。</p></div>
+ <div class="xoxo-store-links"><button onclick="goSection('xoxo-products')"><span>▧</span><b>数字内容</b><small>照片 · 视频 · 语音</small><i>↗</i></button><button onclick="goSection('xoxo-membership')"><span>♡</span><b>会员专属</b><small>每月更新与幕后记录</small><i>↗</i></button><button onclick="goSection('xoxo-booking')"><span>◷</span><b>预约体验</b><small>专属定制与预约</small><i>↗</i></button></div>
+ <section class="xoxo-store-section" id="xoxo-products"><div class="xoxo-section-heading"><h3>精选内容</h3><small>FEATURED</small></div><div class="xoxo-store-grid">
+  <article>${img(1,true)}<div><b>周末日常照片集</b><small>12 张照片 · 数字合集</small><div class="line"><strong>¥9.9</strong><button onclick="openProductDetail(0)">查看内容</button></div></div></article>
+  <article>${img(2,true)}<div><b>晚安语音明信片</b><small>3 段语音 · MP3</small><div class="line"><strong>¥6.9</strong><button onclick="openProductDetail(2)">查看内容</button></div></div></article>
+  <article>${img(3,true)}<div><b>私藏短片合集</b><small>4 段视频 · 高清</small><div class="line"><strong>¥18</strong><button onclick="openProductDetail(1)">查看内容</button></div></div></article>
+  <article>${img(4,true)}<div><b>生活灵感小册</b><small>数字下载 · PDF</small><div class="line"><strong>¥12</strong><button onclick="openProductDetail(3)">查看内容</button></div></div></article>
+ </div></section>
+ <section class="xoxo-store-membership" id="xoxo-membership"><div><small>MEMBERSHIP</small><h3>亲密好友会员</h3><p>每月专属动态、幕后花絮与新内容优先体验。</p></div><strong>¥28<span>/月</span></strong><button onclick="purchaseOffer('亲密好友会员',28)">加入会员</button></section>
+ <section class="xoxo-store-booking" id="xoxo-booking"><h3>预约与专属体验</h3><p>选择一次专属语音祝福或主题内容定制。</p><button onclick="purchaseOffer('专属体验预约',66)">查看可预约体验 · ¥66 起</button></section>
+ <div class="xoxo-store-social"><span>Instagram</span><span>小红书</span><span>微信</span></div>
+ <div class="xoxo-creator"><h3>添加商店商品</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><textarea id="xoxoPaidText" placeholder="商品名称或内容说明"></textarea><div class="line"><select id="xoxoPaidType"><option>照片商品</option><option>视频商品</option><option>语音商品</option><option>数字文件</option></select><input id="xoxoPaidPrice" type="number" value="9.9" min="1"></div><button class="btn" onclick="publishXoxoMessage()">添加到商店（演示）</button></div>
 </div>`;
 case 1:return `
 <div class="unlockt-product">
