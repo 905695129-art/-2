@@ -1561,6 +1561,36 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 #app .passes-shop>button{min-height:54px;border-radius:10px;padding:10px;font-size:11px}
 @media(max-width:380px){#app .manyvids-feature>img{height:195px}#app .loyalfans-video-grid article>img{height:120px}#app .passes-events article{grid-template-columns:40px minmax(0,1fr)}#app .passes-events article>button{grid-column:2;justify-self:stretch}}
 
+/* 统一采用个人主页商店式结构：灵感来自 XOXO 的创作者展示与内容目录 */
+.creator-profile-hub{background:#fff;border-radius:22px;overflow:hidden;margin:0 0 18px;box-shadow:0 8px 30px #00000008;color:#191919}
+.creator-cover{height:176px;overflow:hidden;background:#e9e9e7}
+.creator-cover img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88)}
+.creator-profile-row{display:flex;align-items:center;gap:11px;padding:0 17px;margin-top:-31px;position:relative}
+.creator-profile-row .avatar{width:62px;height:62px;border:3px solid white;flex-shrink:0}
+.creator-profile-name{min-width:0;flex:1;padding-top:27px}
+.creator-profile-name h2{font-size:18px;margin:0 0 4px}
+.creator-profile-name small{font-size:11px;color:#888;display:block}
+.creator-follow{margin-top:27px;border:0;border-radius:22px;background:#171717;color:#fff;padding:9px 17px;font-size:12px}
+.creator-profile-intro{padding:19px 18px 8px}
+.creator-profile-intro>span,.creator-membership small{font-size:9px;letter-spacing:.16em;color:#999;font-weight:700}
+.creator-profile-intro h2{font-size:20px;letter-spacing:-.04em;margin:8px 0}
+.creator-profile-intro p{font-size:12px;color:#777;line-height:1.7;margin:0}
+.creator-profile-stats{display:flex;gap:30px;padding:15px 18px 17px;border-bottom:1px solid #f0f0ee}
+.creator-profile-stats div{display:flex;flex-direction:column;gap:3px}
+.creator-profile-stats b{font-size:14px}
+.creator-profile-stats small{font-size:10px;color:#999}
+.creator-profile-links{display:grid;gap:8px;padding:15px 14px}
+.creator-profile-links button{display:grid;grid-template-columns:32px 1fr auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 10px;padding:11px 12px;border:1px solid #eee;border-radius:13px;background:#fff;color:#171717}
+.creator-profile-links i{grid-row:1/3;width:30px;height:30px;border-radius:9px;background:#f4f4f2;display:grid;place-items:center;font-style:normal;font-size:15px}
+.creator-profile-links b{font-size:12px}
+.creator-profile-links small{font-size:10px;color:#999}
+.creator-profile-links span{grid-column:3;grid-row:1/3;color:#999}
+.creator-membership{margin:0 14px 15px;padding:15px;border-radius:15px;background:#f5f6f4;display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center}
+.creator-membership h3{font-size:14px;margin:6px 0}
+.creator-membership p{font-size:10px;color:#777;margin:0;line-height:1.5}
+.creator-membership>strong{font-size:19px;white-space:nowrap}
+.creator-membership>strong span{font-size:10px;color:#888;font-weight:400}
+.creator-membership button{grid-column:1/-1;width:100%;border:0;border-radius:10px;background:#20c46b;color:#071b0f;font-weight:750;padding:12px;margin-top:7px}
 </style></head><body><header class="top"><div class="brand">Heart Studio · 十位女生的个人内容主页</div><div class="sub">照片 · 视频 · 语音 · 专属内容展示</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
@@ -1597,6 +1627,28 @@ function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoV
 function setCatalogFilter(group,value){document.querySelectorAll('[data-group="'+group+'"]').forEach(el=>el.style.display=value==='全部'||el.dataset.kind===value?'':'none')}
 function renderPlatformExperience(){
 const platformPhotoOrder=[[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,9,0],[2,3,4,5,6,7,8,9,0,1],[3,4,5,6,7,8,9,0,1,2],[4,5,6,7,8,9,0,1,2,3],[5,6,7,8,9,0,1,2,3,4],[6,7,8,9,0,1,2,3,4,5],[7,8,9,0,1,2,3,4,5,6],[8,9,0,1,2,3,4,5,6,7],[9,0,1,2,3,4,5,6,7,8]][active]||[0,1,2,3,4,5,6,7,8,9];const img=(i,blur=false,cls='photo')=>pic(cls==='avatar'?active:platformPhotoOrder[((i%platformPhotoOrder.length)+platformPhotoOrder.length)%platformPhotoOrder.length],blur,cls);
+const profileCards=[
+ {bio:'生活方式 · 日常影像 · 专属分享',intro:'把喜欢的日常，慢慢收藏',desc:'照片、短片和偶尔想说的话，都放在这里。',fans:'2.8k',updates:'36',member:'28'},
+ {bio:'城市漫游 · 胶片记录 · 私人片段',intro:'留住那些不想错过的瞬间',desc:'一些照片、一点声音，还有只在这里更新的小片段。',fans:'1.6k',updates:'24',member:'18'},
+ {bio:'咖啡日记 · 温柔生活 · 随手拍',intro:'把平凡日子变成小小收藏',desc:'分享最近的生活、喜欢的音乐和拍摄片段。',fans:'3.2k',updates:'42',member:'28'},
+ {bio:'旅行记录 · 风景收藏 · 影像日记',intro:'下一站，也想和你分享',desc:'旅途照片、短视频和路上录下的声音。',fans:'4.1k',updates:'51',member:'36'},
+ {bio:'穿搭灵感 · 日常记录 · 轻松分享',intro:'今天也有一些新鲜事',desc:'穿搭、日常和不定期更新的专属内容。',fans:'1.9k',updates:'29',member:'18'},
+ {bio:'阅读片刻 · 生活随笔 · 声音信件',intro:'写一点，也说一点',desc:'文字、语音和一些值得留存的小片段。',fans:'2.4k',updates:'33',member:'28'},
+ {bio:'美食探索 · 周末日常 · 影像记录',intro:'把好吃好玩的都记下来',desc:'探店照片、短片和我的私藏清单。',fans:'3.7k',updates:'47',member:'28'},
+ {bio:'音乐分享 · 生活碎片 · 随心更新',intro:'这里有我的另一面',desc:'喜欢的旋律、语音片段和日常影像。',fans:'2.1k',updates:'31',member:'18'},
+ {bio:'户外时光 · 城市夜景 · 旅行手记',intro:'每一段路，都值得记录',desc:'户外照片、城市风景和旅途里的小故事。',fans:'5.2k',updates:'63',member:'36'},
+ {bio:'手作灵感 · 日常美学 · 私藏分享',intro:'一点灵感，一点生活',desc:'手作过程、照片合集和专属数字小物。',fans:'1.4k',updates:'22',member:'18'}
+];
+const profile=profileCards[active]||profileCards[0];
+return `
+<section class="creator-profile-hub">
+ <div class="creator-cover">${img(0,false)}</div>
+ <div class="creator-profile-row">${img(0,false,'avatar')}<div class="creator-profile-name"><h2>${names[active]}</h2><small>${profile.bio}</small></div><button class="creator-follow" onclick="toastMsg('已关注（演示）')">关注</button></div>
+ <div class="creator-profile-intro"><span>PERSONAL SPACE</span><h2>${profile.intro}</h2><p>${profile.desc}</p></div>
+ <div class="creator-profile-stats"><div><b>${profile.fans}</b><small>关注者</small></div><div><b>${profile.updates}</b><small>内容更新</small></div><div><b>持续更新</b><small>主页状态</small></div></div>
+ <div class="creator-profile-links"><button onclick="goSection('catalog-showcase')"><i>▧</i><b>精选内容</b><small>照片 · 视频 · 语音 · 文字</small><span>↗</span></button><button onclick="goSection('creator-membership')"><i>♡</i><b>会员专属</b><small>每月更新与特别内容</small><span>↗</span></button><button onclick="toastMsg('已打开联系入口（演示）')"><i>✉</i><b>联系我</b><small>查看个人联系入口</small><span>↗</span></button></div>
+ <section class="creator-membership" id="creator-membership"><div><small>MEMBERSHIP</small><h3>${names[active]}的专属会员</h3><p>会员动态、语音日记与新内容优先查看。</p></div><strong>¥${profile.member}<span>/月</span></strong><button onclick="purchaseOffer('${names[active]}的专属会员',Number(profile.member))">加入会员</button></section>
+</section>`;
 switch(active){
 case 0:return `
 <div class="xoxo-store">
@@ -1813,7 +1865,7 @@ const icons={membership:'♛',event:'◷',service:'✳',tip:'♡',course:'▹'};
 return '<div class="catalog-file"><div class="catalog-file-icon">'+(icons[type]||'✦')+'</div><div><b>'+escHtml(p[0])+'</b><small>'+escHtml(p[1])+'</small></div></div>';
 }
 const spotlight='<article class="catalog-spotlight"><div class="spotlight-art">'+art(featured,0)+'</div><div class="spotlight-copy"><small>FEATURED · 精选内容</small><h4>'+escHtml(featured[0])+'</h4><p>'+escHtml(featured[1])+'</p><div class="spotlight-bottom"><strong>'+(featured[3]===0?'免费':'¥'+featured[3])+'</strong><button onclick="openCatalogDetail('+active+',0)">查看精选 ↗</button></div></div></article>';
-return '<section class="catalog-showcase catalog-p'+active+'"><div class="catalog-head"><div><h3>'+c.title+'</h3><small>'+c.sub+'</small></div><span class="pill">'+c.items.length+' 个项目</span></div>'+spotlight+'<div class="catalog-subhead"><b>全部内容</b><span>内容精选</span></div><div class="catalog-grid">'+c.items.slice(1).map((p,i)=>'<article class="catalog-card catalog-'+p[2]+'">'+art(p,i+1)+'<div class="catalog-info"><b>'+escHtml(p[0])+'</b><small>'+escHtml(p[1])+'</small><div class="catalog-buy"><strong>'+(p[3]===0?'免费': '¥'+p[3])+'</strong><button onclick="openCatalogDetail('+active+','+(i+1)+')">查看详情</button></div></div></article>').join('')+'</div><div class="catalog-foot">这里展示她分享的不同内容；支付与内容交付均为交互演示。</div></section>';
+return '<section id="catalog-showcase" class="catalog-showcase catalog-p'+active+'"><div class="catalog-head"><div><h3>'+c.title+'</h3><small>'+c.sub+'</small></div><span class="pill">'+c.items.length+' 个项目</span></div>'+spotlight+'<div class="catalog-subhead"><b>全部内容</b><span>内容精选</span></div><div class="catalog-grid">'+c.items.slice(1).map((p,i)=>'<article class="catalog-card catalog-'+p[2]+'">'+art(p,i+1)+'<div class="catalog-info"><b>'+escHtml(p[0])+'</b><small>'+escHtml(p[1])+'</small><div class="catalog-buy"><strong>'+(p[3]===0?'免费': '¥'+p[3])+'</strong><button onclick="openCatalogDetail('+active+','+(i+1)+')">查看详情</button></div></div></article>').join('')+'</div><div class="catalog-foot">这里展示她分享的不同内容；支付与内容交付均为交互演示。</div></section>';
 }
 function render(){document.body.dataset.platform=String(active);document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===active));let a='';
 a+=renderPlatformExperience();a+=renderCatalogShowcase();if(!sharedItem){}if(sharedItem){const opened=isUnlocked(sharedItem.id);const localProduct=(createdContent[sharedItem.platform]||[]).find(p=>p.id===sharedItem.id);const media=creatorMediaPreview[sharedItem.id]||[];const mediaHTML=media.map(f=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin-top:10px">':f.type.startsWith('video/')?'<video src="'+f.url+'" controls playsinline style="width:100%;max-height:420px;border-radius:14px;margin-top:10px"></video>':f.type.startsWith('audio/')?'<audio src="'+f.url+'" controls style="width:100%;margin-top:12px"></audio>':'').join('');const voiceTeaser=media.find(f=>f.type.startsWith('audio/'));const voiceTeaserHTML=voiceTeaser?'<div class="tile pad" style="margin-top:12px"><div class="muted">她留下的语音 · 购买前试听</div><audio src="'+voiceTeaser.url+'" controls style="width:100%;margin-top:8px"></audio></div>':'';a='<div class="tile pad" style="margin:12px 0"><div class="muted">创作者分享的专属内容</div><h2 style="margin:10px 0">'+esc(sharedItem.title)+'</h2><div class="line"><span class="muted">'+esc(sharedItem.kind)+'</span><b class="price">¥'+esc(sharedItem.price)+'</b></div><div class="muted" style="margin-top:10px">创作者 · 林夏　·　一次性购买</div>'+(sharedItem.description?'<div class="muted" style="margin-top:10px;line-height:1.7">'+esc(sharedItem.description)+'</div>':'')+(sharedItem.freePreview?'<div class="pill" style="margin-top:8px">'+esc(sharedItem.freePreview)+'</div>':'')+voiceTeaserHTML+(opened?'<div style="margin-top:14px;padding:14px;border-radius:14px;background:#f1f4f1"><div style="font-size:22px">✓</div><b>已完成模拟解锁</b><div class="muted" style="margin-top:6px">'+(mediaHTML?'以下为当前设备可读取的完整媒体：':'该分享链接只有商品信息。创作者媒体目前保存在原设备，尚未上传到云端，因此此设备无法读取文件。')+'</div>'+mediaHTML+'</div>':'<div style="position:relative;margin-top:14px;border-radius:14px;overflow:hidden;background:#eee;min-height:170px">'+(media.length?media.slice(0,3).map((f,mi)=>f.type.startsWith('image/')?'<img src="'+f.url+'" style="width:32%;height:170px;object-fit:cover;filter:'+(mi===0&&sharedItem.freePreview==='第一张照片免费预览'?'none':'blur(18px)')+';margin-right:1%">':'<div style="display:inline-flex;width:32%;height:170px;align-items:center;justify-content:center;background:#ddd">媒体</div>').join(''):'<div style="height:170px;display:flex;align-items:center;justify-content:center;color:#888">专属媒体预览</div>')+'<span class="pill" style="position:absolute;left:12px;top:12px;background:#ffffffdf">购买后查看完整内容</span></div><div class="muted" style="margin-top:12px">购买前可查看商品信息。完成模拟支付后展示解锁状态。</div><button class="btn" style="width:100%;margin-top:14px" onclick="openProductDetail('+sharedItem.id+')">购买并解锁 · ¥'+esc(sharedItem.price)+'</button>')+'</div>'+a}const currentCreator=creatorNames[active]||'她';a=a.replaceAll('林夏',currentCreator);for(const creatorName of creatorNames)a=a.replaceAll(creatorName,currentCreator);a=a.replaceAll('创作者分享的专属内容',currentCreator+'分享的专属内容');document.getElementById('app').innerHTML=a;document.querySelectorAll('.native-nav span').forEach(el=>{el.style.cursor='pointer';el.setAttribute('role','button');el.tabIndex=0;el.onclick=()=>jumpNativeTab(el.textContent.trim());el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jumpNativeTab(el.textContent.trim())}}})}
