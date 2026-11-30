@@ -1578,7 +1578,7 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 .creator-profile-stats{display:flex;gap:30px;padding:15px 18px 17px;border-bottom:1px solid #f0f0ee}
 .creator-profile-stats div{display:flex;flex-direction:column;gap:3px}
 .creator-profile-stats b{font-size:14px}
-.creator-profile-stats small{font-size:10px;color:#999}
+.creator-profile-stats small{font-size:10px;color:#999}.creator-profile-demo-note{padding:0 18px 12px;font-size:9px;color:#aaa}
 .creator-profile-links{display:grid;gap:8px;padding:15px 14px}
 .creator-profile-links button{display:grid;grid-template-columns:32px 1fr auto;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 10px;padding:11px 12px;border:1px solid #eee;border-radius:13px;background:#fff;color:#171717}
 .creator-profile-links i{grid-row:1/3;width:30px;height:30px;border-radius:9px;background:#f4f4f2;display:grid;place-items:center;font-style:normal;font-size:15px}
@@ -1645,7 +1645,7 @@ return `
  <div class="creator-cover">${img(0,false)}</div>
  <div class="creator-profile-row">${img(0,false,'avatar')}<div class="creator-profile-name"><h2>${names[active]}</h2><small>${profile.bio}</small></div><button class="creator-follow" onclick="toastMsg('已关注（演示）')">关注</button></div>
  <div class="creator-profile-intro"><span>PERSONAL SPACE</span><h2>${profile.intro}</h2><p>${profile.desc}</p></div>
- <div class="creator-profile-stats"><div><b>${profile.fans}</b><small>关注者</small></div><div><b>${profile.updates}</b><small>内容更新</small></div><div><b>持续更新</b><small>主页状态</small></div></div>
+ <div class="creator-profile-stats"><div><b>${profile.fans}</b><small>关注者</small></div><div><b>${profile.updates}</b><small>内容更新</small></div><div><b>持续更新</b><small>主页状态</small></div></div><div class="creator-profile-demo-note">主页数据为展示样例</div>
  <div class="creator-profile-links"><button onclick="goSection('catalog-showcase')"><i>▧</i><b>精选内容</b><small>照片 · 视频 · 语音 · 文字</small><span>↗</span></button><button onclick="goSection('creator-membership')"><i>♡</i><b>会员专属</b><small>每月更新与特别内容</small><span>↗</span></button><button onclick="toastMsg('已打开联系入口（演示）')"><i>✉</i><b>联系我</b><small>查看个人联系入口</small><span>↗</span></button></div>
  <section class="creator-membership" id="creator-membership"><div><small>MEMBERSHIP</small><h3>${names[active]}的专属会员</h3><p>会员动态、语音日记与新内容优先查看。</p></div><strong>¥${profile.member}<span>/月</span></strong><button onclick="purchaseOffer('${names[active]}的专属会员',Number(profile.member))">加入会员</button></section>
 </section>`;
