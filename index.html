@@ -2171,4 +2171,50 @@ function closeModal(){document.getElementById('modal').classList.remove('show');
 function confirm解锁(method){const id=unlockTarget;unlockedItems.add(active+':'+id);saveDemoState();closeModal();render();showDeliveryView(id,method)}
 function toastMsg(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 window.addEventListener('error',function(e){const app=document.getElementById('app');if(app&&!app.innerHTML.trim())app.innerHTML='<div class="tile pad" style="margin-top:24px;text-align:center"><b>页面加载遇到问题</b><p class="muted">请刷新页面重试。如果仍然出现，请把这个页面截图发给我们。</p></div>';});window.addEventListener('unhandledrejection',function(){const app=document.getElementById('app');if(app&&!app.innerHTML.trim())app.innerHTML='<div class="tile pad" style="margin-top:24px;text-align:center"><b>页面加载遇到问题</b><p class="muted">请刷新页面重试。如果仍然出现，请把这个页面截图发给我们。</p></div>';});document.getElementById('tabs').innerHTML=creatorNames.map((n,i)=>'<button onclick="active='+i+';showDirectory=false;render()">'+n+'</button>').join('');render();restoreLocalMedia();if(sharedItem){dynamicUnlockPrices[sharedItem.platform+':'+sharedItem.id]=sharedItem.price;unlockTarget=sharedItem.id}else if(pageParams.has('item'))unlock(unlockTarget);
-</script></body></html>
+
+/* 中文界面：将平台通用导航与操作文案本地化，创作者原始昵称/作品名不改写 */
+(function(){
+ const dict={
+ 'Creator profile':'创作者主页','Follow':'关注','Subscribe':'订阅','Message':'私信',
+ 'Posts':'动态','Memberships':'会员','Shop':'商店','Livestreams':'直播','About':'关于',
+ 'Featured':'精选','Free posts':'免费动态','Tip jar':'打赏','Leave a tip':'打赏支持',
+ 'Share':'分享','Text me':'发消息','Tips':'打赏','Creator bio and social links':'创作者简介与社交链接',
+ 'Recent posts':'最新动态','Public post':'公开动态','Exclusive post':'会员专属动态',
+ 'Locked content':'付费内容','Unlock post':'解锁动态','View offer':'查看商品',
+ 'Timeline':'动态','Videos':'视频','Video Store':'视频商店','Audio Store':'音频商店',
+ 'Shoutouts':'专属喊话','Public':'公开','Followers':'关注者','Subscribers':'订阅会员',
+ 'Video':'视频内容','Audio clip':'音频内容','Standalone video listing':'单独购买的视频',
+ 'Standalone audio listing':'单独购买的音频','Individual video purchases':'单条视频购买',
+ 'Audio clips are sold separately from subscriptions':'音频内容可独立于订阅单独购买',
+ 'Creator':'创作者','Creator page':'创作者主页','Home':'主页','Gallery':'作品集',
+ 'Support':'支持创作','Support Zhan':'支持 Zhan 的创作','Tip · One time or monthly':'打赏 · 单次或每月',
+ 'Follow preview':'关注演示','Membership tier':'会员等级','View membership':'查看会员方案',
+ 'Membership options preview':'会员方案演示','Paid post preview':'付费动态演示',
+ 'Video purchase preview':'视频购买演示','Audio purchase preview':'音频购买演示',
+ 'Open real Ko-fi creator page ↗':'查看 Ko-fi 创作者原主页 ↗',
+ 'Open public profile example ↗':'查看创作者原主页 ↗','Open original page ↗':'查看原始主页 ↗',
+ 'Open official Passes creator examples ↗':'查看 Passes 官方创作者示例 ↗',
+ 'Open Unlockable ↗':'查看 Unlockable 原站 ↗',
+ 'Make it yours':'购买这份内容','Book a coaching call':'预约一对一指导',
+ 'Creator bio and social links':'创作者简介与社交链接','Recent posts':'最新动态',
+ 'Timeline post':'动态内容','Photo / video post':'图片 / 视频动态',
+ 'Follow for free':'免费关注','Subscribe now':'立即订阅'
+ };
+ const exact=Object.entries(dict).sort((a,b)=>b[0].length-a[0].length);
+ function translate(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){let v=n.nodeValue.trim();if(!v)continue;
+   if(dict[v]){n.nodeValue=n.nodeValue.replace(v,dict[v]);continue}
+   for(const [a,b] of exact){if(v.includes(a))v=v.replaceAll(a,b)}
+   n.nodeValue=v;
+  }
+  root.querySelectorAll('input[placeholder],button[aria-label]').forEach(el=>{
+   if(dict[el.placeholder])el.placeholder=dict[el.placeholder];
+   if(dict[el.getAttribute('aria-label')])el.setAttribute('aria-label',dict[el.getAttribute('aria-label')]);
+  });
+ }
+ const run=()=>{const app=document.getElementById('app');if(app)translate(app)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+ new MutationObserver(()=>run()).observe(document.documentElement,{childList:true,subtree:true});
+})();</script></body></html>
