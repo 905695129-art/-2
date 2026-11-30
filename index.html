@@ -1161,6 +1161,45 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
  .catalog-showcase .catalog-buy strong{font-size:14px}
  .catalog-showcase .catalog-buy button{font-size:9px;padding:7px 6px}
 }
+
+/* 竞品展示面精修：统一边界规则，保留各平台自己的视觉语言 */
+#app .xoxo-app,#app .unlockt-product,#app .fansly-page,#app .fanvue-page,#app .manyvids-page,#app .loyalfans-page,#app .passes-page,#app .unlockable-page,#app .kofi-page,#app .beacons-page{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden}
+#app .xoxo-app *,#app .unlockt-product *,#app .fansly-page *,#app .fanvue-page *,#app .manyvids-page *,#app .loyalfans-page *,#app .passes-page *,#app .unlockable-page *,#app .kofi-page *,#app .beacons-page{box-sizing:border-box;min-width:0}
+#app .xoxo-app{padding:14px 12px}
+#app .xoxo-paid-message{width:min(88%,390px);margin:13px 0 14px auto;padding:10px;border:1px solid #f0e7eb;border-radius:18px;box-shadow:0 6px 18px #38202a0a}
+#app .xoxo-lock-cover{height:clamp(132px,42vw,190px)}
+#app .xoxo-lock-cover img,#app .xoxo-lock-cover video{display:block;width:100%;height:100%;object-fit:cover}
+#app .xoxo-created-title{line-height:1.5;overflow-wrap:anywhere}
+#app .unlockt-product{padding:9px;background:#f1f2f1;border-radius:24px}
+#app .unlockt-hero{height:clamp(230px,82vw,340px);border-radius:18px}
+#app .unlockt-product-body{padding:16px;border-radius:18px}
+#app .unlockt-product-body h2{font-size:clamp(17px,4.8vw,20px);line-height:1.35;overflow-wrap:anywhere}
+#app .unlockt-buy{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#app .unlockt-buy strong{font-size:clamp(24px,7vw,30px);white-space:nowrap}
+#app .unlockt-buy button{flex:1;min-width:0;white-space:nowrap}
+#app .fansly-levels,#app .fansly-filter{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+#app .fansly-levels::-webkit-scrollbar,#app .fansly-filter::-webkit-scrollbar{display:none}
+#app .fanvue-wall-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#app .fanvue-wall-grid img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+#app .loyalfans-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#app .loyalfans-video-grid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#app .manyvids-page img,#app .passes-page img,#app .unlockable-page img,#app .kofi-page img,#app .beacons-page img{max-width:100%;object-fit:cover}
+#app .unlockable-products article{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px}
+#app .unlockable-products article>img{width:92px;height:104px;object-fit:cover;border-radius:10px}
+#app .unlockable-products article>div{min-width:0}
+#app .unlockable-products article b,#app .unlockable-products article small{overflow-wrap:anywhere}
+#app .kofi-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#app .beacons-links .beacons-block{overflow-wrap:anywhere}
+@media(max-width:380px){
+ #app .xoxo-app{padding:11px 9px}
+ #app .xoxo-paid-message{width:92%}
+ #app .unlockt-product{padding:7px}
+ #app .unlockt-product-body{padding:13px}
+ #app .unlockable-products article{grid-template-columns:78px minmax(0,1fr);gap:9px}
+ #app .unlockable-products article>img{width:78px;height:92px}
+ #app .unlockable-products article button{padding:8px 9px;font-size:11px}
+}
+
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
@@ -1282,8 +1321,8 @@ case 7:return `
  <header><div class="unlockable-brand">林夏的数字内容仓库</div><p>一次购买，立即获取文件</p><div class="line"><span>数字商品 · 即时交付</span><button class="pill" onclick="copy创作者链接()">复制商店链接</button></div></header>
  <div class="unlockable-tabs"><button onclick="setCatalogFilter('drop','全部')">全部文件</button><button onclick="setCatalogFilter('drop','照片')">照片</button><button onclick="setCatalogFilter('drop','音频')">音频</button><button onclick="setCatalogFilter('drop','合集')">组合包</button></div>
  <div class="unlockable-products">
-  <article data-group="drop" data-kind="照片">${img(7,true,'thumb')}<div><b>深圳日常照片包</b><small>JPG · 8 张照片</small><strong>¥18</strong><button class="btn" onclick="openProductDetail(0)">解锁下载</button></div></article>
-  <article data-group="drop" data-kind="音频"><div class="unlockable-file-icon">♫</div><div><b>睡前语音信件</b><small>MP3 · 3 段音频</small><strong>¥12.9</strong><button class="btn" onclick="openProductDetail(1)">解锁下载</button></div></article>
+  <article data-group="drop" data-kind="照片">${img(7,true,'thumb')}<div><b>深圳日常照片包</b><small>图片文件 · 8 张照片</small><strong>¥18</strong><button class="btn" onclick="openProductDetail(0)">解锁下载</button></div></article>
+  <article data-group="drop" data-kind="音频"><div class="unlockable-file-icon">♫</div><div><b>睡前语音信件</b><small>音频文件 · 3 段音频</small><strong>¥12.9</strong><button class="btn" onclick="openProductDetail(1)">解锁下载</button></div></article>
   <article data-group="drop" data-kind="合集">${img(8,true,'thumb')}<div><b>周末生活合集</b><small>照片 + 视频 · 6 个文件</small><strong>¥36</strong><button class="btn" onclick="openProductDetail(2)">购买合集</button></div></article>
  </div>
  <div class="unlockable-delivery"><b>付款后立即获取</b><p>无需安装应用。购买完成后在当前页面查看文件交付状态。</p></div>
