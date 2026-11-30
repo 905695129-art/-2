@@ -763,7 +763,7 @@ case 6:return `
  <div class="passes-publisher"><h3>创建会员或活动</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><select id="passesType"><option>付费动态</option><option>数字商品</option><option>会员方案</option><option>线上活动门票</option><option>定制请求</option></select><input id="passesTitle" placeholder="商品或活动名称"><input id="passesPrice" type="number" value="66"><button class="btn" onclick="publishPasses()">创建并发布</button></div>
 </div>`;
 
-case 7:return \`
+case 7:return `
 <div class="unlockable-page">
  <header><div class="unlockable-brand">林夏的数字内容仓库</div><p>一次购买，立即获取文件</p><div class="line"><span>数字商品 · 即时交付</span><button class="pill" onclick="copy创作者链接()">复制商店链接</button></div></header>
  <div class="unlockable-tabs"><button onclick="setCatalogFilter('drop','全部')">全部文件</button><button onclick="setCatalogFilter('drop','照片')">照片</button><button onclick="setCatalogFilter('drop','音频')">音频</button><button onclick="setCatalogFilter('drop','合集')">组合包</button></div>
@@ -774,16 +774,16 @@ case 7:return \`
  </div>
  <div class="unlockable-delivery"><b>付款后立即获取</b><p>无需安装应用。购买完成后在当前页面查看文件交付状态。</p></div>
  <div class="unlockable-maker"><h3>创建数字商品</h3><input id="dropTitle" placeholder="商品名称"><input id="dropPrice" type="number" value="18"><select id="dropType"><option>照片文件</option><option>音频文件</option><option>视频文件</option><option>数字合集</option></select><input type="file" accept="image/*,video/*,audio/*,.pdf,.zip" multiple onchange="selectCreatorMedia(this)"><button class="btn" onclick="publishUnlockable()">创建商品链接</button></div>
-</div>\`;
-case 8:return \`
+</div>`;
+case 8:return `
 <div class="kofi-page">
  <div class="kofi-card"><div class="kofi-brand">林夏的创作小站</div>\${img(9,false,'avatar')}<h2>给我的创作一点支持</h2><p>每一份支持，都会变成下一次拍摄和更新的动力。</p><div class="kofi-support"><b>请我喝杯咖啡</b><div class="kofi-amounts"><button onclick="purchaseOffer('创作支持 · 小杯',9.9)">¥9.9</button><button onclick="purchaseOffer('创作支持 · 中杯',18)">¥18</button><button onclick="purchaseOffer('创作支持 · 大杯',36)">¥36</button></div><button class="btn" onclick="purchaseOffer('支持林夏的创作',18)">支持创作</button></div></div>
  <section class="kofi-shop"><h3>数字小店</h3><div class="kofi-shop-grid"><article class="tile">\${img(10,true)}<div class="pad"><b>日常照片合集</b><small>数字下载 · 12 张</small><div class="line"><strong>¥18</strong><button class="btn" onclick="openProductDetail(0)">购买</button></div></div></article><article class="tile">\${img(11,true)}<div class="pad"><b>语音明信片</b><small>MP3 · 3 段</small><div class="line"><strong>¥9.9</strong><button class="btn" onclick="openProductDetail(1)">购买</button></div></div></article></div></section>
  <section class="kofi-membership"><h3>支持者会员</h3><div class="line"><div><b>亲密好友</b><small>每月专属动态与幕后更新</small></div><strong>¥28/月</strong><button class="btn" onclick="purchaseOffer('亲密好友会员',28)">加入</button></div></section>
  <section class="kofi-commission"><h3>委托创作</h3><p>定制文字、语音祝福或专属内容。</p><button class="btn" onclick="purchaseOffer('定制创作委托',88)">提交委托 · ¥88</button></section>
  <div class="kofi-editor"><h3>添加小店商品</h3><input type="file" accept="image/*,video/*,audio/*,.pdf" multiple onchange="selectCreatorMedia(this)"><input id="kofiProduct" placeholder="商品名称"><input id="kofiPrice" type="number" value="18"><button class="btn" onclick="publishKofi()">添加商品</button></div>
-</div>\`;
-case 9:return \`
+</div>`;
+case 9:return `
 <div class="beacons-page">
  <div class="beacons-hero">\${img(12,false)}<div class="beacons-identity">\${img(9,false,'avatar')}<h2>林夏</h2><p>日常分享 · 专属内容 · 预约体验</p></div></div>
  <div class="beacons-links">
@@ -797,7 +797,7 @@ case 9:return \`
  <section id="bc-members" class="beacons-block"><h3>会员入口</h3><div class="line"><b>亲密好友</b><strong>¥28/月</strong><button class="btn" onclick="purchaseOffer('亲密好友会员',28)">加入</button></div></section>
  <section id="bc-social" class="beacons-block"><h3>社交账号</h3><button onclick="toastMsg('社交主页演示入口')">短视频主页</button><button onclick="toastMsg('社交主页演示入口')">生活分享主页</button></section>
  <div class="beacons-editor"><h3>编辑主页模块</h3><input type="file" accept="image/*,video/*,audio/*" multiple onchange="selectCreatorMedia(this)"><input id="beaconsName" value="林夏的主页"><select id="beaconsType"><option>数字下载商品</option><option>预约服务</option><option>会员订阅</option><option>社交主页链接</option></select><input id="beaconsProduct" placeholder="模块标题"><input id="beaconsPrice" type="number" value="18"><button class="btn" onclick="publishBeacons()">添加主页模块</button></div>
-</div>\`;
+</div>`;
 default:return '';
 }
 }
