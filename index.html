@@ -1394,6 +1394,48 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
  #app .manyvids-list article>img{width:86px;height:102px}
 }
 
+
+/* 竞品重新对标：LoyalFans / Passes / 数字商品商店 / Ko-fi / Beacons */
+#app .loyalfans-profile{padding:4px 0 12px;border-bottom:1px solid #e8edf0}
+#app .loyalfans-profile>div{min-width:0}
+#app .loyalfans-profile .lf-verified{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#1683b5;color:#fff;font-size:10px}
+#app .loyalfans-profile .lf-online{display:block;color:#1683b5;font-size:9px;margin-top:3px}
+#app .lf-stats{display:flex;gap:28px;padding:12px 3px 2px}
+#app .lf-stats span{display:flex;flex-direction:column;gap:2px}
+#app .lf-stats b{font-size:14px;color:#243746}
+#app .lf-stats small{font-size:10px;color:#89949c}
+#app .loyalfans-store-nav button.on{background:#1673a5;color:#fff}
+#app .loyalfans-page section h3{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
+#app .loyalfans-video-grid article{background:#fff;box-shadow:0 3px 12px #1b40500a}
+#app .loyalfans-audio{border:1px solid #dce9ef;background:#f3f8fa}
+#app .passes-welcome{background:linear-gradient(135deg,#4b328d,#8062d0)}
+#app .passes-welcome>img{height:155px}
+#app .passes-welcome-foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+#app .passes-welcome-foot span{font-size:10px;padding:6px 9px;border:1px solid #ffffff55;border-radius:20px;background:#ffffff16}
+#app .passes-tier{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#app .passes-tier button{grid-column:1/-1}
+#app .passes-events article{min-width:0}
+#app .passes-events article>div:nth-child(2){min-width:0}
+#app .passes-events article>div:nth-child(2) b{display:block;overflow-wrap:anywhere}
+#app .unlockable-brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#app .unlockable-brand span{font-size:12px;font-weight:600;color:#68809a}
+#app .unlockable-store-meta{display:flex;gap:7px;align-items:center;color:#8996a6;font-size:10px;margin:8px 0 13px}
+#app .unlockable-products article{background:#fff}
+#app .unlockable-products article>div{gap:5px}
+#app .unlockable-products article strong{font-size:18px}
+#app .unlockable-products article button{margin-top:3px;align-self:flex-start}
+#app .kofi-mini-note{font-size:10px;color:#a18b77;margin:8px 0 2px}
+#app .kofi-support{border:1px solid #f0e3d4}
+#app .kofi-tip-amounts button:focus{outline:none}
+#app .beacons-handle{display:block;font-size:10px;opacity:.86;margin-top:4px}
+#app .beacons-identity{right:12px;max-width:calc(100% - 28px)}
+#app .beacons-identity h2{line-height:1.2}
+@media(max-width:380px){
+ #app .lf-stats{gap:20px}
+ #app .passes-welcome>img{height:132px}
+ #app .unlockable-store-meta{font-size:9px}
+ #app .beacons-identity{left:11px;bottom:10px}
+}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
@@ -1818,45 +1860,3 @@ function confirm解锁(method){const id=unlockTarget;unlockedItems.add(active+':
 function toastMsg(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
 window.addEventListener('error',function(e){const app=document.getElementById('app');if(app&&!app.innerHTML.trim())app.innerHTML='<div class="tile pad" style="margin-top:24px;text-align:center"><b>页面加载遇到问题</b><p class="muted">请刷新页面重试。如果仍然出现，请把这个页面截图发给我们。</p></div>';});window.addEventListener('unhandledrejection',function(){const app=document.getElementById('app');if(app&&!app.innerHTML.trim())app.innerHTML='<div class="tile pad" style="margin-top:24px;text-align:center"><b>页面加载遇到问题</b><p class="muted">请刷新页面重试。如果仍然出现，请把这个页面截图发给我们。</p></div>';});document.getElementById('tabs').innerHTML=names.map((n,i)=>'<button onclick="active='+i+';render()">'+n+'</button>').join('');render();restoreLocalMedia();if(sharedItem){dynamicUnlockPrices[sharedItem.platform+':'+sharedItem.id]=sharedItem.price;unlockTarget=sharedItem.id}else if(pageParams.has('item'))unlock(unlockTarget);
 </script></body></html>
-
-/* 竞品重新对标：LoyalFans / Passes / 数字商品商店 / Ko-fi / Beacons */
-#app .loyalfans-profile{padding:4px 0 12px;border-bottom:1px solid #e8edf0}
-#app .loyalfans-profile>div{min-width:0}
-#app .loyalfans-profile .lf-verified{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#1683b5;color:#fff;font-size:10px}
-#app .loyalfans-profile .lf-online{display:block;color:#1683b5;font-size:9px;margin-top:3px}
-#app .lf-stats{display:flex;gap:28px;padding:12px 3px 2px}
-#app .lf-stats span{display:flex;flex-direction:column;gap:2px}
-#app .lf-stats b{font-size:14px;color:#243746}
-#app .lf-stats small{font-size:10px;color:#89949c}
-#app .loyalfans-store-nav button.on{background:#1673a5;color:#fff}
-#app .loyalfans-page section h3{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
-#app .loyalfans-video-grid article{background:#fff;box-shadow:0 3px 12px #1b40500a}
-#app .loyalfans-audio{border:1px solid #dce9ef;background:#f3f8fa}
-#app .passes-welcome{background:linear-gradient(135deg,#4b328d,#8062d0)}
-#app .passes-welcome>img{height:155px}
-#app .passes-welcome-foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-#app .passes-welcome-foot span{font-size:10px;padding:6px 9px;border:1px solid #ffffff55;border-radius:20px;background:#ffffff16}
-#app .passes-tier{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-#app .passes-tier button{grid-column:1/-1}
-#app .passes-events article{min-width:0}
-#app .passes-events article>div:nth-child(2){min-width:0}
-#app .passes-events article>div:nth-child(2) b{display:block;overflow-wrap:anywhere}
-#app .unlockable-brand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-#app .unlockable-brand span{font-size:12px;font-weight:600;color:#68809a}
-#app .unlockable-store-meta{display:flex;gap:7px;align-items:center;color:#8996a6;font-size:10px;margin:8px 0 13px}
-#app .unlockable-products article{background:#fff}
-#app .unlockable-products article>div{gap:5px}
-#app .unlockable-products article strong{font-size:18px}
-#app .unlockable-products article button{margin-top:3px;align-self:flex-start}
-#app .kofi-mini-note{font-size:10px;color:#a18b77;margin:8px 0 2px}
-#app .kofi-support{border:1px solid #f0e3d4}
-#app .kofi-tip-amounts button:focus{outline:none}
-#app .beacons-handle{display:block;font-size:10px;opacity:.86;margin-top:4px}
-#app .beacons-identity{right:12px;max-width:calc(100% - 28px)}
-#app .beacons-identity h2{line-height:1.2}
-@media(max-width:380px){
- #app .lf-stats{gap:20px}
- #app .passes-welcome>img{height:132px}
- #app .unlockable-store-meta{font-size:9px}
- #app .beacons-identity{left:11px;bottom:10px}
-}
