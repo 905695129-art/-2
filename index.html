@@ -94,6 +94,59 @@ body[data-platform="8"] .btn{box-shadow:0 5px 14px #9b68482b}
 body[data-platform="9"] .btn{box-shadow:0 5px 14px #6548a42b}
 @media(min-width:600px){.top{padding-left:max(18px,calc((100vw - 480px)/2));padding-right:max(18px,calc((100vw - 480px)/2))}.wrap{padding-top:24px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 第四轮：媒体画幅、内容卡片与购买面板精修 */
+body{--accent:#171717;--accent-soft:#17171712;--media-radius:16px}
+body[data-platform="0"]{--accent:#bd5a82;--accent-soft:#bd5a8218;--media-radius:20px}
+body[data-platform="1"]{--accent:#20b968;--accent-soft:#20b96818;--media-radius:22px}
+body[data-platform="2"]{--accent:#9a72f4;--accent-soft:#9a72f422;--media-radius:10px}
+body[data-platform="3"]{--accent:#c9a96e;--accent-soft:#c9a96e20;--media-radius:4px}
+body[data-platform="4"]{--accent:#e54848;--accent-soft:#e5484820;--media-radius:5px}
+body[data-platform="5"]{--accent:#225b91;--accent-soft:#225b9118;--media-radius:12px}
+body[data-platform="6"]{--accent:#6845b5;--accent-soft:#6845b518;--media-radius:17px}
+body[data-platform="7"]{--accent:#2859b8;--accent-soft:#2859b818;--media-radius:9px}
+body[data-platform="8"]{--accent:#9b6848;--accent-soft:#9b684818;--media-radius:15px}
+body[data-platform="9"]{--accent:#6548a4;--accent-soft:#6548a418;--media-radius:16px}
+.tile>.photo,.tile>.cover,.unlock .photo,.grid .photo{border-radius:var(--media-radius);overflow:hidden}
+.tile>.photo{object-position:center 38%}
+.grid .tile{overflow:hidden}
+.grid .photo{height:clamp(170px,48vw,220px);object-position:center 35%}
+.feedrow .thumb{height:116px;width:96px;object-fit:cover;object-position:center 38%}
+.cover{border-radius:var(--media-radius)}
+body[data-platform="0"] .tile{overflow:hidden}
+body[data-platform="0"] .grid .photo{height:178px}
+body[data-platform="1"] .tile>.photo{height:clamp(280px,82vw,370px);object-position:center 42%}
+body[data-platform="1"] .tile .pad{padding:17px}
+body[data-platform="2"] .grid .photo{height:205px}
+body[data-platform="2"] .feedrow{padding:15px 12px}
+body[data-platform="3"] .cover{border-radius:3px}
+body[data-platform="3"] .grid .photo{height:230px}
+body[data-platform="4"] .grid .photo{height:235px}
+body[data-platform="4"] .tile{overflow:hidden}
+body[data-platform="5"] .grid .photo{height:188px}
+body[data-platform="6"] .grid .photo{height:198px}
+body[data-platform="7"] .grid .photo{height:210px}
+body[data-platform="8"] .grid .photo{height:180px}
+body[data-platform="9"] .grid .photo{height:190px}
+.tile .pad{position:relative}
+.tile .line{min-width:0}
+.tile .line>b,.tile .line>div{min-width:0}
+.price{white-space:nowrap}
+.pill{border:1px solid #00000008}
+.modal{padding:0 12px}
+.sheet{border:1px solid #ffffffaa;max-width:480px}
+.sheet h2{font-size:24px;line-height:1.2;margin:12px 0 20px}
+.sheet .line{padding:13px 0;border-top:1px solid #eeeeec;border-bottom:1px solid #eeeeec}
+.sheet .line b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.sheet>button.btn:first-of-type{background:var(--accent);color:#fff;box-shadow:0 7px 18px var(--accent-soft);border-radius:13px}
+.sheet>button.btn[style*="background:#e8f7ed"]{background:var(--accent-soft)!important;color:var(--accent)!important;border:1px solid var(--accent-soft)}
+.sheet>button.btn:last-child{box-shadow:none;border:1px solid #eee}
+body[data-platform="2"] .sheet,body[data-platform="3"] .sheet,body[data-platform="4"] .sheet{background:#1b1a1e;color:#f8f7f9;border-color:#38343c}
+body[data-platform="2"] .sheet .line,body[data-platform="3"] .sheet .line,body[data-platform="4"] .sheet .line{border-color:#39353d}
+body[data-platform="2"] .sheet .muted,body[data-platform="3"] .sheet .muted,body[data-platform="4"] .sheet .muted{color:#aaa}
+body[data-platform="2"] .sheet>button.btn:last-child,body[data-platform="3"] .sheet>button.btn:last-child,body[data-platform="4"] .sheet>button.btn:last-child{background:#302d34!important;color:#eee!important;border-color:#45414a}
+@media(max-width:380px){.wrap{padding-left:11px;padding-right:11px}.tile .pad{padding:13px}.grid{gap:7px}.grid .photo{height:164px}.sheet{padding-left:18px;padding-right:18px}}
+
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['付费私聊','单链接解锁','粉丝订阅','创作者订阅','视频照片商店','影音商店','会员商品页','数字内容下载','打赏数字商店','个人商品主页'];
