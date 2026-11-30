@@ -1200,6 +1200,45 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
  #app .unlockable-products article button{padding:8px 9px;font-size:11px}
 }
 
+
+/* Unlockt：链接页信息层级贴近官方产品展示，中文支付提示按本地场景表达 */
+#app .unlockt-creator-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .unlockt-actions{display:flex;gap:6px;flex-shrink:0}
+#app .unlockt-actions .pill{padding:7px 10px;font-size:10px;background:#f5f6f5;color:#343a35;border:1px solid #e8eae8}
+#app .unlockt-content-note{margin:18px 0 12px;font-size:14px;line-height:1.55;color:#252925}
+#app .unlockt-voice-note{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#f5f6f5;border-radius:12px}
+#app .unlockt-voice-note>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e5eee7;color:#25864d;font-size:19px}
+#app .unlockt-voice-note div{flex:1;min-width:0}
+#app .unlockt-voice-note b,#app .unlockt-voice-note small{display:block}
+#app .unlockt-voice-note b{font-size:12px}
+#app .unlockt-voice-note small{font-size:10px;color:#858b86;margin-top:3px}
+#app .unlockt-play{font-size:13px;color:#25864d}
+#app .unlockt-date{margin-top:12px;color:#999;font-size:10px}
+#app .unlockt-fee-note{display:block;margin-top:10px;padding:9px 10px;background:#f5f5f4;border-radius:9px;color:#858985;text-align:center;font-size:10px;line-height:1.45}
+#app .unlockt-buy{margin-top:13px}
+#app .unlockt-buy button{background:#20c46b;color:#fff;min-height:48px;border-radius:12px;font-size:14px}
+#app .fansly-levels button{flex:0 0 auto;border-radius:9px;padding:10px 12px;font-size:11px}
+#app .fansly-levels .active{font-weight:700;box-shadow:0 4px 12px #8b5cf633}
+#app .fansly-post>img{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:10px}
+#app .fanvue-tier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:13px;margin:9px 0;background:#1b1b1d;border:1px solid #333}
+#app .fanvue-tier>div{min-width:0}
+#app .fanvue-tier>strong{white-space:nowrap;font-size:17px}
+#app .fanvue-tier>button{grid-column:1/-1;width:100%;border-radius:8px;min-height:39px}
+#app .fanvue-tier.featured{border-color:#d49a61;background:linear-gradient(135deg,#24201d,#191919)}
+#app .manyvids-feature>img{display:block;width:100%;height:clamp(185px,65vw,255px);object-fit:cover}
+#app .manyvids-feature>span{display:inline-block;margin:10px 0 4px}
+#app .manyvids-list article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:11px;align-items:center;padding:10px;background:#292929;border-bottom:1px solid #383838}
+#app .manyvids-list article>img{width:104px;height:116px;object-fit:cover;border-radius:6px}
+#app .manyvids-list article>div{min-width:0}
+#app .manyvids-list article b,#app .manyvids-list article small{display:block;overflow-wrap:anywhere}
+#app .manyvids-list article button{margin-top:7px}
+@media(max-width:380px){
+ #app .unlockt-actions .pill{padding:6px 8px}
+ #app .unlockt-content-note{font-size:13px}
+ #app .manyvids-list article{grid-template-columns:86px minmax(0,1fr);gap:8px;padding:8px}
+ #app .manyvids-list article>img{width:86px;height:102px}
+}
+
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
@@ -1267,7 +1306,7 @@ ${xoxoCreated} <div class="xoxo-composer"><input id="xoxoDraft" placeholder="发
 case 1:return `
 <div class="unlockt-product">
  <div class="unlockt-hero">${img(1,!isUnlocked(0))}<span>7 个文件</span><div class="unlockt-stamp">私密内容</div></div>
- <div class="unlockt-product-body"><div class="line"><div class="creator-mini">${img(0,false,'avatar')}<div><b>林夏</b><small>创作者</small></div></div><button class="pill" onclick="purchaseOffer('支持创作者',6.9)">打赏</button></div><h2>只为你准备的一份小惊喜 ✨</h2><p>一组照片和一段特别的回忆，解锁后即可查看完整内容。</p><div class="line unlockt-buy"><strong>¥18</strong><button onclick="openProductDetail(0)">立即解锁</button></div><small class="unlockt-safe">一次性购买 · 解锁后查看完整内容</small></div>
+ <div class="unlockt-product-body"><div class="unlockt-creator-row"><div class="creator-mini">${img(0,false,'avatar')}<div><b>林夏</b><small>创作者 · 刚刚更新</small></div></div><div class="unlockt-actions"><button class="pill" onclick="purchaseOffer('支持创作者',6.9)">Tips</button><button class="pill" onclick="toastMsg('已打开联系入口（演示）')">Text me</button></div></div><div class="unlockt-content-note">✨ 一组照片和一段特别的回忆，留给你慢慢看。</div><div class="unlockt-voice-note"><span>♫</span><div><b>创作者语音留言</b><small>00:18 · 解锁前试听介绍</small></div><span class="unlockt-play">▶</span></div><div class="unlockt-date">发布于今天 · 11:20</div><div class="line unlockt-buy"><strong>¥18</strong><button onclick="openProductDetail(0)">解锁内容</button></div><small class="unlockt-safe">一次性购买 · 解锁后立即查看</small><small class="unlockt-fee-note">支付前确认订单金额，无自动续费</small></div>
  <div class="unlockt-maker"><h3>制作单条分享链接</h3><input id="unlocktTitle" placeholder="内容标题" value="一份私密照片合集"><input id="unlocktPrice" type="number" value="18" min="5"><div class="line"><select id="unlocktCount"><option>最多 10 个文件</option><option>3 个文件</option><option>5 个文件</option></select><select id="unlocktBlur"><option>强模糊预览</option><option>中度模糊预览</option><option>轻度模糊预览</option></select></div><select id="unlocktExpiry"><option>长期有效</option><option>24 小时后失效</option><option>7 天后失效</option></select><select id="unlocktFreePreview"><option>不设置免费预览</option><option>第一张照片免费预览</option></select><textarea id="unlocktDesc" placeholder="内容说明，最多 140 字"></textarea><input type="file" accept="image/*,video/*" multiple onchange="selectCreatorMedia(this)"><button class="btn" onclick="publishUnlockt()">生成分享链接</button></div>
 </div>`;
 case 2:return `
