@@ -197,6 +197,47 @@ body[data-platform="1"] #app input[type=file]{margin-top:5px}body[data-platform=
 .beacons-page{background:#f7f6ff;padding:13px;border-radius:20px;color:#2f2a42}.beacons-hero{position:relative;height:230px;border-radius:18px;overflow:hidden}.beacons-hero>img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}.beacons-identity{position:absolute;bottom:12px;left:14px;color:white}.beacons-identity img{width:55px;height:55px;border-radius:50%;border:2px solid white}.beacons-identity h1{margin:6px 0}.beacons-identity p{font-size:11px}.beacons-link-stack{display:grid;gap:9px;margin:14px 0}.beacons-link-stack button{display:grid;grid-template-columns:38px 1fr 20px;align-items:center;text-align:left;gap:8px;padding:14px;background:#fff;border:1px solid #e9e5f5;border-radius:13px;color:#39304f}.beacons-link-stack button>span{grid-row:span 2;background:#f1edff;padding:10px;border-radius:9px}.beacons-link-stack small{grid-column:2;color:#8b829e}.beacons-link-stack i{grid-column:3;grid-row:1/3}.beacons-block{background:#fff;border-radius:14px;padding:14px;margin:12px 0;scroll-margin-top:100px}.beacons-block input,.beacons-block select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:5px 0}.beacons-product{display:flex;gap:9px;align-items:center}.beacons-product img{width:76px;height:82px;object-fit:cover}.beacons-product>div{flex:1}.beacons-product small{display:block;color:#888;font-size:10px}.beacons-product button,.beacons-block button{border:0;background:#6855b5;color:#fff;padding:9px;border-radius:9px}
 @media(max-width:380px){.unlockt-hero{height:285px}.manyvids-list img{width:86px}.fansly-levels button{font-size:10px;padding:8px}.beacons-link-stack button{padding:11px}}
 
+/* 竞品展示精修：LoyalFans 商店层次、Passes票券、Ko-fi支持区、Beacons链接栈 */
+.loyalfans-page{background:#f7f9fa;padding:12px}
+.loyalfans-profile{background:#fff;padding:12px;border-radius:14px}
+.loyalfans-store-nav{position:sticky;top:0;background:#fff;z-index:2}
+.loyalfans-store-nav button.on{background:#173f56;color:#fff}
+.loyalfans-page section{background:#fff;margin:10px -2px;padding:13px;border-radius:14px}
+.loyalfans-video-grid article{overflow:hidden;background:#fbfcfd}
+.loyalfans-video-grid img{height:158px;border-radius:9px;object-fit:cover}
+.loyalfans-video-grid article>b{display:block;margin:8px 0 3px}
+.loyalfans-audio{background:#f1f5f7;border:1px solid #e4ebef}
+.loyalfans-audio>span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#173f56;color:#fff;font-size:20px}
+.loyalfans-message{display:block;background:#f4f6f7;border:1px solid #e8edef;line-height:1.8}
+.loyalfans-message .line{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.passes-welcome{background:linear-gradient(135deg,#47328c,#8865d2)}
+.passes-welcome>img{height:150px;display:block;margin-top:12px}
+.passes-membership,.passes-events,.passes-shop{box-shadow:0 4px 16px #44316b0b}
+.passes-tier{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.passes-tier button{grid-column:1/-1}
+.passes-events article{min-width:0}
+.passes-events article>div:nth-child(2){min-width:0}
+.passes-events article button{white-space:nowrap}
+.kofi-tip-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:15px 0}
+.kofi-tip-amounts button{font-weight:700;font-size:15px}
+.kofi-card .btn{background:#ff5e5b!important;color:#fff!important;border:0!important;border-radius:10px;padding:12px 18px}
+.kofi-shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kofi-shop-grid .tile{min-width:0;overflow:hidden;border:1px solid #f0e6dc;border-radius:12px;background:#fff}
+.kofi-shop-grid .tile img{width:100%;height:125px;object-fit:cover}
+.kofi-shop-grid .tile .pad{padding:9px}
+.kofi-shop-grid .tile .line{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.beacons-link-stack{display:grid;gap:9px;margin:14px 0}
+.beacons-link-stack button{width:100%;min-width:0;grid-template-columns:38px minmax(0,1fr) 20px}
+.beacons-link-stack button b,.beacons-link-stack button small{min-width:0;overflow-wrap:anywhere}
+.beacons-identity h2{margin:6px 0;font-size:22px}
+.beacons-block{box-shadow:0 4px 16px #33245c0a}
+@media(max-width:380px){
+ .loyalfans-video-grid img{height:125px}
+ .passes-events article{gap:7px}
+ .passes-events article button{font-size:10px;padding:7px 6px}
+ .kofi-shop-grid .tile img{height:105px}
+}
+
 /* 发布控件归属各平台自身的创作流程 */
 #app .xoxo-creator input[type=file],#app .fansly-publisher input[type=file],#app .fanvue-publisher input[type=file],#app .manyvids-publisher input[type=file],#app .loyalfans-publisher input[type=file],#app .passes-publisher input[type=file],#app .unlockable-publisher input[type=file],#app .kofi-publisher input[type=file],#app .beacons-editor input[type=file]{width:100%;font-size:11px;padding:9px;border:1px dashed #cfcfcf;border-radius:9px;margin:8px 0}
 
@@ -1369,7 +1410,7 @@ case 7:return `
 </div>`;
 case 8:return `
 <div class="kofi-page">
- <div class="kofi-card"><div class="kofi-brand">林夏的创作小站</div>${img(9,false,'avatar')}<h2>给我的创作一点支持</h2><p>每一份支持，都会变成下一次拍摄和更新的动力。</p><div class="kofi-support"><b>请我喝杯咖啡</b><div class="kofi-amounts"><button onclick="purchaseOffer('创作支持 · 小杯',9.9)">¥9.9</button><button onclick="purchaseOffer('创作支持 · 中杯',18)">¥18</button><button onclick="purchaseOffer('创作支持 · 大杯',36)">¥36</button></div><button class="btn" onclick="purchaseOffer('支持林夏的创作',18)">支持创作</button></div></div>
+ <div class="kofi-card"><div class="kofi-brand">林夏的创作小站</div>${img(9,false,'avatar')}<h2>给我的创作一点支持</h2><p>每一份支持，都会变成下一次拍摄和更新的动力。</p><div class="kofi-support"><b>请我喝杯咖啡</b><div class="kofi-tip-amounts"><button onclick="purchaseOffer('创作支持 · 小杯',9.9)">¥9.9</button><button onclick="purchaseOffer('创作支持 · 中杯',18)">¥18</button><button onclick="purchaseOffer('创作支持 · 大杯',36)">¥36</button></div><button class="btn" onclick="purchaseOffer('支持林夏的创作',18)">支持创作</button></div></div>
  <section class="kofi-shop"><h3>数字小店</h3><div class="kofi-shop-grid"><article class="tile">${img(10,true)}<div class="pad"><b>日常照片合集</b><small>数字下载 · 12 张</small><div class="line"><strong>¥18</strong><button class="btn" onclick="openProductDetail(0)">购买</button></div></div></article><article class="tile">${img(11,true)}<div class="pad"><b>语音明信片</b><small>MP3 · 3 段</small><div class="line"><strong>¥9.9</strong><button class="btn" onclick="openProductDetail(1)">购买</button></div></div></article></div></section>
  <section class="kofi-membership"><h3>支持者会员</h3><div class="line"><div><b>亲密好友</b><small>每月专属动态与幕后更新</small></div><strong>¥28/月</strong><button class="btn" onclick="purchaseOffer('亲密好友会员',28)">加入</button></div></section>
  <section class="kofi-commission"><h3>委托创作</h3><p>定制文字、语音祝福或专属内容。</p><button class="btn" onclick="purchaseOffer('定制创作委托',88)">提交委托 · ¥88</button></section>
@@ -1378,7 +1419,7 @@ case 8:return `
 case 9:return `
 <div class="beacons-page">
  <div class="beacons-hero">${img(12,false)}<div class="beacons-identity">${img(9,false,'avatar')}<h2>林夏</h2><p>日常分享 · 专属内容 · 预约体验</p></div></div>
- <div class="beacons-links">
+ <div class="beacons-link-stack">
   <button onclick="goSection('bc-shop')"><span>▧</span><b>精选数字商品</b><small>照片、语音与下载内容</small><i>↗</i></button>
   <button onclick="goSection('bc-book')"><span>◷</span><b>预约专属体验</b><small>选择时间，提交预约</small><i>↗</i></button>
   <button onclick="goSection('bc-members')"><span>♡</span><b>加入会员</b><small>每月获得专属更新</small><i>↗</i></button>
