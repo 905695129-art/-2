@@ -959,6 +959,65 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 .catalog-p0 .catalog-foot{font-size:9px;line-height:1.5;color:#a09aa1;padding:12px 3px 2px}
 @media(max-width:360px){.catalog-p0 .catalog-card{grid-template-columns:84px minmax(0,1fr);gap:9px}.catalog-p0 .catalog-image-wrap,.catalog-p0 .catalog-photo,.catalog-p0 .catalog-text,.catalog-p0 .catalog-audio,.catalog-p0 .catalog-file{height:88px;min-height:88px}.catalog-p0 .spotlight-art,.catalog-p0 .spotlight-art .catalog-text{height:98px;min-height:98px}}
 
+
+/* 展示面第二轮：十个平台内容卡片层级与媒体画面精修（纯视觉） */
+.phone> .xoxo-app{padding:16px 13px 18px;border:1px solid #eee5e9;background:linear-gradient(180deg,#fbf8fa 0%,#f5f0f3 100%);box-shadow:0 12px 34px #4c29340d}
+.xoxo-chat-top{padding:5px 2px 14px}
+.xoxo-chat-top>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#86727d}
+.xoxo-person img{width:44px;height:44px;border:2px solid white;box-shadow:0 2px 10px #00000012}
+.xoxo-person b{font-size:13px;letter-spacing:-.02em}
+.xoxo-person small{margin-top:3px}
+.xoxo-chat-date{margin:20px 0 15px;font-size:10px;letter-spacing:.04em}
+.xoxo-msg{max-width:82%;padding:12px 14px;line-height:1.65;box-shadow:0 2px 8px #35202a08}
+.xoxo-msg.received{border:1px solid #f0e8ec}
+.xoxo-paid-message{margin:13px 0 14px 22px;padding:9px;border:1px solid #f0e7eb;border-radius:18px;box-shadow:0 6px 18px #38202a0a}
+.xoxo-lock-cover{height:176px;border-radius:13px;background:#f1e9ed}
+.xoxo-lock-cover img{transform:scale(1.08)}
+.xoxo-paid-meta{align-items:center;padding:11px 3px 8px;color:#786873;font-size:11px}
+.xoxo-paid-meta b{font-size:16px;color:#30232b;letter-spacing:-.04em}
+.xoxo-created-title{font-size:12px;color:#62515a;padding:0 3px 8px}
+.xoxo-paid-message>button{min-height:40px;font-weight:750;letter-spacing:.01em;box-shadow:0 4px 12px #bd5a821f}
+.xoxo-paid-message>button.pill{background:#f6eff2;color:#8b6174;box-shadow:none}
+.xoxo-composer{padding:8px;background:#fff;border:1px solid #eee5e9;border-radius:24px;box-shadow:0 4px 14px #00000008}
+.xoxo-composer input{border:0;background:transparent;outline:0}
+.xoxo-composer button{width:auto;min-width:72px;font-weight:700}
+.xoxo-creator{border:1px solid #eee7eb;box-shadow:0 6px 20px #39232c08}
+.unlockt-product{padding:9px;background:#f1f2f1}
+.unlockt-hero{height:350px;border-radius:20px}
+.unlockt-hero>img{transform:scale(1.025)}
+.unlockt-product-body{padding:18px;border:1px solid #eceeec;box-shadow:0 5px 18px #00000008}
+.unlockt-product-body .creator-mini img{width:42px;height:42px}
+.unlockt-buy strong{font-size:28px;letter-spacing:-.06em}
+.unlockt-buy button{min-width:148px;box-shadow:0 5px 14px #20c46b30}
+.fansly-page .fansly-post{border:1px solid #37313e;box-shadow:0 6px 18px #00000018}
+.fansly-page .fansly-post>img.photo{height:230px}
+.fansly-profile{gap:12px}
+.fansly-profile>div{flex:1;min-width:0}
+.fanvue-page .fanvue-banner{height:178px;overflow:hidden;border-radius:7px}
+.fanvue-tier{border-radius:8px}
+.fanvue-wall-grid img{height:118px;border-radius:5px}
+.manyvids-page .manyvids-feature{border-radius:7px;overflow:hidden}
+.manyvids-feature>img{height:245px}
+.manyvids-list article{align-items:center}
+.manyvids-list img{height:116px;border-radius:5px}
+.loyalfans-video-grid article{box-shadow:0 4px 14px #19364a0a}
+.loyalfans-video-grid img{height:158px;border-radius:8px}
+.loyalfans-audio,.loyalfans-message{border:1px solid #e3edf2}
+.passes-welcome>img{height:190px;object-fit:cover;border-radius:15px}
+.passes-tier,.passes-events article{border-radius:12px;box-shadow:0 5px 16px #40316a0a}
+.unlockable-page .unlockable-item,.kofi-page .kofi-product,.beacons-page .beacons-block{overflow:hidden}
+.beacons-links>button{min-height:66px;border-radius:13px;box-shadow:0 4px 14px #392a4c09}
+.catalog-showcase{margin-top:22px}
+.catalog-head{align-items:flex-start}
+.catalog-card{overflow:hidden}
+.catalog-card .catalog-info{padding:11px 12px 13px}
+.catalog-card .catalog-buy{margin-top:10px}
+@media(max-width:380px){
+ .xoxo-lock-cover{height:150px}
+ .unlockt-hero{height:300px}
+ .fansly-page,.fanvue-page,.manyvids-page{padding:10px}
+ .loyalfans-video-grid img{height:132px}
+}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];const creatorNames=['晚晚','小满','阿梨','知夏','一一','南乔','柚子','可可','星野','米粒'];
