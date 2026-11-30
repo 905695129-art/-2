@@ -23,7 +23,7 @@ case 9:a=`<div class="profile">${pic(1,false,'avatar')}<div class="name">林夏<
 }document.getElementById('app').innerHTML=a}
 function copyItemLink(i){const link=location.href.split('#')[0]+'?creator=linxia&item='+i;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(()=>toastMsg('商品链接已复制')).catch(()=>toastMsg(link))}else{toastMsg(link)}}
 function copy创作者链接(){const link=location.href.split('#')[0]+'?creator=linxia';if(navigator.clipboard?.writeText){navigator.clipboard.writeText(link).then(()=>toastMsg('主页链接已复制')).catch(()=>toastMsg(link))}else{toastMsg(link)}}
-function joinDropUpdates(){const v=document.getElementById('dropEmail')?.value.trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v||'')){toastMsg('请输入有效邮箱');return}toastMsg('已订阅新品通知（演示）')}
+function joinDropUpdates(){const v=document.getElementById('dropEmail')?.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'')){toastMsg('请输入有效邮箱');return}toastMsg('已订阅新品通知（演示）')}
 function publishManyVids(){const title=document.getElementById('mvTitle')?.value.trim();const price=Number(document.getElementById('mvPrice')?.value);if(!title||!price||price<1){toastMsg('请填写商品标题和有效价格');return}toastMsg('商品草稿已保存（模拟）')}
 function publishUnlockable(){const title=document.getElementById('dropTitle')?.value.trim();const price=Number(document.getElementById('dropPrice')?.value);if(!title||!price||price<1){toastMsg('请填写内容名称和有效价格');return}toastMsg('独立商品链接已创建（模拟）')}
 function publishFansly(){const text=document.getElementById('fanslyText')?.value.trim();const price=Number(document.getElementById('fanslyPrice')?.value);if(!text||!price||price<1){toastMsg('请填写动态内容和有效价格');return}toastMsg('动态已发布（模拟）')}
