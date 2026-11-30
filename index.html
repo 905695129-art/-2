@@ -635,11 +635,42 @@ function showDeliveryView(id,method){
  document.body.appendChild(screen);
 }
 
+function creatorManagerLabels(){
+ const labels=[['全部消息','消息草稿','发送记录','解锁记录'],['全部链接','媒体组合','预览与定价','链接有效期'],['全部动态','访问权限','单条 PPV','会员内容'],['全部内容','会员等级','单条 PPV','会员内容库'],['全部商品','视频作品','照片套装','定制请求'],['全部影音','视频商店','音频商店','付费消息'],['全部权益','会员通行证','活动票券','预约与席位'],['全部文件','数字合集','下载交付','限时链接'],['全部项目','数字商品','创作支持','委托请求'],['全部入口','商品模块','预约服务','会员项目']];
+ return labels[active]||labels[0];
+}
+function creatorItemMatchesSection(p,section){
+ if(section===0)return true;
+ const kind=String(p.kind||'').toLowerCase();
+ const title=String(p.title||'').toLowerCase();
+ const detail=JSON.stringify(p.details||{}).toLowerCase();
+ const hay=kind+' '+title+' '+detail;
+ const rules=[
+  [[],[],[],[]],
+  [[],['链接','媒体','照片','视频'],['预览','价格','blur','freepreview'],['期限','有效','expiry']],
+  [[],['公开','权限','follow','subscribe'],['ppv','付费'],['会员','subscriber','member']],
+  [[],['会员','subscription','订阅'],['ppv','单独付费'],['内容','library']],
+  [[],['视频','video'],['照片','photo'],['定制','request']],
+  [[],['视频','video'],['音频','audio','语音'],['消息','文字','text']],
+  [[],['会员','membership'],['活动','票','event'],['预约','席位','service']],
+  [[],['合集','collection','zip'],['文件','pdf','mp3','下载'],['限时','expiry','浏览']],
+  [[],['数字','商品','download'],['支持','tip','目标'],['委托','commission','request']],
+  [[],['商品','store','download'],['预约','booking','service'],['会员','membership','course']]
+ ];
+ const words=(rules[active]||rules[0])[section]||[];
+ return words.some(w=>hay.includes(w));
+}
 function renderCreatorManager(){
  const list=createdContent[active]||[];
  const el=document.getElementById('deliveryScreen');if(!el)return;
- const rows=list.map(p=>'<div class="delivery-file" style="align-items:flex-start"><div class="file-icon">▣</div><div style="flex:1;min-width:0"><b style="font-size:13px">'+esc(p.title)+'</b><small style="display:block;color:#8b929a;margin-top:4px">¥'+esc(p.price)+' · '+esc(p.kind)+' · '+(isUnlocked(p.id)?'已购买':'在售')+'</small><small style="display:block;color:#8b929a">'+(p.media?.length||0)+' 个附件</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px"><button class="pill" onclick="editCreatorItem('+active+','+p.id+')">编辑</button><button class="pill" onclick="previewCreatorItem('+active+','+p.id+')">预览</button><button class="pill" onclick="share商品('+active+','+p.id+','+JSON.stringify(p.title)+','+JSON.stringify(p.price)+','+JSON.stringify(p.kind)+')">分享</button><button class="pill" style="color:#b33" onclick="deleteCreatorItem('+active+','+p.id+')">删除</button></div></div></div>').join('');
- el.querySelector('.creator-items-list').innerHTML=rows||'<p class="delivery-sub" style="margin-top:12px">还没有创建内容。先在工作台创建一条商品，再回来管理。</p>';
+ const labels=creatorManagerLabels();const section=window.creatorManagerSection||0;
+ const filtered=list.filter(p=>creatorItemMatchesSection(p,section));
+ const tabs=labels.map((x,i)=>'<button class="pill" style="white-space:nowrap;'+(section===i?'background:#17211c;color:#fff;border-color:#17211c':'')+'" onclick="window.creatorManagerSection='+i+';renderCreatorManager()">'+x+'</button>').join('');
+ const rows=filtered.map(p=>'<div class="delivery-file" style="align-items:flex-start"><div class="file-icon">▣</div><div style="flex:1;min-width:0"><b style="font-size:13px">'+esc(p.title)+'</b><small style="display:block;color:#8b9298;margin-top:4px">¥'+esc(p.price)+' · '+esc(p.kind)+' · '+(isUnlocked(p.id)?'已购买':'在售')+'</small><small style="display:block;color:#8b9298">'+(p.media?.length||0)+' 个附件'+(p.details?.expiry?' · '+esc(p.details.expiry):'')+'</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px"><button class="pill" onclick="editCreatorItem('+active+','+p.id+')">编辑</button><button class="pill" onclick="previewCreatorItem('+active+','+p.id+')">预览</button><button class="pill" onclick="share商品('+active+','+p.id+','+JSON.stringify(p.title)+','+JSON.stringify(p.price)+','+JSON.stringify(p.kind)+')">分享</button><button class="pill" style="color:#b33" onclick="deleteCreatorItem('+active+','+p.id+')">删除</button></div></div></div>').join('');
+ const unlocked=list.filter(p=>isUnlocked(p.id)).length;
+ el.querySelector('.creator-manager-tabs').innerHTML=tabs;
+ el.querySelector('.creator-manager-summary').innerHTML='<b>'+labels[section]+'</b><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#78818a"><span>全部 '+list.length+'</span><span>当前 '+filtered.length+'</span><span>已解锁 '+unlocked+'</span><span>待购买 '+(list.length-unlocked)+'</span></div>';
+ el.querySelector('.creator-items-list').innerHTML=rows||(list.length?'<p class="delivery-sub" style="margin-top:12px">这个栏目暂时没有对应内容。</p>':'<p class="delivery-sub" style="margin-top:12px">还没有创建内容。先在工作台创建一条商品，再回来管理。</p>');
 }
 function editCreatorItem(platform,id){
  const p=(createdContent[platform]||[]).find(x=>x.id===id);if(!p)return;
@@ -662,10 +693,10 @@ function previewCreatorItem(platform,id){
  closeDeliveryView();active=platform;render();openProductDetail(id,p.kind);
 }
 function openCreatorManager(){
- const labels=[['私密会话','付费消息草稿','发送记录','解锁记录'],['分享链接','媒体组合','预览与定价','链接有效期'],['动态时间线','访问权限','粉丝分组','PPV数据'],['会员等级','订阅周期','单条PPV','会员内容库'],['视频商品','照片合集','定制请求','商品分类'],['视频商店','音频商店','付费消息','媒体库'],['会员通行证','活动票券','席位管理','购买凭证'],['数字文件','内容合集','下载交付','限时链接'],['数字商品','创作目标','委托请求','支持记录'],['主页模块','商品入口','预约服务','会员项目']];
- const descriptions=['消息会话与付费文字/语音/媒体附件。','每条链接独立设置媒体、模糊预览、价格和期限。','公开动态、锁定文字、PPV媒体与粉丝访问权限。','周期会员权益与单条付费内容分别管理。','作品分类、视频商品、照片套装与定制服务。','视频、音频、照片商店和付费消息分栏。','会员期限、活动时间、席位数量和预约权益。','文件类型、合集、下载交付和链接限制。','数字商品、创作目标、留言支持和委托。','主页模块、数字商品、课程、预约与会员入口。'];
+ window.creatorManagerSection=0;
+ const descriptions=['付费消息与聊天内容分别管理，草稿、发送与解锁记录分开查看。','每条链接独立设置媒体、模糊预览、价格和期限。','公开动态、锁定文字、PPV媒体与粉丝访问权限。','周期会员权益与单条付费内容分别管理。','作品分类、视频商品、照片套装与定制服务。','视频、音频、照片商店和付费消息分栏。','会员期限、活动时间、席位数量和预约权益。','文件类型、合集、下载交付和链接限制。','数字商品、创作目标、留言支持和委托。','主页模块、数字商品、课程、预约与会员入口。'];
  const el=document.createElement('div');el.id='deliveryScreen';el.className='delivery-screen';
- el.innerHTML='<header class="delivery-head"><button class="pill" onclick="closeDeliveryView()">← 返回</button><b>'+names[active]+' · 创作者管理</b><span style="font-size:12px;color:#888">本机演示</span></header><main class="delivery-main"><div class="delivery-success">CREATOR STUDIO · 管理中心</div><h1 class="delivery-title">内容与订单</h1><p class="delivery-sub">'+descriptions[active]+'</p><div class="delivery-panel"><b>平台专属栏目</b>'+labels[active].map((x,i)=>'<div class="delivery-manager"><h3>'+x+'</h3><p>'+(['管理内容与状态','编辑展示信息','设置访问规则与价格','查看本机记录'][i])+'</p></div>').join('')+'</div><div class="delivery-panel"><b>已创建内容 · '+(createdContent[active]||[]).length+' 项</b><div class="creator-items-list"></div></div><div id="creatorEditForm"></div><button class="delivery-action" onclick="closeDeliveryView()">返回工作台</button></main>';
+ el.innerHTML='<header class="delivery-head"><button class="pill" onclick="closeDeliveryView()">← 返回</button><b>'+names[active]+' · 创作者管理</b><span style="font-size:12px;color:#888">本机演示</span></header><main class="delivery-main"><div class="delivery-success">CREATOR STUDIO · 管理中心</div><h1 class="delivery-title">内容与订单</h1><p class="delivery-sub">'+descriptions[active]+'</p><div class="delivery-panel"><div class="creator-manager-tabs" style="display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px"></div><div class="creator-manager-summary" style="padding:10px 0 2px"></div></div><div class="delivery-panel"><b>内容列表</b><div class="creator-items-list"></div></div><div id="creatorEditForm"></div><button class="delivery-action" onclick="closeDeliveryView()">返回工作台</button></main>';
  document.body.appendChild(el);renderCreatorManager();
 }
 
