@@ -910,6 +910,14 @@ body[data-platform="9"] .catalog-p9 .catalog-image-wrap{min-height:128px}
 .detail-mixed-side{display:grid;grid-template-rows:1fr 1fr;gap:7px}
 .detail-mixed-count{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:999px;background:#fffE;color:#303638;font-size:11px;font-weight:650;backdrop-filter:blur(8px)}
 @media(max-width:380px){.detail-mixed-preview{height:190px}.detail-media-preview img{height:210px}.detail-file-preview{padding:18px!important;gap:13px}}
+
+/* XOXO：动态付费消息按真实媒体类型呈现 */
+.xoxo-video-lock{height:100%;min-height:180px;position:relative;overflow:hidden;background:#171717;display:grid;place-items:center}
+.xoxo-video-lock video{width:100%;height:100%;min-height:180px;object-fit:cover;opacity:.68}
+.xoxo-video-lock span{position:absolute;color:#fff;background:#171717aa;border:1px solid #ffffff55;border-radius:30px;padding:8px 13px;font-size:12px}
+.xoxo-text-lock{min-height:150px;padding:28px 18px;display:flex;flex-direction:column;justify-content:center;gap:9px;background:linear-gradient(135deg,#f5e8ee,#ead8e2);color:#71445a}
+.xoxo-text-lock b{font-size:17px}.xoxo-text-lock small{font-size:11px;opacity:.72}
+.xoxo-created-title{font-size:13px;color:#5d6269;padding:0 3px 9px;line-height:1.5}
 </style></head><body><header class="top"><div class="brand">心动工作室 · 十大平台研究展厅</div><div class="sub">十种内容售卖模式 · 手机交互预览</div><nav class="tabs" id="tabs"></nav></header><main class="wrap"><div id="app" class="phone"></div></main><div class="modal" id="modal"><div class="sheet"><div class="muted">安全预览 · 支付流程演示</div><h2 id="mtitle">解锁内容</h2><div class="line"><span>本次价格</span><b id="mprice">¥18</b></div><div class="muted" style="margin:14px 0 8px">选择支付方式</div><button class="btn" onclick="confirm解锁('微信支付')">微信支付 · 模拟</button><button class="btn" style="background:#e8f7ed;color:#126b39" onclick="confirm解锁('支付宝')">支付宝 · 模拟</button><div class="muted" style="text-align:center;margin-top:12px">当前为交互演示，不会真实扣款</div><button style="background:#f1f1ef;color:#555" class="btn" onclick="closeModal()">取消</button></div></div><div id="detailView" class="detail-view" aria-hidden="true"><div class="detail-toolbar"><button onclick="closeProductDetail()">‹ 返回</button><span id="detailBrand">内容详情</span><button onclick="toastMsg('已复制分享入口（演示）')">分享</button></div><div id="detailContent"></div></div><div id="toast" class="toast"></div>
 <script>
 const names=['私聊付费消息','单条分享链接','粉丝动态订阅','会员内容订阅','视频照片市场','影音与消息商店','会员与活动通行证','数字文件交付','创作者支持小店','个人链接主页'];
@@ -946,7 +954,17 @@ function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoV
 function setCatalogFilter(group,value){document.querySelectorAll('[data-group="'+group+'"]').forEach(el=>el.style.display=value==='全部'||el.dataset.kind===value?'':'none')}
 function renderPlatformExperience(){
 const img=(i,blur=false,cls='photo')=>pic(i,blur,cls);
-const xoxoCreated=(createdContent[0]||[]).map(p=>'<div class="xoxo-paid-message"><div class="xoxo-lock-cover">'+((creatorMediaPreview[p.id]||[]).some(m=>m.type.startsWith('image/'))?'<img class="blur" src="'+esc((creatorMediaPreview[p.id]||[]).find(m=>m.type.startsWith('image/')).url)+'">':'<div class="audio-lock">♫<small>'+esc(p.kind)+'</small></div>')+'</div><div class="xoxo-paid-meta"><span>'+esc(p.kind)+' · '+((p.media||[]).length||1)+' 项内容</span><b>¥'+esc(p.price)+'</b></div><div style="font-size:13px;color:#5d6269;padding:0 3px 9px">'+esc(p.title)+'</div><button onclick="openProductDetail('+p.id+',\'付费消息\')">'+(isUnlocked(p.id)?'查看已解锁消息':'解锁这条消息')+'</button><button class="pill" style="margin-top:7px" onclick="shareCreated('+p.id+')">分享消息链接</button></div>').join('');
+const xoxoCreated=(createdContent[0]||[]).map(p=>{
+ const media=creatorMediaPreview[p.id]||[];
+ const first=media[0];
+ const count=(p.media||[]).length||media.length||1;
+ let cover='<div class="audio-lock">♫<small>'+esc(p.kind||'语音内容')+'</small></div>';
+ if(first&&first.type.startsWith('image/'))cover='<img class="blur" src="'+esc(first.url||'')+'" alt="锁定照片预览">';
+ else if(first&&first.type.startsWith('video/'))cover='<div class="xoxo-video-lock"><video class="blur" src="'+esc(first.url||'')+'" muted playsinline preload="metadata"></video><span>▶ 视频内容</span></div>';
+ else if(first&&first.type.startsWith('audio/'))cover='<div class="audio-lock">♫<small>语音留言 · '+count+' 项</small></div>';
+ else if(p.kind&&String(p.kind).includes('文字'))cover='<div class="xoxo-text-lock"><b>私密文字消息</b><small>解锁后阅读完整内容</small></div>';
+ return '<div class="xoxo-paid-message"><div class="xoxo-lock-cover">'+cover+'</div><div class="xoxo-paid-meta"><span>'+esc(p.kind||'专属内容')+' · '+count+' 项内容</span><b>¥'+esc(p.price)+'</b></div><div class="xoxo-created-title">'+esc(p.title)+'</div><button onclick="openProductDetail('+p.id+',\'付费消息\')">'+(isUnlocked(p.id)?'查看已解锁消息':'解锁这条消息')+'</button><button class="pill" style="margin-top:7px" onclick="shareCreated('+p.id+')">分享消息链接</button></div>';
+}).join('');
 const created=(createdContent[active]||[]).map(p=>'<article class="created-item"><b>'+esc(p.title)+'</b><span>¥'+esc(p.price)+'</span><small>'+esc(p.kind)+'</small><button class="btn" onclick="openProductDetail('+p.id+')">预览商品</button><button class="pill" onclick="shareCreated('+p.id+')">复制分享链接</button></article>').join('');
 const creatorUpload='<div class="section">本机内容素材</div><div class="creator-upload"><input type="file" accept="'+(active===1?'image/*,video/*':'image/*,video/*,audio/*')+'" multiple onchange="selectCreatorMedia(this)"><small id="creatorMediaStatus">'+(pendingCreatorFiles.length?'已选择 '+pendingCreatorFiles.length+' 个文件':'选择要加入商品的照片、视频或语音')+'</small></div>';
 const own=created?'<section class="creator-library"><div style="display:flex;align-items:center;justify-content:space-between"><h3>已创建的内容</h3><button class="pill" onclick="openCreatorManager()">管理中心 ↗</button></div>'+created+'</section>':'<section class="creator-library"><button class="pill" onclick="openCreatorManager()">打开 '+names[active]+' 创作者管理中心 ↗</button></section>';
