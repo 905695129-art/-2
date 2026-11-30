@@ -1870,17 +1870,28 @@ case 5:return `
  </div>
 </div>`;
 case 6:return `
-<div style="max-width:560px;margin:0 auto;background:#fff;color:#181818;padding-bottom:24px">
- <div style="background:#151515;color:#fff;padding:15px 16px;display:flex;justify-content:space-between"><b style="font-size:22px">passes</b><span style="font-size:12px;color:#ccc">Creator profile</span></div>
- <div style="height:176px;overflow:hidden">${img(6,false)}</div>
+<div style="max-width:560px;margin:0 auto;background:#fff;color:#181818;padding-bottom:26px">
+ <div style="background:#151515;color:#fff;padding:15px 16px;display:flex;justify-content:space-between"><b style="font-size:22px">passes</b><span style="font-size:12px;color:#ccc">创作者主页</span></div>
+ <div style="height:168px;overflow:hidden"><img src="https://cdnpasses.com/profile/media/d4ae26e0-a51f-4199-aa1f-2948a9f7b1c8/profile-banner-small.jpeg?v=1783976797677" style="width:100%;height:100%;object-fit:cover"></div>
  <div style="padding:0 16px">
-  <div style="display:flex;gap:12px;align-items:center;margin-top:-28px;position:relative"><div style="width:76px;height:76px;border-radius:50%;border:4px solid #fff;overflow:hidden">${img(6,false,'avatar')}</div><div style="padding-top:24px;flex:1"><b style="font-size:20px">Creator</b><div style="font-size:12px;color:#888">@creator</div></div><button class="btn" style="margin-top:22px" onclick="toastMsg('Follow preview')">Follow</button></div>
-  <p style="font-size:13px;color:#555;line-height:1.5;margin:14px 0">Creator bio and social links</p>
-  <div style="display:flex;gap:20px;overflow:auto;white-space:nowrap;border-bottom:1px solid #eee;padding:12px 0;font-size:13px"><b>Posts</b><span>Memberships</span><span>Shop</span><span>Livestreams</span><span>About</span></div>
-  <div style="margin:16px 0 10px;font-size:18px;font-weight:700">Memberships</div><article style="border:1px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:10px"><b>Membership tier</b><div style="font-size:12px;color:#888;margin:6px 0">Recurring access to member content and perks</div><button class="btn" onclick="toastMsg('Membership options preview')">View membership</button></article>
-  <div style="margin:18px 0 10px;font-size:18px;font-weight:700">Recent posts</div><article style="padding:12px 0;border-bottom:1px solid #eee"><div class="line"><b>Public post</b><small style="color:#888">Posts</small></div><div style="height:190px;overflow:hidden;border-radius:10px;margin-top:10px">${img(2,false)}</div></article>
-  <article style="padding:12px 0"><div class="line"><b>Exclusive post</b><small style="color:#888">Locked content</small></div><div style="height:170px;overflow:hidden;border-radius:10px;margin-top:10px;position:relative">${img(3,true)}<span style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:24px">🔒</span></div><button class="btn" style="width:100%;margin-top:10px" onclick="toastMsg('Paid post preview')">Unlock post</button></article>
-  <a href="https://www.passes.com/creators" target="_blank" rel="noopener" style="display:block;margin-top:12px;color:#1686d9;font-size:13px">Open official Passes creator examples ↗</a>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:-28px;position:relative"><div style="width:76px;height:76px;border-radius:50%;border:4px solid #fff;overflow:hidden;background:#ddd"><img src="https://cdnpasses.com/profile/media/d4ae26e0-a51f-4199-aa1f-2948a9f7b1c8/profile-banner-small.jpeg?v=1783976797677" style="width:100%;height:100%;object-fit:cover"></div><div style="padding-top:24px;flex:1"><b style="font-size:20px">Soph Mosca</b><div style="font-size:12px;color:#888">@sophmosca</div></div><button class="btn" style="margin-top:22px" onclick="toastMsg('关注演示')">关注</button></div>
+  <p style="font-size:13px;color:#555;line-height:1.55;margin:14px 0">嗨！这里有全新的照片和视频、直播、幕后内容和专属互动。会员可获得更多独家内容，也可以通过私信与我交流。</p>
+  <div style="display:flex;gap:20px;overflow:auto;white-space:nowrap;border-bottom:1px solid #eee;padding:12px 0;font-size:13px"><b>动态</b><span>商店</span><span>会员</span><span>粉丝墙</span></div>
+  <div style="margin:16px 0 10px;font-size:18px;font-weight:700">精选会员方案</div>
+  <article style="border:1px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:10px">
+   <div style="display:flex;justify-content:space-between;gap:8px"><b>闪耀新星 ✨</b><strong>$8 / 月</strong></div><div style="font-size:12px;color:#888;margin:7px 0">每月含 10 条免费私信</div>
+   <ul style="font-size:13px;line-height:1.7;color:#555;padding-left:18px;margin:8px 0"><li>每月至少 10 次私信互动</li><li>全新照片与视频</li><li>直播、幕后花絮与部分存档内容</li></ul><button class="btn" style="width:100%" onclick="toastMsg('会员订阅演示 · $8/月')">加入会员</button>
+  </article>
+  <article style="border:1px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:10px">
+   <div style="display:flex;justify-content:space-between;gap:8px"><b>超级新星 ✨✨</b><strong>$25 / 月</strong></div><div style="font-size:12px;color:#888;margin:7px 0">每月含 100 条免费私信</div>
+   <ul style="font-size:13px;line-height:1.7;color:#555;padding-left:18px;margin:8px 0"><li>更多私信互动</li><li>独家照片与视频</li><li>直播、更多幕后内容与存档</li></ul><button class="btn" style="width:100%" onclick="toastMsg('会员订阅演示 · $25/月')">加入会员</button>
+  </article>
+  <article style="border:1px solid #e8e8e8;border-radius:12px;padding:14px;margin-bottom:10px">
+   <div style="display:flex;justify-content:space-between;gap:8px"><b>无限星光 ✨✨✨</b><strong>$100 / 月</strong></div><div style="font-size:12px;color:#888;margin:7px 0">无限私信</div><button class="btn" style="width:100%" onclick="toastMsg('会员订阅演示 · $100/月')">加入会员</button>
+  </article>
+  <div style="margin:20px 0 8px;font-size:18px;font-weight:700">动态与商店</div>
+  <div style="font-size:13px;color:#777;line-height:1.6">主页包含动态、商店、会员和粉丝墙分类。公开页面可见会员方案；部分帖子与商品需要关注或加入会员后查看。</div>
+  <a href="https://www.passes.com/sophmosca" target="_blank" rel="noopener" style="display:block;margin-top:14px;color:#1686d9;font-size:13px">查看 Soph Mosca 的真实主页 ↗</a>
  </div>
 </div>`;
 case 7:return `
